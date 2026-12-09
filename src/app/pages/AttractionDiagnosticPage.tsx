@@ -154,9 +154,9 @@ export default function AttractionDiagnosticPage() {
 
   const faqs = [
     {
-      question: "Is this the same as the baseline assessment?",
+      question: "Is this the same as the Talent Attraction Scorecard?",
       answer:
-        "No. The baseline self-assessment at /audit is a 13-question self-scored tool you complete in about two minutes. The Attraction Diagnostic is a paid, facilitated engagement where we do the evidence work — reviewing your actual touchpoints, channels, claims, and candidate experience — and return a decision-ready package with findings and a prioritized plan.",
+        "No. The free Talent Attraction Scorecard at /scorecard is a 13-question self-scored tool you complete in about two minutes. The Attraction Diagnostic is a paid, facilitated engagement where we do the evidence work — reviewing your actual touchpoints, channels, claims, and candidate experience — and return a decision-ready package with findings and a prioritized plan.",
     },
     {
       question: "Do you need full data access?",
@@ -171,7 +171,7 @@ export default function AttractionDiagnosticPage() {
     {
       question: "What should we do before the call?",
       answer:
-        "Nothing required. If you've completed the baseline self-assessment, bring your score. If you have existing EVP documentation, channel data, or recent candidate feedback, have it on hand. But the clarity call is a conversation — we'll tell you what we need once we understand your situation.",
+        "Nothing required. If you've completed the Talent Attraction Scorecard, bring your score. If you have existing EVP documentation, channel data, or recent candidate feedback, have it on hand. But the clarity call is a conversation — we'll tell you what we need once we understand your situation.",
     },
     {
       question: "How is this priced?",
@@ -300,7 +300,7 @@ export default function AttractionDiagnosticPage() {
                   <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
                 </Link>
                 <Link
-                  to="/audit"
+                  to="/scorecard"
                   className="inline-flex items-center px-6 py-3 rounded transition-all hover:bg-white/10"
                   style={{
                     border: "1px solid rgba(255,255,255,0.3)",
@@ -310,10 +310,10 @@ export default function AttractionDiagnosticPage() {
                     color: "rgba(255,255,255,0.85)",
                     minHeight: "48px",
                   }}
-                  onClick={() => trackCta("Get your baseline", "/audit")}
-                  aria-label="Get your baseline self-assessment"
+                  onClick={() => trackCta("Get your baseline", "/scorecard")}
+                  aria-label="Get your Talent Attraction Scorecard"
                 >
-                  Get your baseline →
+                  Get your scorecard →
                 </Link>
               </div>
             </div>
@@ -933,7 +933,7 @@ export default function AttractionDiagnosticPage() {
               <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
             </Link>
             <Link
-              to="/audit"
+              to="/scorecard"
               className="inline-flex items-center px-8 py-3 rounded transition-all hover:bg-white/10"
               style={{
                 border: "1px solid rgba(255,255,255,0.3)",
@@ -943,10 +943,10 @@ export default function AttractionDiagnosticPage() {
                 color: "rgba(255,255,255,0.85)",
                 minHeight: "48px",
               }}
-              onClick={() => trackCta("Get your baseline", "/audit")}
-              aria-label="Get your baseline self-assessment"
+              onClick={() => trackCta("Get your baseline", "/scorecard")}
+              aria-label="Get your Talent Attraction Scorecard"
             >
-              Get your baseline →
+              Get your scorecard →
             </Link>
           </div>
         </div>

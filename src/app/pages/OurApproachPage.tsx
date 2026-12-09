@@ -959,7 +959,7 @@ export default function OurApproachPage() {
                     color: '#117C92',
                   }}
                 >
-                  Self-Assessment
+                  Talent Attraction Scorecard
                 </div>
                 <p 
                   className="mb-3"
@@ -970,10 +970,10 @@ export default function OurApproachPage() {
                     color: 'rgba(255,255,255,0.9)',
                   }}
                 >
-                  Not ready for a diagnostic conversation yet? Get your baseline in about two minutes. It's a 13-question self-assessment that shows where signal, conversion, and experience are breaking down — before you spend another dollar guessing.
+                  Not ready for a diagnostic conversation yet? The free, 13-question scorecard offers a directional view of potential gaps in signal, conversion, and experience in about two minutes.
                 </p>
                 <Link 
-                  to="/audit"
+                  to="/scorecard"
                   className="text-[#117C92] hover:underline"
                   style={{
                     fontSize: '0.9375rem',
@@ -990,7 +990,7 @@ export default function OurApproachPage() {
                     }
                   }}
                 >
-                  Get your baseline →
+                  Get your scorecard →
                 </Link>
               </div>
             </div>
@@ -1008,7 +1008,7 @@ export default function OurApproachPage() {
                     color: '#FFFFFF',
                   }}
                 >
-                  What the audit covers:
+                  What the Attraction Diagnostic covers:
                 </h3>
                 
                 <ul 

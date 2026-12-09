@@ -42,6 +42,12 @@ function ScrollToTop() {
   return null;
 }
 
+// Preserve campaign parameters and anchors on legacy client-side navigation.
+function LegacyScorecardRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: "/scorecard", search, hash }} replace />;
+}
+
 // Skip link component
 function SkipLink() {
   return (
@@ -81,10 +87,11 @@ export function AppContent() {
             <Route path="/capabilities" element={<CapabilitiesPage />} />
             <Route path="/our-approach" element={<OurApproachPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/audit" element={<TalentAudit />} />
+            <Route path="/scorecard" element={<TalentAudit />} />
 
             {/* Client-side fallbacks; Cloudflare issues 301s for direct requests. */}
-            <Route path="/talent-maturity-audit" element={<Navigate to="/audit" replace />} />
+            <Route path="/audit" element={<LegacyScorecardRedirect />} />
+            <Route path="/talent-maturity-audit" element={<LegacyScorecardRedirect />} />
 
             <Route path="/attraction-diagnostic" element={<AttractionDiagnosticPage />} />
             <Route path="/insights" element={<InsightsPage />} />

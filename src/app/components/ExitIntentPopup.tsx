@@ -106,18 +106,18 @@ export function ExitIntentPopup() {
               color: '#0A1220',
             }}
           >
-            Don't leave without your baseline
+            Get your Talent Attraction Scorecard
           </h3>
 
           {/* Subtext */}
           <p className="text-gray-600 mb-6 leading-relaxed">
-            Get a free 2-minute assessment of your talent attraction maturity.
-            Discover exactly what to fix first — no sales pitch, just actionable insights.
+            Get a directional view of your talent attraction maturity in about two minutes.
+            Identify potential gaps and priorities — no sales pitch, just actionable insights.
           </p>
 
           {/* CTA */}
           <Link
-            to="/audit"
+            to="/scorecard"
             onClick={handleCTAClick}
             className="inline-flex items-center justify-center w-full px-6 py-4 rounded-lg font-semibold transition-all hover:scale-105 hover:shadow-lg"
             style={{
@@ -126,7 +126,7 @@ export function ExitIntentPopup() {
               fontFamily: 'var(--font-serif)',
             }}
           >
-            Get My Free Assessment
+            Get My Free Scorecard
             <ArrowRight size={18} className="ml-2" />
           </Link>
 

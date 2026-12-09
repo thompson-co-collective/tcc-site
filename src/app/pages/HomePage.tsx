@@ -67,7 +67,7 @@ export default function HomePage() {
     },
     {
       question: "What do you need from us to get started with employer brand or recruitment marketing work?",
-      answer: "Not much to begin a conversation. We will want to understand your current hiring challenges, where you believe the gaps are, and what success looks like for your leadership. If you have existing brand assets, recruitment marketing campaign data, EVP documentation, or prior diagnostic work — bring it. If you do not have any of that yet, the baseline self-assessment is a structured starting point that establishes your talent attraction baseline in about two minutes. The first conversation is a diagnosis — we will tell you honestly what we see, where we think the highest-impact opportunities are, and whether Thompson & Co Collective is the right fit to address them."
+      answer: "Not much to begin a conversation. We will want to understand your current hiring challenges, where you believe the gaps are, and what success looks like for your leadership. If you have existing brand assets, recruitment marketing campaign data, EVP documentation, or prior diagnostic work — bring it. If you do not have any of that yet, the Talent Attraction Scorecard is a free, structured self-assessment that provides a directional baseline in about two minutes. The first conversation is a diagnosis — we will tell you honestly what we see, where we think the highest-impact opportunities are, and whether Thompson & Co Collective is the right fit to address them."
     }
   ];
 
@@ -159,7 +159,7 @@ export default function HomePage() {
             <CtaPair
               variant="light"
               cta1Label="Schedule a conversation"
-              cta2Label="Take the 2-minute audit"
+              cta2Label="Take the 2-minute scorecard"
             />
           </div>
         </div>

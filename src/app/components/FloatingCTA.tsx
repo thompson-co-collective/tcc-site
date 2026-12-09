@@ -21,7 +21,7 @@ export function FloatingCTA() {
   return (
     <div className="fixed bottom-6 right-6 z-40 md:hidden">
       <Link
-        to="/audit"
+        to="/scorecard"
         className="inline-flex items-center gap-2 px-4 py-3 rounded-full font-semibold text-sm shadow-lg transition-all hover:scale-105 active:scale-95"
         style={{
           background: 'linear-gradient(135deg, #117C92, #0E5A6A)',
@@ -36,7 +36,7 @@ export function FloatingCTA() {
           });
         }}
       >
-        <span>Get My Baseline</span>
+        <span>Get My Scorecard</span>
         <ArrowRight size={16} />
       </Link>
     </div>

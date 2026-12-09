@@ -43,7 +43,7 @@ export default function InsightsPage() {
     {
       category: "TALENT STRATEGY",
       headline: "Most Companies Are at Stage One. They Don't Know It.",
-      description: "After running the Talent Maturity Audit across dozens of organizations, a pattern is clear: the gap between where leadership thinks they are and where the evidence puts them is almost always wider than expected.",
+      description: "After running the Talent Attraction Scorecard across dozens of organizations, a pattern is clear: the gap between where leadership thinks they are and where the evidence puts them is almost always wider than expected.",
       link: "/insights/talent-maturity-gap",
       comingSoon: false,
     },

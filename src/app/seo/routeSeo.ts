@@ -102,10 +102,10 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
     description:
       "Terms of use for accessing and using Thompson & Co Collective resources, tools, and website content.",
   },
-  "/audit": {
-    title: "Talent Maturity Audit | Thompson & Co Collective",
+  "/scorecard": {
+    title: "Talent Attraction Scorecard | Thompson & Co Collective",
     description:
-      "Assess your organization's talent attraction maturity and identify high-impact next steps.",
+      "Get a directional talent attraction score and prioritized next steps with a free, two-minute self-assessment.",
     robots: "noindex,follow",
   },
   "/sitemap": {

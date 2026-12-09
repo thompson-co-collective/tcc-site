@@ -267,7 +267,7 @@ export default function TalentAudit() {
   // Start audit
   const handleStartAudit = () => {
     setState((prev: AuditState) => ({ ...prev, stage: 'questions' }));
-    trackEvent('audit_started', { page: '/audit', cta_name: 'Start Audit' });
+    trackEvent('audit_started', { page: '/scorecard', cta_name: 'Start Audit' });
   };
 
   // Update answer
@@ -277,7 +277,7 @@ export default function TalentAudit() {
     setState((prev: AuditState) => ({ ...prev, answers: newAnswers }));
   };
 
-  // Submit audit
+  // Get my scorecard
   const handleSubmit = async () => {
     const unanswered = state.answers
       .map((a: Answer, i: number) => (a === null ? i : null))
@@ -314,7 +314,7 @@ export default function TalentAudit() {
     trackEvent('audit_completed', {
       audit_score: totalScore,
       maturity_band: band,
-      page: '/audit',
+      page: '/scorecard',
     });
   };
 
@@ -353,12 +353,12 @@ export default function TalentAudit() {
       trackEvent('audit_email_captured', {
         audit_score: state.score,
         maturity_band: state.band,
-        page: '/audit',
+        page: '/scorecard',
       });
     } catch (error) {
       setEmailSubmitError('We could not send your results right now. Please try again.');
       trackEvent('audit_email_capture_failed', {
-        page: '/audit',
+        page: '/scorecard',
         reason: error instanceof Error ? error.message : 'unknown_error',
       });
     } finally {
@@ -368,7 +368,7 @@ export default function TalentAudit() {
 
   // Calendly click
   const handleCalendlyClick = () => {
-    trackEvent('calendly_clicked', { page: '/audit', location: 'results_cta' });
+    trackEvent('calendly_clicked', { page: '/scorecard', location: 'results_cta' });
   };
 
   const currentQuestion = QUESTIONS[state.currentQuestionIndex];
@@ -444,7 +444,7 @@ export default function TalentAudit() {
                 color: '#4B5563',
               }}
             >
-              This will permanently delete your progress and reset the audit. You'll need to start
+              This will permanently delete your progress and reset the scorecard. You'll need to start
               over.
             </p>
             <div className="flex gap-3 justify-end">
@@ -615,7 +615,7 @@ export default function TalentAudit() {
                       color: 'white',
                     }}
                   >
-                    Talent Maturity Audit
+                    Talent Attraction Scorecard
                   </h1>
                   <p
                     className="mb-2"
@@ -626,7 +626,7 @@ export default function TalentAudit() {
                       color: 'rgba(255,255,255,0.9)',
                     }}
                   >
-                    <strong className="text-white">Get your talent attraction baseline in 2 minutes.</strong> Discover exactly what to fix first — no sales pitch, just actionable insights.
+                    <strong className="text-white">Get your talent attraction baseline in 2 minutes.</strong> Identify potential gaps and priorities — no sales pitch, just actionable insights.
                   </p>
                   <div className="flex items-center gap-4 mb-4">
                     <div className="flex items-center gap-2 text-white/80">
@@ -712,7 +712,7 @@ export default function TalentAudit() {
                       minHeight: '48px',
                     }}
                   >
-                    Get your baseline
+                    Start scorecard
                     <ArrowRight
                       className="ml-2 group-hover:translate-x-1 transition-transform"
                       size={20}

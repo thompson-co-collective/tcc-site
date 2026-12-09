@@ -77,23 +77,23 @@ function resultsEmail(score, band) {
   const html = `<!doctype html><html><body style="margin:0;padding:32px 16px;background:#f5f7f8;color:#14212d;font-family:Arial,sans-serif">
 <div style="max-width:620px;margin:auto;background:#fff;padding:36px;border:1px solid #dbe4e8">
 <p style="font-size:14px;letter-spacing:1px;color:#0e7185">THOMPSON &amp; CO COLLECTIVE</p>
-<h1 style="font-size:28px;font-weight:normal;margin:24px 0 8px">Your Talent Maturity Audit baseline</h1>
+<h1 style="font-size:28px;font-weight:normal;margin:24px 0 8px">Your Talent Attraction Scorecard baseline</h1>
 <p>Your assessment results are ready. This is a directional baseline, not a benchmark against other employers.</p>
-<div style="background:#eaf4f6;padding:22px;margin:24px 0"><div style="font-size:14px">Audit score</div>
+<div style="background:#eaf4f6;padding:22px;margin:24px 0"><div style="font-size:14px">Scorecard score</div>
 <div style="font-size:32px;margin:6px 0">${score} / 26</div><div style="font-size:18px">Maturity band: ${label}</div></div>
 <h2 style="font-size:20px">What this means</h2><p>${escapeHtml(data.meaning)}</p>
 <h2 style="font-size:20px">Your top three priorities</h2><ol>${priorities}</ol>
 <h2 style="font-size:20px">Next three considerations</h2><ul>${next}</ul>
 <p style="margin-top:28px">If you would like to discuss where to begin, you can <a style="color:#0e7185" href="https://calendly.com/candice-thompsoncollective/clarity-call">book a clarity call</a>.</p>
-<p style="font-size:12px;color:#596770;border-top:1px solid #dbe4e8;padding-top:20px;margin-top:32px">You requested this copy of your audit results at thompsoncollective.co/audit. This email is not a marketing subscription.</p></div></body></html>`;
+<p style="font-size:12px;color:#596770;border-top:1px solid #dbe4e8;padding-top:20px;margin-top:32px">You requested this copy of your scorecard results at thompsoncollective.co/scorecard. This email is not a marketing subscription.</p></div></body></html>`;
   const text = [
-    "Your Talent Maturity Audit baseline — Thompson & Co Collective",
+    "Your Talent Attraction Scorecard baseline — Thompson & Co Collective",
     `Score: ${score} / 26 | Maturity band: ${label}`,
     "What this means: " + data.meaning,
     "Your top three priorities:", ...data.priorities.map((x, i) => `${i + 1}. ${x}`),
     "Next three considerations:", ...data.next.map((x) => "- " + x),
     "Discuss your next step: https://calendly.com/candice-thompsoncollective/clarity-call",
-    "You requested this copy at thompsoncollective.co/audit. This is not a marketing subscription.",
+    "You requested this copy at thompsoncollective.co/scorecard. This is not a marketing subscription.",
   ].join("\n\n");
   return { html, text };
 }
@@ -147,8 +147,8 @@ export async function onRequestPost({ request, env }) {
     }
 
     const context = {
-      pageName: "Talent Maturity Audit – Thompson & Co Collective",
-      pageUri: "https://thompsoncollective.co/audit",
+      pageName: "Talent Attraction Scorecard – Thompson & Co Collective",
+      pageUri: "https://thompsoncollective.co/scorecard",
     };
     const hutk = getCookie(request, "hubspotutk");
     const ipAddress = request.headers.get("CF-Connecting-IP") || "";
@@ -201,7 +201,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!env?.RESEND_API_KEY) {
       console.error("Audit email delivery unavailable: RESEND_API_KEY missing");
-      return jsonResponse({ error: "Your audit was saved, but your results email could not be sent." }, 503);
+      return jsonResponse({ error: "Your scorecard was saved, but your results email could not be sent." }, 503);
     }
 
     const emailContent = resultsEmail(score, band);
@@ -215,7 +215,7 @@ export async function onRequestPost({ request, env }) {
         from: "Thompson & Co Collective <results@insights.thompsoncollective.co>",
         to: [email],
         reply_to: "hello@thompsoncollective.co",
-        subject: "Your Talent Maturity Audit results and next steps",
+        subject: "Your Talent Attraction Scorecard results and next steps",
         html: emailContent.html,
         text: emailContent.text,
       }),
@@ -228,7 +228,7 @@ export async function onRequestPost({ request, env }) {
         errorCode = typeof data.name === "string" ? data.name : null;
       } catch {}
       console.error("Audit results email failed", { status: mailResponse.status, errorCode });
-      return jsonResponse({ error: "Your audit was saved, but your results email could not be sent." }, 502);
+      return jsonResponse({ error: "Your scorecard was saved, but your results email could not be sent." }, 502);
     }
 
     console.log("Audit results email accepted for delivery", { status: mailResponse.status });

@@ -264,7 +264,7 @@ export default function PrivacyPage() {
                 </li>
                 <li className="flex items-start">
                   <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                  <span><strong>Talent Maturity Audit (baseline self-assessment) responses</strong> — your answers to the 13-question self-assessment. We use this to provide your results and, if you opt in, to follow up with relevant resources.</span>
+                  <span><strong>Talent Attraction Scorecard (baseline self-assessment) responses</strong> — your answers to the 13-question self-assessment. We use this to provide your results and, if you opt in, to follow up with relevant resources.</span>
                 </li>
                 <li className="flex items-start">
                   <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
@@ -374,7 +374,7 @@ export default function PrivacyPage() {
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                <span>To deliver the baseline self-assessment results and any follow-up resources you've requested</span>
+                <span>To deliver the Talent Attraction Scorecard results and any follow-up resources you've requested</span>
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
@@ -506,7 +506,7 @@ export default function PrivacyPage() {
                 HubSpot
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
-                We use HubSpot as our CRM and email marketing platform. Information submitted through our contact form, newsletter signup, and audit tool may be stored in HubSpot. HubSpot's privacy policy governs their handling of this data.
+                We use HubSpot as our CRM and email marketing platform. Information submitted through our contact form, newsletter signup, and scorecard may be stored in HubSpot. HubSpot's privacy policy governs their handling of this data.
               </p>
             </div>
 
@@ -760,7 +760,7 @@ export default function PrivacyPage() {
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                <span><strong>Baseline self-assessment responses</strong> — retained for 12 months unless you request deletion sooner.</span>
+                <span><strong>Talent Attraction Scorecard responses</strong> — retained for 12 months unless you request deletion sooner.</span>
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>

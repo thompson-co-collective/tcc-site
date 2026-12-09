@@ -10,7 +10,7 @@
 - **H1:** Talent. Brand. Experience. *Aligned.*
 - **Subhead:** We align employer brand, recruitment marketing, and candidate experience so your story is credible, your spend is defensible, and the system holds after launch.
 - **CTA Primary:** Schedule a conversation
-- **CTA Secondary:** Take the 2-minute audit
+- **CTA Secondary:** Take the 2-minute scorecard
 
 ### SECTION 2 - MARKET REALITY
 - **Eyebrow:** Market Reality
@@ -97,7 +97,7 @@
 - **H2:** Start with clarity. Not a sales pitch.
 - **Subhead:** The first conversation is a diagnosis — we'll tell you honestly where we think the gaps are, what success could look like, and whether Thompson & Co Collective is the right fit to close them.
 - **CTA Primary:** Schedule a Clarity Call
-- **CTA Secondary:** Take the Talent Maturity Audit
+- **CTA Secondary:** Take the Talent Attraction Scorecard
 
 ---
 
@@ -109,7 +109,7 @@
 - **Subhead:** Thompson & Co Collective is a boutique collective of senior practitioners — assembled around your problem, embedded in the work, and accountable to outcomes long after strategy ships.
 - **Italic tagline:** *Senior-led. Assembled to the problem. Accountable to outcomes.*
 - **CTA Primary:** Let's Connect
-- **CTA Secondary:** Take the Talent Maturity Audit →
+- **CTA Secondary:** Take the Talent Attraction Scorecard →
 
 ### SECTION 2 - THE GAP IS STRUCTURAL NOW
 - **H2:** The gap is structural now.
@@ -185,7 +185,7 @@
 - **H2:** Let's assess what's working — and what's holding you back.
 - **Body:** The first conversation is a diagnosis, not a pitch...
 - **CTA Primary:** Schedule a Clarity Call
-- **CTA Secondary:** Take the Talent Maturity Audit
+- **CTA Secondary:** Take the Talent Attraction Scorecard
 
 ---
 
@@ -196,7 +196,7 @@
 - **H1:** Employer brand. Recruitment marketing. Candidate experience. Governed to outcomes.
 - **Subhead:** We solve the problems that prevent talent attraction from working — inconsistent narrative, underperforming spend, and candidate experience gaps that cost you offers. Every engagement is grounded in evidence, built for governance, and measured against outcomes that matter to your business.
 - **CTA Primary:** Let's Connect
-- **CTA Secondary:** Take the Talent Maturity Audit →
+- **CTA Secondary:** Take the Talent Attraction Scorecard →
 
 ### SECTION 2 - CORE CAPABILITIES
 - **H2:** What we do. How we do it. Why it works.
@@ -241,7 +241,7 @@
 - **H2:** Let's diagnose the gaps together.
 - **Body:** The first conversation is a diagnosis...
 - **CTA Primary:** Schedule a Clarity Call
-- **CTA Secondary:** Take the Talent Maturity Audit
+- **CTA Secondary:** Take the Talent Attraction Scorecard
 
 ---
 
@@ -307,7 +307,7 @@
 - **H2:** Let's diagnose the gaps together.
 - **Body:** The first conversation is a diagnosis...
 - **CTA Primary:** Schedule a Clarity Call
-- **CTA Secondary:** Take the Talent Maturity Audit
+- **CTA Secondary:** Take the Talent Attraction Scorecard
 
 ---
 
@@ -349,7 +349,7 @@
 
 ### SECTION 1 - HERO
 - **Eyebrow:** DIAGNOSTIC TOOL
-- **H1:** Talent Maturity Audit
+- **H1:** Talent Attraction Scorecard
 - **Subhead:** 13 questions. 2 minutes. A clear baseline for where your talent attraction function stands — and where the highest-impact opportunities live.
 
 ### SECTION 2 - AUDIT WIZARD

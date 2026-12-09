@@ -15,7 +15,7 @@ interface CtaPairProps {
 /**
  * Standard dual-CTA — used in every hero and bottom-of-page section.
  * CTA 1: "Schedule a clarity call →"  →  /contact
- * CTA 2: Label can be tailored by page; destination defaults to /audit.
+ * CTA 2: Label can be tailored by page; destination defaults to /scorecard.
  * CTAs use the sans-serif UI font so display typography stays reserved for headings.
  */
 export function CtaPair({
@@ -23,9 +23,9 @@ export function CtaPair({
   className = "",
   layout = "row",
   cta1Label = "Schedule a clarity call",
-  cta2Label = "Get your baseline",
+  cta2Label = "Get your scorecard",
   cta1To = "/contact",
-  cta2To = "/audit",
+  cta2To = "/scorecard",
 }: CtaPairProps) {
   const isLight = variant === "light";
 
@@ -85,7 +85,7 @@ export function CtaPair({
           transition: "all 0.2s ease",
         }}
         data-cta-label="get_your_baseline"
-        data-cta-destination="/audit"
+        data-cta-destination="/scorecard"
         data-cta-type="secondary"
       >
         <span className="flex items-center gap-1">

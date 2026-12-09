@@ -10,7 +10,7 @@ export default function MostCompaniesAreAtStageOne() {
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": "Most Companies Are at Stage One. They Don't Know It.",
-      "description": "After running the Talent Maturity Audit across dozens of organizations, a pattern is clear: the gap between where leadership thinks they are and where the evidence puts them is almost always wider than expected.",
+      "description": "After running the Talent Attraction Scorecard across dozens of organizations, a pattern is clear: the gap between where leadership thinks they are and where the evidence puts them is almost always wider than expected.",
       "author": {
         "@type": "Person",
         "name": "Candice Thompson"
@@ -66,7 +66,7 @@ export default function MostCompaniesAreAtStageOne() {
             Most Companies Are at Stage One. They Don't Know It.
           </h1>
           <p className="text-lg text-gray-600 leading-relaxed">
-            After running the Talent Maturity Audit across dozens of organizations, a pattern is clear: the gap between where leadership thinks they are and where the evidence puts them is almost always wider than expected.
+            After running the Talent Attraction Scorecard across dozens of organizations, a pattern is clear: the gap between where leadership thinks they are and where the evidence puts them is almost always wider than expected.
           </p>
           <div className="mt-6 text-sm text-gray-500">
             By Candice Thompson • April 2, 2024
@@ -76,7 +76,7 @@ export default function MostCompaniesAreAtStageOne() {
         {/* Article Content */}
         <div className="prose prose-lg max-w-none">
           <p>
-            We developed the Talent Maturity Audit to help organizations understand where they stand in their talent attraction evolution. After running it with dozens of companies — from startups to Fortune 500 organizations — a clear pattern has emerged.
+            We developed the Talent Attraction Scorecard to help organizations understand where they stand in their talent attraction evolution. After running it with dozens of companies — from startups to Fortune 500 organizations — a clear pattern has emerged.
           </p>
           
           <p>
@@ -171,7 +171,7 @@ export default function MostCompaniesAreAtStageOne() {
           </p>
           
           <p>
-            If you're reading this and thinking "that's not us," take the Talent Maturity Audit. The evidence might surprise you — and that's the first step toward real progress.
+            If you're reading this and thinking "that's not us," take the Talent Attraction Scorecard. The evidence might surprise you — and that's the first step toward real progress.
           </p>
         </div>
 

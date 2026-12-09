@@ -57,8 +57,8 @@ export function GlobalHeader() {
     return location.pathname.startsWith(path);
   };
 
-  // Check if we're on the audit page
-  const isAuditPage = location.pathname === "/audit";
+  // Check if we're on the scorecard page
+  const isAuditPage = location.pathname.replace(/\/$/, "") === "/scorecard";
 
   return (
     <>

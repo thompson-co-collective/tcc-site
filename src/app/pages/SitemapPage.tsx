@@ -80,9 +80,9 @@ export default function SitemapPage() {
       status: 'live',
     },
     {
-      path: '/audit',
-      title: 'Talent Maturity Audit',
-      description: 'Self-assessment diagnostic tool to establish your talent attraction baseline',
+      path: '/scorecard',
+      title: 'Talent Attraction Scorecard',
+      description: 'Free self-assessment to establish a directional talent attraction baseline',
       status: 'live',
     },
     {
