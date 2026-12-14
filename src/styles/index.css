@@ -1,3 +1,6 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+/* Keep article styles in the prerendered page’s initial stylesheet. */
+@import '../app/pages/insights/recruitment-marketing-performance.css';
