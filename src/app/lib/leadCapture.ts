@@ -21,13 +21,11 @@ export const COMPANY_SIZE_OPTIONS: Option[] = [
 ];
 
 export const ROLE_OPTIONS: Option[] = [
-  { value: "chro-cpo", label: "CHRO / Chief People Officer" },
-  { value: "vp-head-ta", label: "VP or Head of Talent Acquisition" },
-  { value: "employer-brand-leader", label: "Employer brand leader" },
-  { value: "ta-operations", label: "TA operations" },
-  { value: "hr-leader", label: "HR leader" },
-  { value: "founder-ceo-coo", label: "Founder / CEO / COO" },
-  { value: "agency-consultant", label: "Agency or consultant" },
+  { value: "executive-leadership", label: "Executive / Business Leadership" },
+  { value: "hr-people-talent", label: "HR / People / Talent" },
+  { value: "marketing-communications", label: "Marketing / Communications" },
+  { value: "technology-operations", label: "Technology / Operations" },
+  { value: "agency-consultant", label: "Agency / Consultant" },
   { value: "other", label: "Other" },
 ];
 
@@ -39,11 +37,11 @@ export const TIMELINE_OPTIONS: Option[] = [
 ];
 
 export const SERVICE_INTEREST_OPTIONS: Option[] = [
-  { value: "employer-brand", label: "Employer Brand" },
-  { value: "talent-attraction", label: "Talent Attraction" },
-  { value: "technology-analytics", label: "Technology | Analytics" },
-  { value: "fractional-interim-project", label: "Fractional, interim or project support" },
-  { value: "other-not-sure", label: "Not sure yet" },
+  { value: "employer-brand", label: "Employer Brand & EVP" },
+  { value: "talent-attraction", label: "Talent Attraction & Recruitment Marketing" },
+  { value: "technology-analytics", label: "Technology & Analytics" },
+  { value: "fractional-interim-project", label: "Fractional / Interim Support" },
+  { value: "other-not-sure", label: "Not Sure Yet" },
 ];
 
 export type ServicePage =
