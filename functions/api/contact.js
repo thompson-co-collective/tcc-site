@@ -20,17 +20,30 @@ const SERVICE_NEEDS = new Set([
 // Shared qualification values. Keep in sync with src/app/lib/leadCapture.ts.
 const COMPANY_SIZES = new Set(["under-200", "200-500", "501-2000", "2001-5000", "5001-plus"]);
 const ROLES = new Set([
-  "chro-cpo",
-  "vp-head-ta",
-  "employer-brand-leader",
-  "ta-operations",
-  "hr-leader",
-  "founder-ceo-coo",
+  "executive-leadership",
+  "hr-people-talent",
+  "marketing-communications",
+  "technology-operations",
   "agency-consultant",
   "other",
 ]);
 const TIMELINES = new Set(["within-30-days", "this-quarter", "next-quarter-or-later", "researching"]);
 const SERVICE_PAGES = new Set(["/capabilities", "/employer-brand", "/recruitment-marketing", "/technology-analytics", "/fractional", "/contact"]);
+// Preserve existing HubSpot service_need semantics; normalize new reporting separately.
+const LEGACY_SERVICE_NEED = {
+  "employer-brand": "employer-brand-positioning",
+  "talent-attraction": "recruitment-marketing-advertising",
+  "technology-analytics": "technology-data-analytics",
+  "fractional-interim-project": "strategic-consulting-advisory",
+};
+const NORMALIZED_SERVICE_INTEREST = {
+  "talent-attraction-hiring": "talent-attraction",
+  "recruitment-marketing-advertising": "talent-attraction",
+  "employer-brand-positioning": "employer-brand",
+  "technology-data-analytics": "technology-analytics",
+  "strategic-consulting-advisory": "fractional-interim-project",
+};
+
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 
 function cleanToken(value, maxLength = 200) {
@@ -125,7 +138,7 @@ export async function onRequestPost({ request }) {
       { objectTypeId: "0-1", name: "email", value: email },
       { objectTypeId: "0-1", name: "company", value: company },
       { objectTypeId: "0-2", name: "name", value: company },
-      { objectTypeId: "0-1", name: "service_need", value: needHelp },
+      { objectTypeId: "0-1", name: "service_need", value: LEGACY_SERVICE_NEED[needHelp] || needHelp },
     ];
 
     if (lastName) {
@@ -146,7 +159,7 @@ export async function onRequestPost({ request }) {
     pushExtended("tcc_company_size", companySize);
     pushExtended("tcc_role", role);
     pushExtended("tcc_project_timeline", timeline);
-    pushExtended("tcc_service_interest", needHelp);
+    pushExtended("tcc_service_interest", NORMALIZED_SERVICE_INTEREST[needHelp] || needHelp);
     pushExtended("tcc_service_page", servicePage);
     pushExtended("tcc_gclid", gclid);
     pushExtended("tcc_google_campaign_id", campaignId);
@@ -195,7 +208,7 @@ export async function onRequestPost({ request }) {
       fallbackFields.push({
         objectTypeId: "0-1",
         name: "message",
-        value: `${message ? `${message}\n\n` : ""}[Qualification data: HubSpot properties missing]\n${preserved}`.slice(0, 5000),
+        value: `[Qualification data: HubSpot properties missing]\n${preserved}\n\n${message}`.slice(0, 5000),
       });
       hubspotResponse = await submit(fallbackFields);
       if (hubspotResponse.ok) {
