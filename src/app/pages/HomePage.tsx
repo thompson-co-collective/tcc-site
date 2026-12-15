@@ -355,7 +355,7 @@ export default function HomePage() {
                   fontFamily: 'var(--font-sans)',
                 }}
               >
-                57% of job seekers abandon applications because of complex processes and lack of transparency. If your spend is increasing but qualified applies aren't following — the bottleneck isn't your media strategy. It's what happens after the click. Governance gaps, tracking blind spots, and apply friction are quietly absorbing budget that should be driving hires.
+                If your spend is increasing but qualified applies aren't following — the bottleneck isn't your media strategy. It's what happens after the click. Governance gaps, tracking blind spots, and apply friction are quietly absorbing budget that should be driving hires.
               </p>
 
               {/* CTA Link with Tooltip */}

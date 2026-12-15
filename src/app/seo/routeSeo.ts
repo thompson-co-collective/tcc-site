@@ -23,9 +23,24 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
       "Meet Thompson & Co Collective and learn how we help organizations strengthen employer brand, recruitment marketing, and candidate experience.",
   },
   "/capabilities": {
-    title: "Employer Brand Strategy & Recruitment Marketing Services | Thompson & Co Collective",
+    title: "Employer Brand & Recruitment Marketing Consulting | Thompson & Co Collective",
     description:
-      "Explore employer brand strategy, recruitment marketing, candidate experience, and governance services built to improve hiring outcomes.",
+      "Employer brand, talent attraction and analytics consulting, built as one system. Explore service areas, engagement models and ways to start.",
+  },
+  "/employer-brand": {
+    title: "Employer Brand & EVP Consulting | Thompson & Co Collective",
+    description:
+      "Employer brand and EVP consulting grounded in evidence. Test what you promise candidates against what they experience before a rebrand or new messaging.",
+  },
+  "/recruitment-marketing": {
+    title: "Recruitment Marketing Consulting | Thompson & Co Collective",
+    description:
+      "Recruitment marketing consulting built around hiring outcomes: media strategy, vendor governance and measurement to hires, not just applies.",
+  },
+  "/fractional": {
+    title: "Fractional & Interim Employer Brand Leadership | Thompson & Co Collective",
+    description:
+      "Fractional, interim and project-based employer brand and recruitment marketing leadership. Senior ownership embedded in your team without a permanent hire.",
   },
   "/our-approach": {
     title: "How We Work | Employer Brand Methodology | Thompson & Co Collective",

@@ -5,7 +5,7 @@ export function GlobalFooter() {
   return (
     <footer 
       style={{
-        backgroundColor: '#0A1628',
+        backgroundColor: '#0D2A36', // hero gradient stop, first visible blue
         color: 'white',
       }}
       role="contentinfo"
@@ -180,7 +180,7 @@ export function GlobalFooter() {
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               <li style={{ lineHeight: '30px' }}>
                 <Link 
-                  to="/capabilities#employer-brand-evp" 
+                  to="/employer-brand" 
                   className="hover:text-[#0D7377] transition-colors"
                   style={{ 
                     fontFamily: 'Arial, sans-serif',
@@ -189,12 +189,12 @@ export function GlobalFooter() {
                     textDecoration: 'none',
                   }}
                 >
-                  Employer Brand & EVP
+                  Employer Brand & EVP Consulting
                 </Link>
               </li>
               <li style={{ lineHeight: '30px' }}>
                 <Link 
-                  to="/capabilities#recruitment-marketing" 
+                  to="/recruitment-marketing" 
                   className="hover:text-[#0D7377] transition-colors"
                   style={{ 
                     fontFamily: 'Arial, sans-serif',
@@ -203,12 +203,12 @@ export function GlobalFooter() {
                     textDecoration: 'none',
                   }}
                 >
-                  Recruitment Marketing
+                  Recruitment Marketing Consulting
                 </Link>
               </li>
               <li style={{ lineHeight: '30px' }}>
                 <Link 
-                  to="/capabilities#candidate-experience" 
+                  to="/fractional" 
                   className="hover:text-[#0D7377] transition-colors"
                   style={{ 
                     fontFamily: 'Arial, sans-serif',
@@ -217,7 +217,7 @@ export function GlobalFooter() {
                     textDecoration: 'none',
                   }}
                 >
-                  Candidate Experience
+                  Fractional & Interim
                 </Link>
               </li>
               <li style={{ lineHeight: '30px' }}>
@@ -363,7 +363,7 @@ export function GlobalFooter() {
               <div 
                 style={{
                   height: '1px',
-                  backgroundColor: '#1E2A3A',
+                  backgroundColor: 'rgba(255,255,255,0.12)',
                   width: '100%',
                   marginBottom: '16px',
                 }}
@@ -406,7 +406,7 @@ export function GlobalFooter() {
       {/* Copyright Bar */}
       <div 
         style={{
-          borderTop: '1px solid #1E2A3A',
+          borderTop: '1px solid rgba(255,255,255,0.12)',
           paddingTop: '24px',
           paddingBottom: '24px',
           paddingLeft: '80px',

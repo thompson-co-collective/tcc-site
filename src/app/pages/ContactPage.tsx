@@ -607,7 +607,7 @@ export default function ContactPage() {
                   fontFamily: 'var(--font-sans)',
                 }}
               >
-                20-30 minute conversation to understand where you are
+                20-minute conversation to understand where you are
               </p>
             </div>
 

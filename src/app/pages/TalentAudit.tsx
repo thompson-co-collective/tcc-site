@@ -1518,7 +1518,7 @@ export default function TalentAudit() {
                   color: '#4B5563',
                 }}
               >
-                Book a 30-minute discussion to translate your score into a tailored roadmap.
+                Book a 20-minute clarity call to translate your score into a tailored roadmap.
               </p>
               <a
                 href={CALENDLY_URL}

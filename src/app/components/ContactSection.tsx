@@ -107,7 +107,7 @@ export function ContactSection() {
                     className="mb-1"
                     style={{ fontFamily: 'var(--font-serif)', fontWeight: 600 }}
                   >
-                    30 minutes
+                    20 minutes
                   </div>
                   <div 
                     className="text-white/80 text-sm"

@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     question: "What's the best next step to get started?",
-    answer: "Book a 30-minute conversation. We'll talk through where you need capacity, what the work looks like, and whether this is the right fit — for both of us. No pitch. Just a clear path forward or an honest answer if it's not the right match.",
+    answer: "Book a 20-minute clarity call. We'll talk through where you need capacity, what the work looks like, and whether this is the right fit — for both of us. No pitch. Just a clear path forward or an honest answer if it's not the right match.",
   },
 ];
 

@@ -70,8 +70,8 @@ export function GlobalHeader() {
           background: isAuditPage 
             ? 'transparent'
             : isScrolled 
-              ? 'rgba(10,18,32,0.95)' 
-              : 'rgba(10,18,32,0.3)',
+              ? '#0D2A36' // hero gradient stop, first visible blue
+              : 'rgba(13,42,54,0.3)',
         }}
         role="banner"
         aria-label="Main navigation"
@@ -192,7 +192,7 @@ export function GlobalHeader() {
           {/* Menu Drawer - Right Side */}
           <div 
             id="mobile-menu"
-            className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#0A1628] z-50 lg:hidden shadow-2xl"
+            className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#0D2A36] z-50 lg:hidden shadow-2xl"
             style={{
               animation: 'slideInRight 0.3s ease-out',
             }}

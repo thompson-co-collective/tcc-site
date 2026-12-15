@@ -9,11 +9,15 @@ import { FloatingCTA } from "./components/FloatingCTA";
 import { PageViewTracker } from "./components/PageViewTracker";
 import { RouteMetaManager } from "./components/RouteMetaManager";
 import HomePage from "./pages/HomePage";
+import { persistClickIds } from "./lib/leadCapture";
 
 // Lazy load pages for better performance
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const PartnerPage = lazy(() => import("./pages/PartnerPage"));
 const CapabilitiesPage = lazy(() => import("./pages/CapabilitiesPage"));
+const EmployerBrandPage = lazy(() => import("./pages/EmployerBrandPage"));
+const RecruitmentMarketingPage = lazy(() => import("./pages/RecruitmentMarketingPage"));
+const FractionalPage = lazy(() => import("./pages/FractionalPage"));
 const OurApproachPage = lazy(() => import("./pages/OurApproachPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const InsightsPage = lazy(() => import("./pages/InsightsPage"));
@@ -30,6 +34,14 @@ const MostCompaniesAreAtStageOne = lazy(() => import("./pages/insights/MostCompa
 const TheHiddenCostOfBadHiring = lazy(() => import("./pages/insights/TheHiddenCostOfBadHiring"));
 const OptimizingForAISearch = lazy(() => import("./pages/insights/OptimizingForAISearch"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+
+// Keep Google Ads click ids (gclid, campaign_id, ad_id) from the landing URL for later form submits.
+function ClickIdPersistence() {
+  useEffect(() => {
+    persistClickIds();
+  }, []);
+  return null;
+}
 
 // Scroll to top on route change
 function ScrollToTop() {
@@ -75,6 +87,7 @@ export function AppContent() {
       <div className="min-h-screen bg-white">
         <SkipLink />
         <ScrollToTop />
+        <ClickIdPersistence />
         <RouteMetaManager />
         <PageViewTracker />
 
@@ -85,6 +98,9 @@ export function AppContent() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/capabilities" element={<CapabilitiesPage />} />
+            <Route path="/employer-brand" element={<EmployerBrandPage />} />
+            <Route path="/recruitment-marketing" element={<RecruitmentMarketingPage />} />
+            <Route path="/fractional" element={<FractionalPage />} />
             <Route path="/our-approach" element={<OurApproachPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/scorecard" element={<TalentAudit />} />
