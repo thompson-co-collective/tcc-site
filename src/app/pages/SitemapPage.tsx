@@ -46,8 +46,8 @@ export default function SitemapPage() {
           status: 'live',
         },
         {
-          path: '/capabilities#technology-analytics',
-          title: 'Technology | Analytics',
+          path: '/technology-analytics',
+          title: 'Technology | Analytics Consulting',
           description: 'Attribution, intelligence and performance measurement',
           status: 'live',
         },

@@ -37,6 +37,11 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
     description:
       "Recruitment marketing consulting built around hiring outcomes: media strategy, vendor governance and measurement to hires, not just applies.",
   },
+  "/technology-analytics": {
+    title: "Talent Acquisition Technology & Analytics Consulting | Thompson & Co Collective",
+    description:
+      "Recruitment analytics and talent acquisition technology consulting: source-to-hire measurement, tech stack reviews and AI search visibility, connected to hiring outcomes.",
+  },
   "/fractional": {
     title: "Fractional & Interim Employer Brand Leadership | Thompson & Co Collective",
     description:

@@ -208,6 +208,20 @@ export function GlobalFooter() {
               </li>
               <li style={{ lineHeight: '30px' }}>
                 <Link 
+                  to="/technology-analytics" 
+                  className="hover:text-[#0D7377] transition-colors"
+                  style={{ 
+                    fontFamily: 'Arial, sans-serif',
+                    fontSize: '14px',
+                    color: '#FFFFFF',
+                    textDecoration: 'none',
+                  }}
+                >
+                  Technology | Analytics
+                </Link>
+              </li>
+              <li style={{ lineHeight: '30px' }}>
+                <Link 
                   to="/fractional" 
                   className="hover:text-[#0D7377] transition-colors"
                   style={{ 

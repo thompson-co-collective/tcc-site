@@ -18,6 +18,7 @@ const CapabilitiesPage = lazy(() => import("./pages/CapabilitiesPage"));
 const EmployerBrandPage = lazy(() => import("./pages/EmployerBrandPage"));
 const RecruitmentMarketingPage = lazy(() => import("./pages/RecruitmentMarketingPage"));
 const FractionalPage = lazy(() => import("./pages/FractionalPage"));
+const TechnologyAnalyticsPage = lazy(() => import("./pages/TechnologyAnalyticsPage"));
 const OurApproachPage = lazy(() => import("./pages/OurApproachPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const InsightsPage = lazy(() => import("./pages/InsightsPage"));
@@ -101,6 +102,7 @@ export function AppContent() {
             <Route path="/employer-brand" element={<EmployerBrandPage />} />
             <Route path="/recruitment-marketing" element={<RecruitmentMarketingPage />} />
             <Route path="/fractional" element={<FractionalPage />} />
+            <Route path="/technology-analytics" element={<TechnologyAnalyticsPage />} />
             <Route path="/our-approach" element={<OurApproachPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/scorecard" element={<TalentAudit />} />

@@ -37,8 +37,8 @@ const SERVICE_AREAS = [
     name: "Technology | Analytics",
     covers: "Attribution, intelligence and performance measurement",
     text: "What you can prove: tracking and reporting that connect investment to hiring outcomes.",
-    to: "#technology-analytics",
-    linkText: "Technology | Analytics",
+    to: "/technology-analytics",
+    linkText: "Technology and analytics consulting",
   },
 ];
 
@@ -171,8 +171,8 @@ export default function CapabilitiesPage() {
               </li>
             ))}
             <li className="pt-5" style={{ borderTop: "1px solid #E5E7EB" }}>
-              <Link to="/our-approach#ai-visibility" className="underline text-[#0E5A6A] hover:text-[#117C92]" style={{ fontFamily: "var(--font-sans)", fontSize: "0.9375rem" }}>
-                How we approach AI visibility
+              <Link to="/technology-analytics" className="inline-flex items-center gap-2 text-[#0E5A6A] hover:text-[#117C92]" style={{ fontFamily: "var(--font-sans)", fontWeight: 600 }}>
+                Technology and analytics consulting <ArrowRight size={16} />
               </Link>
             </li>
           </ul>

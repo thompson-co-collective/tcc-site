@@ -30,7 +30,7 @@ const ROLES = new Set([
   "other",
 ]);
 const TIMELINES = new Set(["within-30-days", "this-quarter", "next-quarter-or-later", "researching"]);
-const SERVICE_PAGES = new Set(["/capabilities", "/employer-brand", "/recruitment-marketing", "/fractional", "/contact"]);
+const SERVICE_PAGES = new Set(["/capabilities", "/employer-brand", "/recruitment-marketing", "/technology-analytics", "/fractional", "/contact"]);
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 
 function cleanToken(value, maxLength = 200) {

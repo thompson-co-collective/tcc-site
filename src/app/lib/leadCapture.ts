@@ -46,13 +46,19 @@ export const SERVICE_INTEREST_OPTIONS: Option[] = [
   { value: "other-not-sure", label: "Not sure yet" },
 ];
 
-export type ServicePage = "/capabilities" | "/employer-brand" | "/recruitment-marketing" | "/fractional";
+export type ServicePage =
+  | "/capabilities"
+  | "/employer-brand"
+  | "/recruitment-marketing"
+  | "/technology-analytics"
+  | "/fractional";
 
 /** The service interest a page implies, so service pages don't ask for it. */
 export const PAGE_SERVICE_INTEREST: Record<ServicePage, string | null> = {
   "/capabilities": null,
   "/employer-brand": "employer-brand",
   "/recruitment-marketing": "talent-attraction",
+  "/technology-analytics": "technology-analytics",
   "/fractional": "fractional-interim-project",
 };
 
