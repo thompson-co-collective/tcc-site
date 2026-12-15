@@ -121,9 +121,20 @@ export default function TechnologyAnalyticsPage() {
       <Section>
         <Eyebrow>What we deliver</Eyebrow>
         <H2 className="max-w-3xl">Measurement, technology and visibility, scoped to the gaps.</H2>
-        <Body className="max-w-3xl mb-12">
-          We don't sell or resell software. We work with the tools you have, your IT team and your vendors.
-        </Body>
+        <div className="max-w-3xl mb-12 pl-6" style={{ borderLeft: `3px solid ${TEAL}` }}>
+          <h3 className="mb-3" style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", fontWeight: 600, color: INK }}>
+            Vendor-agnostic. Evidence-led.
+          </h3>
+          <Body className="mb-4">
+            Technology should serve your talent strategy, not dictate it. Our vendor-agnostic approach allows us to
+            evaluate, recommend, integrate and optimize technology based on your business requirements, existing
+            infrastructure and long-term objectives.
+          </Body>
+          <Body>
+            We work alongside internal teams, technology providers and specialist partners to build solutions that fit
+            your organization.
+          </Body>
+        </div>
         <OfferGrid
           offers={[
             {
@@ -161,16 +172,15 @@ export default function TechnologyAnalyticsPage() {
           items={[
             {
               label: "Practitioner credentials",
-              title: "Certified in the tools the measurement runs on",
-              text: "TCC's founder holds Google Analytics and Google Ads Search certifications and HubSpot's Revenue Operations certification, alongside more than 13 years in recruitment marketing.",
-              link: { href: "/about", text: "About the collective" },
+              title: "Expertise across strategy, technology and measurement.",
+              text: "TCC founder Candice Thompson brings more than 13 years of recruitment marketing and employer brand experience, supported by professional certifications in Google Analytics, Google Ads Search and HubSpot Revenue Operations.",
+              link: { href: "/about", text: "About the collective →" },
             },
             {
-              label: "Founder case · prior agency work · anonymized",
-              title: "Measurement matched to the mandate",
-              text: "For a Fortune 50 retailer's technology hub launch, awareness and conversion media were given separate scorecards, so each was judged on what it was meant to do rather than on a single cost-per-application number.",
-              caveat: "Planning and measurement design; the case reports no hiring outcomes.",
-              link: { href: "https://candice.thompsoncollective.co/tech-hub/", text: "Read the full case" },
+              label: "Practitioner experience · prior agency work",
+              title: "Measurement aligned to business objectives.",
+              text: "For a Fortune 50 retailer's technology hub launch, separate awareness and conversion scorecards established a measurement framework aligned to distinct campaign objectives.",
+              link: { href: "https://candice.thompsoncollective.co/tech-hub/", text: "Explore the approach →" },
             },
           ]}
         />
@@ -187,8 +197,8 @@ export default function TechnologyAnalyticsPage() {
             <FaqList
               items={[
                 {
-                  q: "Do you implement or sell HR software?",
-                  a: "No. We don't sell, resell or implement platforms. We define what your systems need to capture and how they should connect, then work with your IT team and vendors to put it in place.",
+                  q: "Can you help us select or implement recruitment technology?",
+                  a: "Yes. We support technology evaluation, selection, integration planning, implementation and ongoing optimization. Our vendor-agnostic approach prioritizes the right solution for your organization, whether that involves your existing platforms, new technology or specialist partners.",
                 },
                 {
                   q: "Do you need access to our ATS and CRM?",
