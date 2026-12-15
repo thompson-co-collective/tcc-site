@@ -421,12 +421,11 @@ export default function ContactPage() {
                 }}
               >
                 <option value="">Select what best fits your needs</option>
-                <option value="talent-attraction-hiring">Talent Attraction & Hiring</option>
-                <option value="employer-brand-positioning">Employer Brand & Positioning</option>
-                <option value="recruitment-marketing-advertising">Recruitment Marketing & Advertising</option>
-                <option value="technology-data-analytics">Technology, Data & Analytics</option>
-                <option value="strategic-consulting-advisory">Strategic Consulting & Advisory</option>
-                <option value="other-not-sure">Something Else / Not Sure Yet</option>
+                <option value="employer-brand">Employer Brand &amp; EVP</option>
+                <option value="talent-attraction">Talent Attraction &amp; Recruitment Marketing</option>
+                <option value="technology-analytics">Technology &amp; Analytics</option>
+                <option value="fractional-interim-project">Fractional / Interim Support</option>
+                <option value="other-not-sure">Not Sure Yet</option>
               </select>
               {errors.needHelp && (
                 <p id="needHelp-error" role="alert" style={{ color: '#EF4444', fontSize: '0.875rem', marginTop: '0.5rem', fontFamily: 'var(--font-sans)' }}>
