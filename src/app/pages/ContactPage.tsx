@@ -496,7 +496,7 @@ export default function ContactPage() {
               className="text-center text-gray-500 text-xs"
               style={{ fontFamily: 'var(--font-sans)' }}
             >
-              We respect your privacy. Your information is used solely to respond to your inquiry and will never be shared with third parties.
+              We use your information to respond to your inquiry and process it through our service providers. If enabled, optional email-based advertising measurement requires your separate permission and is not a condition of submitting this form. See our <Link to="/privacy" className="text-[#117C92] hover:underline">Privacy Policy</Link> for details.
             </p>
           </form>
 
