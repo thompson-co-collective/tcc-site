@@ -425,7 +425,7 @@ export function GlobalFooter() {
             © 2026 Thompson & Co Collective. All rights reserved.
           </p>
           <div 
-            className="flex items-center gap-2"
+            className="flex flex-wrap items-center justify-center gap-2"
             style={{ 
               fontFamily: 'Arial, sans-serif',
               fontSize: '13px',
@@ -455,6 +455,10 @@ export function GlobalFooter() {
             >
               Sitemap
             </Link>
+            <span style={{ color: '#0D7377' }}>·</span>
+            <button type="button" className="hover:text-white transition-colors underline" style={{ color: '#BCE6EA' }} onClick={() => window.dispatchEvent(new Event('tcc:privacy-open'))}>
+              Privacy choices
+            </button>
           </div>
         </div>
       </div>
