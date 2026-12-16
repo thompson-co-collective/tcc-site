@@ -27,7 +27,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://www.googletagmanager.com" />
-  <link rel="preconnect" href="https://www.clarity.ms" />
 
   <!-- Favicons and device icons -->
   <link rel="icon" href="/favicon.ico" />
@@ -36,6 +35,67 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#071923" />
+
+  <!-- TCC consent defaults must execute before GTM. Do not expose a global gtag shim. -->
+  <script id="tcc-consent-bootstrap">
+    (function () {
+      var key = "tcc_privacy_v1";
+      var maxAge = 180 * 24 * 60 * 60 * 1000;
+      var gpc = navigator.globalPrivacyControl === true;
+      var empty = { analytics: false, ads: false, email: false };
+      var choice = null;
+      var saved = false;
+      window.dataLayer = window.dataLayer || [];
+      function command() { window.dataLayer.push(arguments); }
+      function normalize(value) {
+        var ads = !gpc && value.ads === true;
+        return { analytics: value.analytics === true, ads: ads, email: ads && value.email === true };
+      }
+      function signals(value) {
+        return {
+          analytics_storage: value.analytics ? "granted" : "denied",
+          ad_storage: value.ads ? "granted" : "denied",
+          ad_user_data: value.email ? "granted" : "denied",
+          ad_personalization: "denied",
+          functionality_storage: "denied",
+          personalization_storage: "denied",
+          security_storage: "granted"
+        };
+      }
+      command("consent", "default", signals(empty));
+      try {
+        var record = JSON.parse(localStorage.getItem(key) || "null");
+        if (record && record.version === 1 && Number.isFinite(record.savedAt) &&
+            record.savedAt <= Date.now() && Date.now() - record.savedAt < maxAge &&
+            typeof record.analytics === "boolean" && typeof record.ads === "boolean" &&
+            typeof record.email === "boolean") {
+          choice = normalize(record);
+          saved = true;
+          command("consent", "update", signals(choice));
+        }
+      } catch (_) { /* Fail closed if storage is unavailable or corrupt. */ }
+      window.tccConsent = {
+        get: function () { return choice ? Object.assign({}, choice) : null; },
+        gpc: gpc,
+        save: function (value) {
+          var next = normalize(value);
+          try {
+            localStorage.setItem(key, JSON.stringify(Object.assign({ version: 1, savedAt: Date.now() }, next)));
+          } catch (_) {
+            // No durable opt-in: remain denied, and allow essential site use.
+            choice = null;
+            saved = false;
+            command("consent", "update", signals(empty));
+            return false;
+          }
+          choice = next;
+          saved = true;
+          command("consent", "update", signals(choice));
+          return true;
+        }
+      };
+    })();
+  </script>
 
   <!-- Google Tag Manager (proxied through thompsoncollective.co/analytics) -->
   <script>
@@ -49,12 +109,7 @@
 </head>
 
 <body>
-  <!-- Google Tag Manager (noscript, proxied) -->
-  <noscript>
-    <iframe src="https://thompsoncollective.co/analytics/ns.html?id=GTM-T2V6LFPF"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe>
-  </noscript>
-  <!-- End Google Tag Manager (noscript) -->
+  <!-- No noscript tracking iframe: JavaScript consent controls must be available. -->
 
   <div id="root"></div>
 
