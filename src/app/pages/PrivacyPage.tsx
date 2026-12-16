@@ -709,7 +709,7 @@ export default function PrivacyPage() {
                 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">
                   tools.google.com/dlpage/gaoptout
                 </a>{' '}
-                and manage Meta cookie preferences through your Facebook settings. Before enabling email-based conversion measurement, we will provide an affirmative choice for that use and a way to change or withdraw it. Declining or withdrawing this permission will not affect our ability to respond to your inquiry. You may also contact us using the details below to request assistance with your privacy choices.
+                and manage Meta cookie preferences through your Facebook settings. Our privacy choices panel allows separate choices for site analytics, advertising measurement, and optional email-based conversion matching. You can reopen the panel using Privacy choices in the site footer. Preferences are stored in your browser for up to 180 days; saving your choices reloads the page. If your browser sends a Global Privacy Control signal, we disable advertising measurement and email matching in that browser. Before enabling email-based conversion matching, we will verify that these choices are enforced by our measurement systems. Declining or withdrawing this permission will not affect our ability to respond to your inquiry. You may also contact us using the details below to request assistance with your privacy choices.
               </p>
             </div>
           </div>
