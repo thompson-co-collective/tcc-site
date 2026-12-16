@@ -74,6 +74,7 @@ const CLICK_PARAMS = ["gclid", "campaign_id", "ad_id"] as const;
 type ClickParam = (typeof CLICK_PARAMS)[number];
 const CLICK_STORE_KEY = "tcc_click_ids";
 const UTM_STORE_KEY = "tcc_attribution_utms";
+const UTM_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
 
 export type Attribution = Record<ClickParam, string> & { utms: Record<string, string> };
 
@@ -100,6 +101,13 @@ export function persistClickIds() {
       }
     }
     if (changed) sessionStorage.setItem(CLICK_STORE_KEY, JSON.stringify(stored));
+    // Capture UTMs directly as well as accepting the GTM-persisted values.
+    const incomingUtms: Record<string, string> = {};
+    for (const key of UTM_PARAMS) {
+      const value = params.get(key);
+      if (value) incomingUtms[key] = value.slice(0, 200);
+    }
+    if (Object.keys(incomingUtms).length) sessionStorage.setItem(UTM_STORE_KEY, JSON.stringify(incomingUtms));
   } catch {
     /* storage unavailable: attribution falls back to HubSpot's own tracking */
   }
@@ -117,8 +125,9 @@ export function readAttribution(): Attribution {
       result[key] = params.get(key) || stored[key] || "";
     }
     const utmStore = JSON.parse(sessionStorage.getItem(UTM_STORE_KEY) || "{}");
-    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]) {
-      if (typeof utmStore[key] === "string") result.utms[key] = utmStore[key];
+    for (const key of UTM_PARAMS) {
+      const value = params.get(key) || utmStore[key];
+      if (typeof value === "string" && value) result.utms[key] = value.slice(0, 200);
     }
     return result;
   } catch {
