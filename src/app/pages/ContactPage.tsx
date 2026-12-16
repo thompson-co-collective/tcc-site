@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, Clock } from "lucide-react";
 import { trackEvent } from "../lib/analytics";
+import { readAttribution } from "../lib/leadCapture";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -51,10 +52,11 @@ export default function ContactPage() {
     setFormStatus("submitting");
     setSubmitErrorMessage("");
     try {
+      const { gclid, campaign_id, ad_id, utms } = readAttribution();
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, servicePage: "/contact", gclid, campaignId: campaign_id, adId: ad_id, utms }),
       });
 
       if (!response.ok) {
@@ -64,6 +66,7 @@ export default function ContactPage() {
       trackEvent("contact_form_submitted", {
         event_category: "Form",
         event_label: "Contact Form",
+        form_location: "/contact",
       });
 
       setFormStatus("success");
