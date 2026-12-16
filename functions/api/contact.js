@@ -161,17 +161,28 @@ export async function onRequestPost({ request }) {
     pushExtended("tcc_project_timeline", timeline);
     pushExtended("tcc_service_interest", NORMALIZED_SERVICE_INTEREST[needHelp] || needHelp);
     pushExtended("tcc_service_page", servicePage);
-    pushExtended("tcc_gclid", gclid);
+    // HubSpot manages hs_google_click_id from the tracked visit. Do not duplicate it.
     pushExtended("tcc_google_campaign_id", campaignId);
     pushExtended("tcc_google_ad_id", adId);
-    for (const key of UTM_KEYS) {
-      pushExtended(`tcc_${key}`, cleanToken(utms[key], 200));
+    // Reuse the existing governed latest-touch fields. First-touch fields remain write-once.
+    for (const key of ["utm_source", "utm_medium", "utm_campaign"]) {
+      pushExtended(`tcc_latest_${key}`, cleanToken(utms[key], 200));
     }
 
     const pagePath = servicePage || "/contact";
+    // Preserve attribution supplied with the inquiry in the form page context.
+    // Only allowlisted tracking parameters are forwarded; never arbitrary URL query data.
+    const pageUri = new URL(pagePath, "https://thompsoncollective.co");
+    for (const [key, value] of Object.entries({ gclid, campaign_id: campaignId, ad_id: adId })) {
+      if (value) pageUri.searchParams.set(key, value);
+    }
+    for (const key of UTM_KEYS) {
+      const value = cleanToken(utms[key], 200);
+      if (value) pageUri.searchParams.set(key, value);
+    }
     const hubspotContext = {
       pageName: "Thompson & Co Collective",
-      pageUri: `https://thompsoncollective.co${pagePath}`,
+      pageUri: pageUri.toString(),
     };
     const hubspotCookie = getCookie(request, "hubspotutk");
     const visitorIp = request.headers.get("CF-Connecting-IP") || "";
