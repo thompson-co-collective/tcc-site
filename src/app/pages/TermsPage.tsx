@@ -78,7 +78,7 @@ export default function TermsPage() {
               fontFamily: 'var(--font-sans)',
             }}
           >
-            Effective Date: March 1, 2026 · Last Updated: March 1, 2026
+            Effective Date: March 1, 2026 · Last Updated: December 16, 2026
           </p>
         </div>
       </section>
@@ -988,7 +988,7 @@ export default function TermsPage() {
             Your use of the Site is also governed by our Privacy Policy, available at{' '}
             <Link to="/privacy" className="text-[#117C92] hover:underline">
               thompsoncollective.co/privacy
-            </Link>. The Privacy Policy is incorporated into these Terms by reference. By using the Site, you consent to the data practices described in the Privacy Policy.
+            </Link>. The Privacy Policy describes our data practices and is incorporated into these Terms by reference. Accessing or using the Site does not constitute consent to optional cookies, advertising measurement using your submitted information, or advertising personalization. Where consent is required, we will obtain it separately. Declining optional measurement does not prevent you from submitting an inquiry.
           </p>
         </div>
       </section>
