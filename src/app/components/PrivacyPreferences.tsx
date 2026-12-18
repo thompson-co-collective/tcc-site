@@ -3,12 +3,15 @@ import { Link } from "react-router-dom";
 
 type Preferences = { analytics: boolean; ads: boolean; email: boolean };
 const essentialOnly: Preferences = { analytics: false, ads: false, email: false };
+const optionalOn: Preferences = { analytics: true, ads: true, email: true };
 
 declare global {
   interface Window {
     tccConsent?: {
       get: () => Preferences | null;
       gpc: boolean;
+      isUS: boolean;
+      ready: Promise<void>;
       save: (choice: Preferences) => boolean;
     };
   }
@@ -54,25 +57,36 @@ export function PrivacyPreferences() {
   const [expanded, setExpanded] = useState(false);
   const [choice, setChoice] = useState<Preferences>(essentialOnly);
   const [gpc, setGpc] = useState(false);
+  const [bundled, setBundled] = useState(false);
   const [error, setError] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     const api = window.tccConsent;
     if (!api) return;
-    setGpc(api.gpc);
-    const existing = api.get();
-    setChoice(existing ?? essentialOnly);
-    setOpen(!existing);
-    const reopen = () => {
-      setChoice(api.get() ?? essentialOnly);
+    let disposed = false;
+    function readPreferences(reopen = false) {
+      if (disposed || !api) return;
+      const existing = api.get();
+      const initial = existing ?? (api.isUS && !api.gpc ? optionalOn : essentialOnly);
+      const partial = Boolean(existing && (existing.analytics || existing.ads || existing.email) &&
+        !(existing.analytics && existing.ads && existing.email));
+      setGpc(api.gpc);
+      // Keep granular choices for strict regions and preserve any prior partial opt-in.
+      setBundled(api.gpc || (api.isUS && !partial));
+      setChoice(initial);
       setError(false);
-      setExpanded(true);
-      setOpen(true);
-      requestAnimationFrame(() => heading.current?.focus());
-    };
+      setExpanded(reopen);
+      setOpen(reopen || !existing);
+      if (reopen) requestAnimationFrame(() => heading.current?.focus());
+    }
+    void (api.ready ?? Promise.resolve()).then(() => readPreferences());
+    const reopen = () => { void (api.ready ?? Promise.resolve()).then(() => readPreferences(true)); };
     window.addEventListener("tcc:privacy-open", reopen);
-    return () => window.removeEventListener("tcc:privacy-open", reopen);
+    return () => {
+      disposed = true;
+      window.removeEventListener("tcc:privacy-open", reopen);
+    };
   }, []);
 
   function save(value: Preferences) {
@@ -101,23 +115,33 @@ export function PrivacyPreferences() {
 
       <p className="text-xs leading-relaxed text-white/80">
         {gpc
-          ? "We use optional site analytics. Your browser's Global Privacy Control has disabled advertising measurement and email matching."
-          : "With permission, we use cookies for analytics and ad measurement and share hashed form emails with Google to measure conversions."}
+          ? "Your browser's Global Privacy Control has disabled optional measurement."
+          : "We use optional analytics and ad measurement, including sharing hashed form emails with Google to measure conversions."}
         {" "}<Link to="/privacy" className="text-[#BCE6EA] underline underline-offset-2">Privacy Policy</Link>
       </p>
 
       <div id="tcc-privacy-settings" hidden={!expanded}>
-        <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/15 pt-3 text-xs">
-          <span className="font-semibold">Essential features</span>
-          <span className="text-white/75">Always on</span>
-        </div>
-        <fieldset className="mt-1 divide-y divide-white/15">
-          <legend className="sr-only">Optional privacy preferences</legend>
-          <PreferenceToggle id="tcc-analytics" title="Site analytics" description="Understand how the site is used." checked={choice.analytics} onChange={analytics => setChoice(prev => ({ ...prev, analytics }))} />
-          <PreferenceToggle id="tcc-ads" title="Ad measurement" description="Measure whether ads lead to inquiries." checked={choice.ads} disabled={gpc} onChange={ads => setChoice(prev => ({ ...prev, ads, email: ads && prev.email }))} />
-          <PreferenceToggle id="tcc-email" title="Email conversion matching" description={gpc ? "Disabled by Global Privacy Control." : !choice.ads ? "Enable ad measurement to use this option." : "Share a hashed version of your submitted email with Google for conversion measurement only."} checked={choice.email} disabled={gpc || !choice.ads} onChange={email => setChoice(prev => ({ ...prev, email }))} />
+        <fieldset className="mt-3 divide-y divide-white/15 border-t border-white/15">
+          <legend className="sr-only">Privacy preferences</legend>
+          <PreferenceToggle id="tcc-required" title="Required" description="Essential security and site functionality." checked disabled onChange={() => {}} />
+          {bundled ? (
+            <PreferenceToggle
+              id="tcc-optional"
+              title="Optional"
+              description={gpc ? "Disabled by Global Privacy Control." : "Analytics, ad measurement, and hashed email matching for conversion measurement only."}
+              checked={choice.analytics && choice.ads && choice.email}
+              disabled={gpc}
+              onChange={enabled => setChoice(enabled ? optionalOn : essentialOnly)}
+            />
+          ) : (
+            <>
+              <PreferenceToggle id="tcc-analytics" title="Site analytics" description="Understand how the site is used." checked={choice.analytics} onChange={analytics => setChoice(prev => ({ ...prev, analytics }))} />
+              <PreferenceToggle id="tcc-ads" title="Ad measurement" description="Measure whether ads lead to inquiries." checked={choice.ads} onChange={ads => setChoice(prev => ({ ...prev, ads, email: ads && prev.email }))} />
+              <PreferenceToggle id="tcc-email" title="Email conversion matching" description={!choice.ads ? "Enable ad measurement to use this option." : "Share a hashed version of your submitted email with Google for conversion measurement only."} checked={choice.email} disabled={!choice.ads} onChange={email => setChoice(prev => ({ ...prev, email }))} />
+            </>
+          )}
         </fieldset>
-        <p className="mt-2 text-xs leading-snug text-white/75">Optional switches can be left off. No personalized advertising. Change preferences in the footer. Saving refreshes the page.</p>
+        <p className="mt-2 text-xs leading-snug text-white/75">Optional measurement can be turned off. Change preferences in the footer. Saving refreshes the page.</p>
       </div>
 
       {error && <p role="alert" className="mt-3 text-xs leading-relaxed text-[#FECACA]">Your browser could not save preferences. Optional measurement remains denied.</p>}
