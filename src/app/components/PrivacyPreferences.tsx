@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import "./PrivacyPreferences.css";
 
 type Preferences = { analytics: boolean; ads: boolean; email: boolean };
 const essentialOnly: Preferences = { analytics: false, ads: false, email: false };
@@ -28,29 +30,27 @@ type ToggleProps = {
 
 function PreferenceToggle({ id, title, description, checked, disabled = false, onChange }: ToggleProps) {
   return (
-    <label className={`flex min-h-11 items-center justify-between gap-3 py-2 ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`}>
-      <span className="min-w-0">
-        <span id={`${id}-label`} className="block text-xs font-semibold text-white">{title}</span>
-        <span id={`${id}-description`} className="mt-0.5 block text-xs leading-snug text-white/75">{description}</span>
+    <label className="tcc-privacy__row">
+      <span className="tcc-privacy__row-text">
+        <span id={`${id}-label`} className="tcc-privacy__row-title">{title}</span>
+        <span id={`${id}-description`} className="tcc-privacy__row-description">{description}</span>
       </span>
-      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center">
+      <span className="tcc-privacy__switch">
         <input
           type="checkbox"
           role="switch"
-          className="peer sr-only"
+          className="sr-only"
           aria-labelledby={`${id}-label`}
           aria-describedby={`${id}-description`}
           checked={checked}
           disabled={disabled}
           onChange={e => onChange(e.target.checked)}
         />
-        <span aria-hidden="true" className="relative h-6 w-10 rounded-full border border-white/40 bg-white/15 transition-colors after:absolute after:left-[3px] after:top-[3px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform peer-checked:border-[#117C92] peer-checked:bg-[#117C92] peer-checked:after:translate-x-4 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#78C9D3] peer-disabled:opacity-50 motion-reduce:transition-none motion-reduce:after:transition-none" />
+        <span aria-hidden="true" className="tcc-privacy__track" />
       </span>
     </label>
   );
 }
-
-const actionClass = "min-h-11 flex-1 rounded-md border border-[#78C9D3]/70 px-2 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#78C9D3]";
 
 export function PrivacyPreferences() {
   const [open, setOpen] = useState(false);
@@ -106,24 +106,23 @@ export function PrivacyPreferences() {
   return (
     <aside
       aria-labelledby="tcc-privacy-heading"
-      className="fixed bottom-3 right-3 z-[70] w-80 max-w-[calc(100vw_-_1.5rem)] max-h-[calc(100dvh_-_1.5rem)] overflow-y-auto rounded-lg border border-[#117C92]/50 bg-[#0A1628] p-3.5 text-white shadow-xl sm:bottom-5 sm:right-5 sm:max-h-[calc(100dvh_-_2.5rem)]"
-      style={{ fontFamily: "var(--font-sans)" }}
+      className="tcc-privacy"
     >
-      <h2 ref={heading} tabIndex={-1} id="tcc-privacy-heading" className="mb-2 text-sm font-semibold">
+      <h2 ref={heading} tabIndex={-1} id="tcc-privacy-heading" className="tcc-privacy__heading">
         {expanded ? "Privacy preferences" : "Privacy choices"}
       </h2>
 
-      <p className="text-xs leading-relaxed text-white/80">
+      <p className="tcc-privacy__intro">
         {gpc
           ? "Your browser's Global Privacy Control has disabled optional measurement."
           : "We use optional analytics and ad measurement, including sharing hashed form emails with Google to measure conversions."}
-        {" "}<Link to="/privacy" className="text-[#BCE6EA] underline underline-offset-2">Privacy Policy</Link>
+        {" "}<Link to="/privacy" className="tcc-privacy__link">Privacy Policy</Link>
       </p>
 
       <div id="tcc-privacy-settings" hidden={!expanded}>
-        <fieldset className="mt-3 divide-y divide-white/15 border-t border-white/15">
+        <fieldset className="tcc-privacy__fields">
           <legend className="sr-only">Privacy preferences</legend>
-          <PreferenceToggle id="tcc-required" title="Required" description="Essential security and site functionality." checked disabled onChange={() => {}} />
+          <PreferenceToggle id="tcc-required" title="Required" description="Essential site functionality. Always on." checked disabled onChange={() => {}} />
           {bundled ? (
             <PreferenceToggle
               id="tcc-optional"
@@ -141,18 +140,18 @@ export function PrivacyPreferences() {
             </>
           )}
         </fieldset>
-        <p className="mt-2 text-xs leading-snug text-white/75">Optional measurement can be turned off. Change preferences in the footer. Saving refreshes the page.</p>
+        <p className="tcc-privacy__note">Optional measurement can be turned off. Change preferences in the footer. Saving refreshes the page.</p>
       </div>
 
-      {error && <p role="alert" className="mt-3 text-xs leading-relaxed text-[#FECACA]">Your browser could not save preferences. Optional measurement remains denied.</p>}
+      {error && <p role="alert" className="tcc-privacy__error">Your browser could not save preferences. Optional measurement remains denied.</p>}
 
-      <div className="mt-3 flex">
+      <div className="tcc-privacy__actions">
         {expanded ? (
-          <button type="button" className={actionClass} onClick={() => save(choice)}>Save preferences</button>
+          <button type="button" className="tcc-privacy__action" onClick={() => save(choice)}><span>Save preferences</span><ArrowRight size={15} aria-hidden="true" /></button>
         ) : (
           <button
             type="button"
-            className={actionClass}
+            className="tcc-privacy__action"
             aria-expanded={expanded}
             aria-controls="tcc-privacy-settings"
             onClick={() => {
@@ -160,12 +159,12 @@ export function PrivacyPreferences() {
               requestAnimationFrame(() => heading.current?.focus());
             }}
           >
-            Update preferences
+            <span>Update preferences</span><ArrowRight size={15} aria-hidden="true" />
           </button>
         )}
       </div>
 
-      {error && <button type="button" className="mt-2 min-h-11 text-xs underline" onClick={() => setOpen(false)}>Continue with essential features</button>}
+      {error && <button type="button" className="tcc-privacy__continue" onClick={() => setOpen(false)}>Continue with essential features</button>}
     </aside>
   );
 }
