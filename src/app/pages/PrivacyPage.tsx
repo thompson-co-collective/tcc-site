@@ -78,7 +78,7 @@ export default function PrivacyPage() {
               fontFamily: 'var(--font-sans)',
             }}
           >
-            Effective Date: March 1, 2026 · Last Updated: March 1, 2026
+            Effective Date: March 1, 2026 · Last Updated: December 18, 2026
           </p>
         </div>
       </section>
@@ -121,10 +121,10 @@ export default function PrivacyPage() {
             >
               We've written this policy to be readable — not to bury the important parts. If you have questions about anything here, email us directly at{' '}
               <a 
-                href="mailto:hello@thompsonco.com"
+                href="mailto:hello@thompsoncollective.co"
                 className="text-[#117C92] hover:underline"
               >
-                hello@thompsonco.com
+                hello@thompsoncollective.co
               </a>.
             </p>
           </div>
@@ -143,7 +143,7 @@ export default function PrivacyPage() {
               color: '#374151',
             }}
           >
-            This Privacy Policy explains how Thompson & Co Collective ("we," "us," or "our") collects, uses, and protects information when you visit thompsonco.com, use our tools, or engage with us directly. It applies to all visitors, regardless of location, with specific additional rights for California residents noted in Section 9.
+            This Privacy Policy explains how Thompson & Co Collective ("we," "us," or "our") collects, uses, and protects information when you visit thompsoncollective.co, use our tools, or engage with us directly. It applies to all visitors, regardless of location, with specific additional rights for California residents noted in Section 9.
           </p>
         </div>
       </section>
@@ -197,7 +197,7 @@ export default function PrivacyPage() {
               }}
             >
               <p><strong>Mailing address:</strong> Lake Norman, NC</p>
-              <p><strong>Contact:</strong> <a href="mailto:hello@thompsonco.com" className="text-[#117C92] hover:underline">hello@thompsonco.com</a></p>
+              <p><strong>Contact:</strong> <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">hello@thompsoncollective.co</a></p>
             </div>
           </div>
         </div>
@@ -390,7 +390,7 @@ export default function PrivacyPage() {
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                <span>To measure the performance of our content and outreach</span>
+                <span>To measure the performance of our content, outreach, and advertising, including whether an advertisement led to a completed inquiry. When enabled, we use voluntarily provided email addresses for conversion measurement according to your saved measurement preferences and affirmative consent where required.</span>
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
@@ -464,13 +464,16 @@ export default function PrivacyPage() {
                   color: '#0A1220',
                 }}
               >
-                Google Analytics
+                Google Analytics and Google Ads
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
                 We use Google Analytics to understand site traffic and visitor behavior. Google may receive usage data including IP address (anonymized where possible), pages visited, and device information. Google's privacy policy governs their use of this data. You can opt out of Google Analytics tracking at{' '}
                 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">
                   tools.google.com/dlpage/gaoptout
                 </a>.
+              </p>
+              <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151', marginTop: '0.75rem' }}>
+                If we enable Google Analytics user-provided data collection or Google Ads enhanced conversions, and your saved privacy preferences permit email-based measurement (with affirmative consent where required), we may send a SHA-256 hashed version of your email address to Google to help match a completed inquiry to prior ad interactions and improve conversion measurement. Google provides these measurement services on our behalf. Hashing reduces exposure of the original email address but does not make it anonymous. We will not use your submitted email for personalized advertising or customer-list targeting under this measurement permission. We will not require this permission to respond to your inquiry. Read more about <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">Google's privacy practices</a> and <a href="https://support.google.com/adspolicy/answer/9755941" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">how Google uses enhanced conversion data</a>.
               </p>
             </div>
 
@@ -586,7 +589,7 @@ export default function PrivacyPage() {
                 What We Do Not Do
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
-                We do not sell your personal information to third parties. We do not share your information with advertisers for their own marketing purposes. We do not use your data for AI model training.
+                We do not sell personal information for money or use your data for AI model training. We disclose information to service providers and measurement partners for the purposes described above. Some disclosures involving advertising technology may constitute sharing or targeted advertising under applicable privacy laws; you may exercise applicable opt-out rights as described below.
               </p>
             </div>
           </div>
@@ -666,7 +669,7 @@ export default function PrivacyPage() {
                 Analytics cookies
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
-                Used to understand how visitors interact with the site. Includes Google Analytics cookies (_ga, _gid, _gat). These cookies do not identify you personally — they track aggregated behavior across all visitors.
+                Used to understand how visitors interact with the site. Includes Google Analytics cookies (_ga, _gid, _gat). These cookies can distinguish browsers or devices and help us understand usage patterns; associated identifiers may be personal information under applicable law.
               </p>
             </div>
 
@@ -684,7 +687,7 @@ export default function PrivacyPage() {
                 Marketing cookies
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
-                Used to measure content performance. Includes the Meta Pixel cookie (_fbp). This cookie helps us understand whether visitors who engaged with our Meta presence later visited our site.
+                Used to measure content and advertising performance, including interactions associated with Google Ads and Meta Pixel. Advertising measurement and advertising personalization are distinct purposes. Where consent is required, we will obtain it before activating the relevant optional tracking.
               </p>
             </div>
 
@@ -706,7 +709,7 @@ export default function PrivacyPage() {
                 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">
                   tools.google.com/dlpage/gaoptout
                 </a>{' '}
-                and manage Meta cookie preferences through your Facebook settings.
+                and manage Meta cookie preferences through your Facebook settings. Our privacy choices panel groups optional site analytics, advertising measurement, and email-based conversion matching for visitors identified as being in the United States. Optional measurement may be preselected for these visitors, but measurement permission is not granted until preferences are saved. Visitors outside the United States or whose region cannot be determined are offered separate, initially disabled choices. We use a coarse country-level indication from Cloudflare to select the appropriate privacy experience; we do not store your IP address in the preference record. You can reopen the panel using Privacy choices in the site footer. Preferences are stored in your browser for up to 180 days; saving your choices reloads the page. If your browser sends a Global Privacy Control signal, we disable optional measurement in that browser. Before enabling email-based conversion matching, we will verify that these choices are enforced by our measurement systems. Declining or withdrawing this permission will not affect our ability to respond to your inquiry. You may also contact us using the details below to request assistance with your privacy choices.
               </p>
             </div>
           </div>
@@ -843,8 +846,8 @@ export default function PrivacyPage() {
               }}
             >
               No method of transmission over the internet is completely secure. While we work to protect your information, we cannot guarantee absolute security. If you believe your information has been compromised, contact us immediately at{' '}
-              <a href="mailto:hello@thompsonco.com" className="text-[#117C92] hover:underline">
-                hello@thompsonco.com
+              <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+                hello@thompsoncollective.co
               </a>.
             </p>
           </div>
@@ -906,7 +909,7 @@ export default function PrivacyPage() {
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                <span>Withdraw consent for email communications at any time by unsubscribing</span>
+                <span>Withdraw consent for email communications at any time by unsubscribing, and withdraw permission for optional email-based advertising measurement or exercise applicable advertising-related opt-out rights. Withdrawal applies to future processing and does not invalidate processing that was lawful before withdrawal.</span>
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
@@ -923,8 +926,8 @@ export default function PrivacyPage() {
               }}
             >
               To exercise any of these rights, email us at{' '}
-              <a href="mailto:hello@thompsonco.com" className="text-[#117C92] hover:underline">
-                hello@thompsonco.com
+              <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+                hello@thompsoncollective.co
               </a>. We will respond within 30 days.
             </p>
           </div>
@@ -996,7 +999,7 @@ export default function PrivacyPage() {
                 </li>
                 <li className="flex items-start">
                   <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                  <span><strong>Right to opt out of sale</strong> — we do not sell personal information. This right is satisfied by our existing practice.</span>
+                  <span><strong>Right to opt out of sale or sharing</strong> — where applicable, you may direct us not to sell or share personal information, including sharing for cross-context behavioral advertising. You may submit a request using the contact details below. We will honor legally required opt-out preference signals where applicable.</span>
                 </li>
                 <li className="flex items-start">
                   <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
@@ -1020,8 +1023,8 @@ export default function PrivacyPage() {
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
                 Email{' '}
-                <a href="mailto:hello@thompsonco.com" className="text-[#117C92] hover:underline">
-                  hello@thompsonco.com
+                <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+                  hello@thompsoncollective.co
                 </a>{' '}
                 with the subject line 'California Privacy Request' and describe your request. We will verify your identity before processing and respond within 45 days. If we need additional time (up to 90 days total), we will notify you in writing.
               </p>
@@ -1173,8 +1176,8 @@ export default function PrivacyPage() {
             }}
           >
             Our site is not directed to children under the age of 18. We do not knowingly collect personal information from anyone under 18. If you believe we have inadvertently collected information from a minor, contact us immediately at{' '}
-            <a href="mailto:hello@thompsonco.com" className="text-[#117C92] hover:underline">
-              hello@thompsonco.com
+            <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+              hello@thompsoncollective.co
             </a>{' '}
             and we will delete it promptly.
           </p>
@@ -1229,7 +1232,7 @@ export default function PrivacyPage() {
                 color: '#374151',
               }}
             >
-              Continued use of our site after changes are posted constitutes your acknowledgment of the updated policy.
+              Continued use of our site after changes are posted constitutes acknowledgment of the updated policy, not consent to optional processing. Where consent is required, we will obtain it separately.
             </p>
           </div>
         </div>
@@ -1286,13 +1289,13 @@ export default function PrivacyPage() {
               <p><strong>Thompson & Co Collective</strong></p>
               <p>Lake Norman, North Carolina</p>
               <p>
-                <a href="mailto:hello@thompsonco.com" className="text-[#117C92] hover:underline">
-                  hello@thompsonco.com
+                <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+                  hello@thompsoncollective.co
                 </a>
               </p>
               <p>
-                <a href="https://thompsonco.com" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">
-                  thompsonco.com
+                <a href="https://thompsoncollective.co" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">
+                  thompsoncollective.co
                 </a>
               </p>
             </div>

@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "r
 import { HelmetProvider } from "react-helmet-async";
 import { GlobalHeader } from "./components/GlobalHeader";
 import { GlobalFooter } from "./components/GlobalFooter";
+import { PrivacyPreferences } from "./components/PrivacyPreferences";
 import { ExitIntentPopup } from "./components/ExitIntentPopup";
 import { FloatingCTA } from "./components/FloatingCTA";
 import { PageViewTracker } from "./components/PageViewTracker";
@@ -136,6 +137,7 @@ export function AppContent() {
         <GlobalFooter />
         <ExitIntentPopup />
         <FloatingCTA />
+        <PrivacyPreferences />
       </div>
     </HelmetProvider>
   );

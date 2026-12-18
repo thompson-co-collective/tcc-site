@@ -27,7 +27,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://www.googletagmanager.com" />
-  <link rel="preconnect" href="https://www.clarity.ms" />
 
   <!-- Favicons and device icons -->
   <link rel="icon" href="/favicon.ico" />
@@ -36,6 +35,104 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#071923" />
+
+  <!-- TCC consent defaults must execute before GTM. Do not expose a global gtag shim. -->
+  <script id="tcc-consent-bootstrap">
+    (function () {
+      var key = "tcc_privacy_v2";
+      var maxAge = 180 * 24 * 60 * 60 * 1000;
+      var gpc = navigator.globalPrivacyControl === true;
+      var isUS = false;
+      var resolved = false;
+      var empty = { analytics: false, ads: false, email: false };
+      var choice = null;
+      var record = null;
+      window.dataLayer = window.dataLayer || [];
+      function command() { window.dataLayer.push(arguments); }
+      function normalize(value) {
+        if (gpc) return Object.assign({}, empty);
+        var ads = value.ads === true;
+        return { analytics: value.analytics === true, ads: ads, email: ads && value.email === true };
+      }
+      function signals(value) {
+        return {
+          analytics_storage: value.analytics ? "granted" : "denied",
+          ad_storage: value.ads ? "granted" : "denied",
+          ad_user_data: value.email ? "granted" : "denied",
+          ad_personalization: "denied",
+          functionality_storage: "denied",
+          personalization_storage: "denied",
+          security_storage: "granted"
+        };
+      }
+      function persist(value) {
+        localStorage.setItem(key, JSON.stringify(Object.assign({
+          version: 2,
+          savedAt: Date.now(),
+          mode: isUS ? "us" : "opt-in"
+        }, value)));
+      }
+      function clearStored() {
+        try { localStorage.removeItem(key); } catch (_) { /* Storage may be blocked. */ }
+      }
+      // A preselected US UI preference is not permission to send measurement data.
+      command("consent", "default", Object.assign(signals(empty), { wait_for_update: 1000 }));
+      try {
+        var saved = JSON.parse(localStorage.getItem(key) || "null");
+        if (saved && saved.version === 2 && Number.isFinite(saved.savedAt) &&
+            saved.savedAt <= Date.now() && Date.now() - saved.savedAt < maxAge &&
+            (saved.mode === "us" || saved.mode === "opt-in") &&
+            typeof saved.analytics === "boolean" && typeof saved.ads === "boolean" &&
+            typeof saved.email === "boolean") record = saved;
+      } catch (_) { /* Fail closed if storage is unavailable or corrupt. */ }
+
+      // Only an edge-confirmed US request may receive a default-on preference.
+      // An unavailable or non-US response uses the opt-in experience.
+      var timeout;
+      var controller = new AbortController();
+      var regionPromise = Promise.race([
+        fetch("/api/privacy-region", { cache: "no-store", credentials: "omit", signal: controller.signal })
+          .then(function (response) { return response.ok ? response.json() : null; }),
+        new Promise(function (resolve) { timeout = setTimeout(function () { controller.abort(); resolve(null); }, 900); })
+      ]).catch(function () { return null; }).then(function (region) {
+        clearTimeout(timeout);
+        isUS = Boolean(region && region.us === true);
+        gpc = gpc || Boolean(region && region.gpc === true);
+        resolved = true;
+        if (!record) return;
+        if (gpc) {
+          choice = Object.assign({}, empty);
+          try { persist(choice); } catch (_) { clearStored(); }
+        } else if (record.mode === "opt-in" || isUS || (!record.analytics && !record.ads && !record.email)) {
+          choice = normalize(record);
+        }
+        // A previously granted US preference is not treated as affirmative
+        // consent when the visitor is outside the US or the region is unknown.
+        if (choice) command("consent", "update", signals(choice));
+      });
+      window.tccConsent = {
+        get: function () { return choice ? Object.assign({}, choice) : null; },
+        get gpc() { return gpc; },
+        get isUS() { return isUS; },
+        ready: regionPromise,
+        save: function (value) {
+          if (!resolved) return false;
+          var next = normalize(value);
+          try {
+            persist(next);
+          } catch (_) {
+            choice = null;
+            clearStored();
+            command("consent", "update", signals(empty));
+            return false;
+          }
+          choice = next;
+          command("consent", "update", signals(choice));
+          return true;
+        }
+      };
+    })();
+  </script>
 
   <!-- Google Tag Manager (proxied through thompsoncollective.co/analytics) -->
   <script>
@@ -49,12 +146,7 @@
 </head>
 
 <body>
-  <!-- Google Tag Manager (noscript, proxied) -->
-  <noscript>
-    <iframe src="https://thompsoncollective.co/analytics/ns.html?id=GTM-T2V6LFPF"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe>
-  </noscript>
-  <!-- End Google Tag Manager (noscript) -->
+  <!-- No noscript tracking iframe: JavaScript consent controls must be available. -->
 
   <div id="root"></div>
 
