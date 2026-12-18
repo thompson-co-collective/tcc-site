@@ -8,7 +8,8 @@ const templatePath = join(outputDirectory, "index.html");
 const {
   INDEXABLE_ROUTES,
   PRERENDER_ROUTES,
-  SOCIAL_IMAGE_URL,
+  getRouteSocialImage,
+  HOME_HERO,
   canonicalUrl,
   render,
   resolveRouteSeo,
@@ -38,6 +39,7 @@ function applySeoHead(html, route, includeCanonical = true) {
   const description = escapeHtml(seo.description);
   const robots = seo.robots || "index,follow";
   const ogType = seo.ogType || "website";
+  const socialImage = getRouteSocialImage(seo);
 
   let result = replaceTag(html, /<title>.*?<\/title>/s, `<title>${title}</title>`);
   result = replaceTag(
@@ -63,7 +65,11 @@ function applySeoHead(html, route, includeCanonical = true) {
     "og:url": canonical,
     "og:title": seo.title,
     "og:description": seo.description,
-    "og:image": SOCIAL_IMAGE_URL,
+    "og:image": socialImage.url,
+    "og:image:alt": socialImage.alt,
+    "og:image:width": String(socialImage.width),
+    "og:image:height": String(socialImage.height),
+    "og:image:type": socialImage.type,
   };
   for (const [property, value] of Object.entries(propertyValues)) {
     result = replaceTag(
@@ -78,7 +84,8 @@ function applySeoHead(html, route, includeCanonical = true) {
     "twitter:url": canonical,
     "twitter:title": seo.title,
     "twitter:description": seo.description,
-    "twitter:image": SOCIAL_IMAGE_URL,
+    "twitter:image": socialImage.url,
+    "twitter:image:alt": socialImage.alt,
   };
   for (const [name, value] of Object.entries(nameValues)) {
     result = replaceTag(
@@ -88,6 +95,14 @@ function applySeoHead(html, route, includeCanonical = true) {
     );
   }
 
+  // Only the homepage gets hero image priority. Media and srcset match the
+  // picture exactly, preventing a duplicate desktop/mobile download.
+  if (route === "/") {
+    const preloads = [HOME_HERO.mobile, HOME_HERO.desktop].map((variant) =>
+      `<link rel="preload" as="image" type="image/webp" media="${variant.media}" imagesrcset="${escapeHtml(variant.srcSet)}" imagesizes="${HOME_HERO.sizes}" fetchpriority="high" />`
+    ).join("\n  ");
+    result = result.replace("</head>", `  ${preloads}\n</head>`);
+  }
   return result;
 }
 

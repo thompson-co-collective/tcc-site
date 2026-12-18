@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import {
   canonicalUrl,
+  getRouteSocialImage,
   normalizePath,
   resolveRouteSeo,
 } from "../seo/routeSeo";
@@ -53,10 +54,18 @@ export function RouteMetaManager() {
     setOrCreatePropertyMeta("og:url", canonicalHref);
     setOrCreatePropertyMeta("og:title", routeSeo.title);
     setOrCreatePropertyMeta("og:description", routeSeo.description);
+    const socialImage = getRouteSocialImage(routeSeo);
+    setOrCreatePropertyMeta("og:image", socialImage.url);
+    setOrCreatePropertyMeta("og:image:alt", socialImage.alt);
+    setOrCreatePropertyMeta("og:image:width", String(socialImage.width));
+    setOrCreatePropertyMeta("og:image:height", String(socialImage.height));
+    setOrCreatePropertyMeta("og:image:type", socialImage.type);
 
     setOrCreateNameMeta("twitter:url", canonicalHref);
     setOrCreateNameMeta("twitter:title", routeSeo.title);
     setOrCreateNameMeta("twitter:description", routeSeo.description);
+    setOrCreateNameMeta("twitter:image", socialImage.url);
+    setOrCreateNameMeta("twitter:image:alt", socialImage.alt);
   }, [pathname]);
 
   return null;
