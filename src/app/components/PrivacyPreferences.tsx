@@ -14,8 +14,44 @@ declare global {
   }
 }
 
+type ToggleProps = {
+  id: string;
+  title: string;
+  description: string;
+  checked: boolean;
+  disabled?: boolean;
+  onChange: (checked: boolean) => void;
+};
+
+function PreferenceToggle({ id, title, description, checked, disabled = false, onChange }: ToggleProps) {
+  return (
+    <label className={`flex min-h-11 items-center justify-between gap-3 py-2 ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`}>
+      <span className="min-w-0">
+        <span id={`${id}-label`} className="block text-xs font-semibold text-white">{title}</span>
+        <span id={`${id}-description`} className="mt-0.5 block text-xs leading-snug text-white/75">{description}</span>
+      </span>
+      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center">
+        <input
+          type="checkbox"
+          role="switch"
+          className="peer sr-only"
+          aria-labelledby={`${id}-label`}
+          aria-describedby={`${id}-description`}
+          checked={checked}
+          disabled={disabled}
+          onChange={e => onChange(e.target.checked)}
+        />
+        <span aria-hidden="true" className="relative h-6 w-10 rounded-full border border-white/40 bg-white/15 transition-colors after:absolute after:left-[3px] after:top-[3px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform peer-checked:border-[#117C92] peer-checked:bg-[#117C92] peer-checked:after:translate-x-4 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#78C9D3] peer-disabled:opacity-50 motion-reduce:transition-none motion-reduce:after:transition-none" />
+      </span>
+    </label>
+  );
+}
+
+const actionClass = "min-h-11 flex-1 rounded-md border border-[#78C9D3]/70 px-2 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#78C9D3]";
+
 export function PrivacyPreferences() {
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [choice, setChoice] = useState<Preferences>(essentialOnly);
   const [gpc, setGpc] = useState(false);
   const [error, setError] = useState(false);
@@ -31,6 +67,7 @@ export function PrivacyPreferences() {
     const reopen = () => {
       setChoice(api.get() ?? essentialOnly);
       setError(false);
+      setExpanded(true);
       setOpen(true);
       requestAnimationFrame(() => heading.current?.focus());
     };
@@ -53,33 +90,58 @@ export function PrivacyPreferences() {
   if (!open) return null;
 
   return (
-    <aside aria-labelledby="tcc-privacy-heading" className="fixed bottom-3 left-3 right-3 z-[70] max-h-[85vh] overflow-y-auto rounded-lg border border-[#117C92]/40 bg-[#0A1628] p-5 text-white shadow-2xl sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-lg" style={{ fontFamily: "var(--font-sans)" }}>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-[#78C9D3]">Thompson &amp; Co Collective</p>
-      <h2 ref={heading} tabIndex={-1} id="tcc-privacy-heading" className="mb-2 text-xl font-semibold">Your privacy choices</h2>
-      <p className="mb-4 text-sm leading-relaxed text-white/80">Essential features remain available. Choose whether to allow optional measurement. You can change your choices any time from our footer.</p>
-      <fieldset className="space-y-3">
-        <legend className="sr-only">Optional privacy preferences</legend>
-        <label className="flex items-start gap-3 text-sm">
-          <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#117C92]" checked={choice.analytics} onChange={e => setChoice(prev => ({ ...prev, analytics: e.target.checked }))} />
-          <span><strong>Site analytics</strong><span className="block text-white/75">Help us understand site usage and improve the experience.</span></span>
-        </label>
-        <label className="flex items-start gap-3 text-sm">
-          <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#117C92]" disabled={gpc} checked={choice.ads} onChange={e => setChoice(prev => ({ ...prev, ads: e.target.checked, email: e.target.checked && prev.email }))} />
-          <span><strong>Advertising measurement</strong><span className="block text-white/75">Help us understand whether ads lead to inquiries.</span></span>
-        </label>
-        <label className="flex items-start gap-3 text-sm">
-          <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#117C92]" disabled={gpc || !choice.ads} checked={choice.email} onChange={e => setChoice(prev => ({ ...prev, email: e.target.checked }))} />
-          <span><strong>Email-based conversion matching</strong><span className="block text-white/75">If enabled, allow a hashed version of your submitted email to be used by Google for conversion measurement, not personalized ads.</span></span>
-        </label>
-      </fieldset>
-      {gpc && <p className="mt-3 text-xs text-[#BCE6EA]">Your browser's Global Privacy Control is active. Advertising options are disabled.</p>}
-      <p className="mt-4 text-xs leading-relaxed text-white/75">Personalized advertising is not enabled by these choices. Saving reloads this page. <Link to="/privacy" className="underline text-[#BCE6EA]">Privacy Policy</Link></p>
-      {error && <p role="alert" className="mt-3 text-sm text-[#FECACA]">Your browser could not save preferences. Optional measurement remains denied. You can continue using the site.</p>}
-      <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" className="flex-1 rounded border border-[#78C9D3] px-3 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2" onClick={() => save(essentialOnly)}>Essential only</button>
-        <button type="button" className="flex-1 rounded border border-[#78C9D3] px-3 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2" onClick={() => save(choice)}>Save choices</button>
+    <aside
+      aria-labelledby="tcc-privacy-heading"
+      className="fixed bottom-3 right-3 z-[70] w-[calc(100%-1.5rem)] max-w-[320px] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-lg border border-[#117C92]/50 bg-[#0A1628] p-3.5 text-white shadow-xl sm:bottom-5 sm:right-5 sm:max-h-[calc(100dvh-2.5rem)]"
+      style={{ fontFamily: "var(--font-sans)" }}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <h2 ref={heading} tabIndex={-1} id="tcc-privacy-heading" className="text-sm font-semibold">Privacy choices</h2>
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls="tcc-privacy-settings"
+          className="flex min-h-11 shrink-0 items-center gap-1 rounded text-xs text-[#BCE6EA] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          onClick={() => setExpanded(value => !value)}
+        >
+          {expanded ? "Hide settings" : "Settings"}
+          <span aria-hidden="true" className={`inline-block h-1.5 w-1.5 border-b border-r border-current ${expanded ? "rotate-[225deg]" : "rotate-45 -translate-y-0.5"}`} />
+        </button>
       </div>
-      {error && <button type="button" className="mt-3 text-sm underline" onClick={() => setOpen(false)}>Continue with essential features</button>}
+
+      <p className="text-xs leading-relaxed text-white/80">
+        {gpc
+          ? "We use optional site analytics. Your browser's Global Privacy Control has disabled advertising measurement and email matching."
+          : "We use optional analytics and ad measurement, including matching hashed emails you submit with Google to measure ad conversions."}
+        {" "}<Link to="/privacy" className="text-[#BCE6EA] underline underline-offset-2">Privacy Policy</Link>
+      </p>
+
+      <div id="tcc-privacy-settings" hidden={!expanded}>
+        <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/15 pt-3 text-xs">
+          <span className="font-semibold">Essential features</span>
+          <span className="text-white/75">Always on</span>
+        </div>
+        <fieldset className="mt-1 divide-y divide-white/15">
+          <legend className="sr-only">Optional privacy preferences</legend>
+          <PreferenceToggle id="tcc-analytics" title="Site analytics" description="Understand how the site is used." checked={choice.analytics} onChange={analytics => setChoice(prev => ({ ...prev, analytics }))} />
+          <PreferenceToggle id="tcc-ads" title="Ad measurement" description="Measure whether ads lead to inquiries." checked={choice.ads} disabled={gpc} onChange={ads => setChoice(prev => ({ ...prev, ads, email: ads && prev.email }))} />
+          <PreferenceToggle id="tcc-email" title="Email conversion matching" description={gpc ? "Disabled by Global Privacy Control." : !choice.ads ? "Enable ad measurement to use this option." : "Share a hashed version of your submitted email with Google for conversion measurement only."} checked={choice.email} disabled={gpc || !choice.ads} onChange={email => setChoice(prev => ({ ...prev, email }))} />
+        </fieldset>
+        <p className="mt-2 text-xs leading-snug text-white/75">No personalized advertising. Change choices in the footer. Saving refreshes the page.</p>
+      </div>
+
+      {error && <p role="alert" className="mt-3 text-xs leading-relaxed text-[#FECACA]">Your browser could not save preferences. Optional measurement remains denied.</p>}
+
+      <div className="mt-3 flex gap-2">
+        <button type="button" className={actionClass} onClick={() => save(essentialOnly)}>Essential only</button>
+        {expanded ? (
+          <button type="button" className={actionClass} onClick={() => save(choice)}>Save choices</button>
+        ) : (
+          <button type="button" className={actionClass} onClick={() => save({ analytics: true, ads: !gpc, email: !gpc })}>{gpc ? "Allow analytics" : "Allow all"}</button>
+        )}
+      </div>
+
+      {error && <button type="button" className="mt-2 min-h-11 text-xs underline" onClick={() => setOpen(false)}>Continue with essential features</button>}
     </aside>
   );
 }
