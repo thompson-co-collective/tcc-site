@@ -92,7 +92,7 @@ export function PrivacyPreferences() {
   return (
     <aside
       aria-labelledby="tcc-privacy-heading"
-      className="fixed bottom-3 right-3 z-[70] w-[calc(100%-1.5rem)] max-w-[320px] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-lg border border-[#117C92]/50 bg-[#0A1628] p-3.5 text-white shadow-xl sm:bottom-5 sm:right-5 sm:max-h-[calc(100dvh-2.5rem)]"
+      className="fixed bottom-3 right-3 z-[70] w-80 max-w-[calc(100vw_-_1.5rem)] max-h-[calc(100dvh_-_1.5rem)] overflow-y-auto rounded-lg border border-[#117C92]/50 bg-[#0A1628] p-3.5 text-white shadow-xl sm:bottom-5 sm:right-5 sm:max-h-[calc(100dvh_-_2.5rem)]"
       style={{ fontFamily: "var(--font-sans)" }}
     >
       <div className="flex items-center justify-between gap-2">
@@ -112,7 +112,7 @@ export function PrivacyPreferences() {
       <p className="text-xs leading-relaxed text-white/80">
         {gpc
           ? "We use optional site analytics. Your browser's Global Privacy Control has disabled advertising measurement and email matching."
-          : "We use optional analytics and ad measurement, including matching hashed emails you submit with Google to measure ad conversions."}
+          : "With permission, we use cookies for analytics and ad measurement and share hashed form emails with Google to measure conversions."}
         {" "}<Link to="/privacy" className="text-[#BCE6EA] underline underline-offset-2">Privacy Policy</Link>
       </p>
 
