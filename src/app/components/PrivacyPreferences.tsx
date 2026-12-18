@@ -95,19 +95,9 @@ export function PrivacyPreferences() {
       className="fixed bottom-3 right-3 z-[70] w-80 max-w-[calc(100vw_-_1.5rem)] max-h-[calc(100dvh_-_1.5rem)] overflow-y-auto rounded-lg border border-[#117C92]/50 bg-[#0A1628] p-3.5 text-white shadow-xl sm:bottom-5 sm:right-5 sm:max-h-[calc(100dvh_-_2.5rem)]"
       style={{ fontFamily: "var(--font-sans)" }}
     >
-      <div className="flex items-center justify-between gap-2">
-        <h2 ref={heading} tabIndex={-1} id="tcc-privacy-heading" className="text-sm font-semibold">Privacy choices</h2>
-        <button
-          type="button"
-          aria-expanded={expanded}
-          aria-controls="tcc-privacy-settings"
-          className="flex min-h-11 shrink-0 items-center gap-1 rounded text-xs text-[#BCE6EA] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-          onClick={() => setExpanded(value => !value)}
-        >
-          {expanded ? "Hide settings" : "Settings"}
-          <span aria-hidden="true" className={`inline-block h-1.5 w-1.5 border-b border-r border-current ${expanded ? "rotate-[225deg]" : "rotate-45 -translate-y-0.5"}`} />
-        </button>
-      </div>
+      <h2 ref={heading} tabIndex={-1} id="tcc-privacy-heading" className="mb-2 text-sm font-semibold">
+        {expanded ? "Privacy preferences" : "Privacy choices"}
+      </h2>
 
       <p className="text-xs leading-relaxed text-white/80">
         {gpc
@@ -127,17 +117,27 @@ export function PrivacyPreferences() {
           <PreferenceToggle id="tcc-ads" title="Ad measurement" description="Measure whether ads lead to inquiries." checked={choice.ads} disabled={gpc} onChange={ads => setChoice(prev => ({ ...prev, ads, email: ads && prev.email }))} />
           <PreferenceToggle id="tcc-email" title="Email conversion matching" description={gpc ? "Disabled by Global Privacy Control." : !choice.ads ? "Enable ad measurement to use this option." : "Share a hashed version of your submitted email with Google for conversion measurement only."} checked={choice.email} disabled={gpc || !choice.ads} onChange={email => setChoice(prev => ({ ...prev, email }))} />
         </fieldset>
-        <p className="mt-2 text-xs leading-snug text-white/75">No personalized advertising. Change choices in the footer. Saving refreshes the page.</p>
+        <p className="mt-2 text-xs leading-snug text-white/75">Optional switches can be left off. No personalized advertising. Change preferences in the footer. Saving refreshes the page.</p>
       </div>
 
       {error && <p role="alert" className="mt-3 text-xs leading-relaxed text-[#FECACA]">Your browser could not save preferences. Optional measurement remains denied.</p>}
 
-      <div className="mt-3 flex gap-2">
-        <button type="button" className={actionClass} onClick={() => save(essentialOnly)}>Essential only</button>
+      <div className="mt-3 flex">
         {expanded ? (
-          <button type="button" className={actionClass} onClick={() => save(choice)}>Save choices</button>
+          <button type="button" className={actionClass} onClick={() => save(choice)}>Save preferences</button>
         ) : (
-          <button type="button" className={actionClass} onClick={() => save({ analytics: true, ads: !gpc, email: !gpc })}>{gpc ? "Allow analytics" : "Allow all"}</button>
+          <button
+            type="button"
+            className={actionClass}
+            aria-expanded={expanded}
+            aria-controls="tcc-privacy-settings"
+            onClick={() => {
+              setExpanded(true);
+              requestAnimationFrame(() => heading.current?.focus());
+            }}
+          >
+            Update preferences
+          </button>
         )}
       </div>
 
