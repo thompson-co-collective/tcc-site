@@ -33,7 +33,7 @@ export default function RecruitmentMarketingPage() {
   return (
     <main id="main-content">
       <ServiceHero
-        breadcrumb="Recruitment Marketing"
+        breadcrumb="Recruitment Marketing & Talent Attraction"
         eyebrow="Talent Attraction"
         title={
           <>

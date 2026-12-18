@@ -77,7 +77,7 @@ export default function CapabilitiesPage() {
   return (
     <main id="main-content">
       <ServiceHero
-        eyebrow="Capabilities"
+        eyebrow="Services"
         title="Employer brand, talent attraction and analytics. Built as one system."
         lead="We connect what you promise candidates, how you reach them and what you can prove, from first search to accepted offer."
         audience="Senior-led consulting for CHROs, talent acquisition and employer brand leaders."

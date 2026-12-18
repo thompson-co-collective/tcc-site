@@ -27,7 +27,7 @@ export default function EmployerBrandPage() {
   return (
     <main id="main-content">
       <ServiceHero
-        breadcrumb="Employer Brand"
+        breadcrumb="Employer Brand & Candidate Experience"
         eyebrow="Employer Brand"
         title="Employer brand and EVP consulting grounded in evidence."
         lead="Understand where your employer promise and the candidate experience diverge. Validate what is credible before you invest in a rebrand, new messaging or activation."

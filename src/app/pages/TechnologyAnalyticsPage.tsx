@@ -44,7 +44,7 @@ export default function TechnologyAnalyticsPage() {
   return (
     <main id="main-content">
       <ServiceHero
-        breadcrumb="Technology | Analytics"
+        breadcrumb="Recruitment Technology & Analytics"
         eyebrow="Technology | Analytics"
         title={
           <>

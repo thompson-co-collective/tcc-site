@@ -78,7 +78,7 @@ export default function FractionalPage() {
   return (
     <main id="main-content">
       <ServiceHero
-        breadcrumb="Fractional & Interim"
+        breadcrumb="Fractional & Interim Leadership"
         eyebrow="Engagement model"
         title="Fractional employer brand and recruitment marketing leadership."
         lead="Senior ownership when your priorities can't wait for a permanent hire. Embedded expertise for leadership gaps, critical initiatives and ongoing execution."

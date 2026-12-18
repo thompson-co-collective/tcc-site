@@ -73,7 +73,7 @@ export function serviceSchema(path: string, name: string, description: string, s
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Capabilities", item: `${SITE_URL}/capabilities` },
+        { "@type": "ListItem", position: 1, name: "Services", item: `${SITE_URL}/capabilities` },
         { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${path}` },
       ],
     },
@@ -147,7 +147,7 @@ export function ServiceHero({ eyebrow, breadcrumb, title, lead, audience }: Serv
         {breadcrumb && (
           <nav aria-label="Breadcrumb" className="mb-8" style={{ fontFamily: "var(--font-sans)", fontSize: "0.8125rem" }}>
             <Link to="/capabilities" className="text-white/60 hover:text-white">
-              Capabilities
+              Services
             </Link>
             <span className="mx-2 text-white/40" aria-hidden="true">/</span>
             <span className="text-white/80" aria-current="page">{breadcrumb}</span>
