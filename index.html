@@ -39,15 +39,19 @@
   <!-- TCC consent defaults must execute before GTM. Do not expose a global gtag shim. -->
   <script id="tcc-consent-bootstrap">
     (function () {
-      var key = "tcc_privacy_v1";
+      var key = "tcc_privacy_v2";
       var maxAge = 180 * 24 * 60 * 60 * 1000;
       var gpc = navigator.globalPrivacyControl === true;
+      var isUS = false;
+      var resolved = false;
       var empty = { analytics: false, ads: false, email: false };
       var choice = null;
+      var record = null;
       window.dataLayer = window.dataLayer || [];
       function command() { window.dataLayer.push(arguments); }
       function normalize(value) {
-        var ads = !gpc && value.ads === true;
+        if (gpc) return Object.assign({}, empty);
+        var ads = value.ads === true;
         return { analytics: value.analytics === true, ads: ads, email: ads && value.email === true };
       }
       function signals(value) {
@@ -61,28 +65,64 @@
           security_storage: "granted"
         };
       }
-      command("consent", "default", signals(empty));
+      function persist(value) {
+        localStorage.setItem(key, JSON.stringify(Object.assign({
+          version: 2,
+          savedAt: Date.now(),
+          mode: isUS ? "us" : "opt-in"
+        }, value)));
+      }
+      function clearStored() {
+        try { localStorage.removeItem(key); } catch (_) { /* Storage may be blocked. */ }
+      }
+      // A preselected US UI preference is not permission to send measurement data.
+      command("consent", "default", Object.assign(signals(empty), { wait_for_update: 1000 }));
       try {
-        var record = JSON.parse(localStorage.getItem(key) || "null");
-        if (record && record.version === 1 && Number.isFinite(record.savedAt) &&
-            record.savedAt <= Date.now() && Date.now() - record.savedAt < maxAge &&
-            typeof record.analytics === "boolean" && typeof record.ads === "boolean" &&
-            typeof record.email === "boolean") {
-          choice = normalize(record);
-          command("consent", "update", signals(choice));
-        }
+        var saved = JSON.parse(localStorage.getItem(key) || "null");
+        if (saved && saved.version === 2 && Number.isFinite(saved.savedAt) &&
+            saved.savedAt <= Date.now() && Date.now() - saved.savedAt < maxAge &&
+            (saved.mode === "us" || saved.mode === "opt-in") &&
+            typeof saved.analytics === "boolean" && typeof saved.ads === "boolean" &&
+            typeof saved.email === "boolean") record = saved;
       } catch (_) { /* Fail closed if storage is unavailable or corrupt. */ }
+
+      // Only an edge-confirmed US request may receive a default-on preference.
+      // An unavailable or non-US response uses the opt-in experience.
+      var timeout;
+      var controller = new AbortController();
+      var regionPromise = Promise.race([
+        fetch("/api/privacy-region", { cache: "no-store", credentials: "omit", signal: controller.signal })
+          .then(function (response) { return response.ok ? response.json() : null; }),
+        new Promise(function (resolve) { timeout = setTimeout(function () { controller.abort(); resolve(null); }, 900); })
+      ]).catch(function () { return null; }).then(function (region) {
+        clearTimeout(timeout);
+        isUS = Boolean(region && region.us === true);
+        gpc = gpc || Boolean(region && region.gpc === true);
+        resolved = true;
+        if (!record) return;
+        if (gpc) {
+          choice = Object.assign({}, empty);
+          try { persist(choice); } catch (_) { clearStored(); }
+        } else if (record.mode === "opt-in" || isUS || (!record.analytics && !record.ads && !record.email)) {
+          choice = normalize(record);
+        }
+        // A previously granted US preference is not treated as affirmative
+        // consent when the visitor is outside the US or the region is unknown.
+        if (choice) command("consent", "update", signals(choice));
+      });
       window.tccConsent = {
         get: function () { return choice ? Object.assign({}, choice) : null; },
-        gpc: gpc,
+        get gpc() { return gpc; },
+        get isUS() { return isUS; },
+        ready: regionPromise,
         save: function (value) {
+          if (!resolved) return false;
           var next = normalize(value);
           try {
-            localStorage.setItem(key, JSON.stringify(Object.assign({ version: 1, savedAt: Date.now() }, next)));
+            persist(next);
           } catch (_) {
-            // No durable opt-in: remain denied, and allow essential site use.
             choice = null;
-            try { localStorage.removeItem(key); } catch (_) { /* Storage may be blocked. */ }
+            clearStored();
             command("consent", "update", signals(empty));
             return false;
           }
