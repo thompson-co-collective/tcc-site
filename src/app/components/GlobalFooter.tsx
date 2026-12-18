@@ -267,10 +267,11 @@ export function GlobalFooter() {
               CONNECT
             </h3>
 
-            {/* All Icons in One Row */}
+            {/* Social icons — wrap only when the column cannot fit one row. */}
             <div 
               style={{
                 display: 'flex',
+                flexWrap: 'wrap',
                 alignItems: 'center',
                 gap: '16px',
                 marginBottom: '16px',
@@ -459,40 +460,7 @@ export function GlobalFooter() {
         </div>
       </div>
 
-      {/* Mobile Responsive Styles */}
-      <style>{`
-        @media (max-width: 768px) {
-          footer > div:first-child {
-            padding-left: 1rem !important;
-            padding-right: 1rem !important;
-            padding-top: 2rem !important;
-            padding-bottom: 2rem !important;
-          }
-          footer > div:first-child > div {
-            gap: 32px !important;
-          }
-          footer > div:first-child > div > div:nth-child(2),
-          footer > div:first-child > div > div:nth-child(3) {
-            display: inline-block;
-            width: calc(50% - 12px);
-            vertical-align: top;
-          }
-          footer > div:first-child > div > div:nth-child(4) {
-            text-align: center;
-          }
-          footer > div:first-child > div > div:nth-child(4) > div {
-            justify-content: center;
-          }
-          footer > div:last-child {
-            padding-left: 1rem !important;
-            padding-right: 1rem !important;
-          }
-          footer > div:last-child > div {
-            flex-direction: column;
-            text-align: center;
-          }
-        }
-      `}</style>
+
     </footer>
   );
 }
