@@ -78,7 +78,7 @@ export default function PrivacyPage() {
               fontFamily: 'var(--font-sans)',
             }}
           >
-            Effective Date: March 1, 2026 · Last Updated: December 16, 2026
+            Effective Date: March 1, 2026 · Last Updated: December 18, 2026
           </p>
         </div>
       </section>
@@ -390,7 +390,7 @@ export default function PrivacyPage() {
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                <span>To measure the performance of our content, outreach, and advertising, including whether an advertisement led to a completed inquiry. When enabled, we use voluntarily provided email addresses for conversion measurement only with your affirmative choice.</span>
+                <span>To measure the performance of our content, outreach, and advertising, including whether an advertisement led to a completed inquiry. When enabled, we use voluntarily provided email addresses for conversion measurement according to your saved measurement preferences and affirmative consent where required.</span>
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
@@ -473,7 +473,7 @@ export default function PrivacyPage() {
                 </a>.
               </p>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151', marginTop: '0.75rem' }}>
-                If we enable Google Analytics user-provided data collection or Google Ads enhanced conversions, and you affirmatively agree to advertising measurement using your submitted information, we may send a SHA-256 hashed version of your email address to Google to help match a completed inquiry to prior ad interactions and improve conversion measurement. Google provides these measurement services on our behalf. Hashing reduces exposure of the original email address but does not make it anonymous. We will not use your submitted email for personalized advertising or customer-list targeting under this measurement permission. We will not require this permission to respond to your inquiry. Read more about <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">Google's privacy practices</a> and <a href="https://support.google.com/adspolicy/answer/9755941" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">how Google uses enhanced conversion data</a>.
+                If we enable Google Analytics user-provided data collection or Google Ads enhanced conversions, and your saved privacy preferences permit email-based measurement (with affirmative consent where required), we may send a SHA-256 hashed version of your email address to Google to help match a completed inquiry to prior ad interactions and improve conversion measurement. Google provides these measurement services on our behalf. Hashing reduces exposure of the original email address but does not make it anonymous. We will not use your submitted email for personalized advertising or customer-list targeting under this measurement permission. We will not require this permission to respond to your inquiry. Read more about <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">Google's privacy practices</a> and <a href="https://support.google.com/adspolicy/answer/9755941" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">how Google uses enhanced conversion data</a>.
               </p>
             </div>
 
@@ -709,7 +709,7 @@ export default function PrivacyPage() {
                 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">
                   tools.google.com/dlpage/gaoptout
                 </a>{' '}
-                and manage Meta cookie preferences through your Facebook settings. Our privacy choices panel allows separate choices for site analytics, advertising measurement, and optional email-based conversion matching. You can reopen the panel using Privacy choices in the site footer. Preferences are stored in your browser for up to 180 days; saving your choices reloads the page. If your browser sends a Global Privacy Control signal, we disable advertising measurement and email matching in that browser. Before enabling email-based conversion matching, we will verify that these choices are enforced by our measurement systems. Declining or withdrawing this permission will not affect our ability to respond to your inquiry. You may also contact us using the details below to request assistance with your privacy choices.
+                and manage Meta cookie preferences through your Facebook settings. Our privacy choices panel groups optional site analytics, advertising measurement, and email-based conversion matching for visitors identified as being in the United States. Optional measurement may be preselected for these visitors, but measurement permission is not granted until preferences are saved. Visitors outside the United States or whose region cannot be determined are offered separate, initially disabled choices. We use a coarse country-level indication from Cloudflare to select the appropriate privacy experience; we do not store your IP address in the preference record. You can reopen the panel using Privacy choices in the site footer. Preferences are stored in your browser for up to 180 days; saving your choices reloads the page. If your browser sends a Global Privacy Control signal, we disable optional measurement in that browser. Before enabling email-based conversion matching, we will verify that these choices are enforced by our measurement systems. Declining or withdrawing this permission will not affect our ability to respond to your inquiry. You may also contact us using the details below to request assistance with your privacy choices.
               </p>
             </div>
           </div>
