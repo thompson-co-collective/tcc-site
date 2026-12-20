@@ -264,7 +264,7 @@ export default function PrivacyPage() {
                 </li>
                 <li className="flex items-start">
                   <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                  <span><strong>Talent Attraction Scorecard (baseline self-assessment) responses</strong> — your answers to the 13-question self-assessment. We use this to provide your results and, if you opt in, to follow up with relevant resources.</span>
+                  <span><strong>Talent Attraction Baseline responses</strong> — your answers to the 15-question self-assessment. Your answers and on-screen results stay in your browser unless you request your Alignment Readout. If you do, we receive your work email, role, company size, answers and results, and use them to send your Readout and, if you opt in, relevant resources.</span>
                 </li>
                 <li className="flex items-start">
                   <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
@@ -374,7 +374,7 @@ export default function PrivacyPage() {
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                <span>To deliver the Talent Attraction Scorecard results and any follow-up resources you've requested</span>
+                <span>To deliver your Talent Attraction Baseline Readout and any follow-up resources you've requested</span>
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
@@ -506,7 +506,7 @@ export default function PrivacyPage() {
                 HubSpot
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
-                We use HubSpot as our CRM and email marketing platform. Information submitted through our contact form, newsletter signup, and scorecard may be stored in HubSpot. HubSpot's privacy policy governs their handling of this data.
+                We use HubSpot as our CRM and email marketing platform. Information submitted through our contact form, newsletter signup, and Talent Attraction Baseline Readout requests may be stored in HubSpot. HubSpot's privacy policy governs their handling of this data.
               </p>
             </div>
 
@@ -760,7 +760,7 @@ export default function PrivacyPage() {
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                <span><strong>Talent Attraction Scorecard responses</strong> — retained for 12 months unless you request deletion sooner.</span>
+                <span><strong>Talent Attraction Baseline Readout requests</strong> — retained for 12 months unless you request deletion sooner. Answers you don't submit stay in your browser until you clear them.</span>
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>

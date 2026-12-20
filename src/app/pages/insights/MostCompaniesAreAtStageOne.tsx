@@ -171,7 +171,7 @@ export default function MostCompaniesAreAtStageOne() {
           </p>
           
           <p>
-            If you're reading this and thinking "that's not us," take the Talent Attraction Scorecard. The evidence might surprise you — and that's the first step toward real progress.
+            If you're reading this and thinking "that's not us," get your Talent Attraction Baseline. The evidence might surprise you — and that's the first step toward real progress.
           </p>
         </div>
 

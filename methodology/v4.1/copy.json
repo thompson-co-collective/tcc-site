@@ -1,0 +1,123 @@
+{
+  "methodology_version": "4.1",
+  "patterns": {
+    "message_reality_drift": {
+      "headline": "Your promise may be ahead of your experience.",
+      "meaning": "Your positioning is well developed, but the experience you reported doesn't yet deliver on it. Where that gap exists, it can show up as late-stage drop-off, offer declines or early attrition.",
+      "start": "Fix the two weakest experience points before investing more in reach or messaging."
+    },
+    "amplifying_unproven_story": {
+      "headline": "Your reach may be outpacing your proposition.",
+      "meaning": "You're investing in distribution, but the proposition behind it is less developed, so more reach can spread claims candidates can't verify.",
+      "start": "Strengthen and prove the core EVP claims before increasing media spend."
+    },
+    "spending_without_sight": {
+      "headline": "Investment may be running without sight.",
+      "meaning": "You're active across channels, but the performance data to judge them is limited, so budget decisions may rest on habit or vendor reporting.",
+      "start": "Trace last quarter's hires for one priority role back to source before the next budget decision."
+    },
+    "foundation_first": {
+      "headline": "Direction and ownership come first.",
+      "meaning": "Without agreed priorities and a clear owner, downstream investment is hard to focus or defend.",
+      "start": "Write down next year's priority roles and name one accountable owner."
+    },
+    "fragile_ownership": {
+      "headline": "Strong work, fragile footing.",
+      "meaning": "Your proposition is well developed, but ownership and direction are less established, so the capability may depend on individuals rather than the organization.",
+      "start": "Formalize ownership, budget and decision rights for employer brand."
+    },
+    "underleveraged_potential": {
+      "headline": "A strong proposition may be under-amplified.",
+      "meaning": "Your proposition and experience are both established, but reach is limited, so fewer of the right candidates may see what you offer.",
+      "start": "Find which channels produce your best hires, and redirect budget toward them."
+    },
+    "intelligence_without_activation": {
+      "headline": "Your data may be ahead of your decisions.",
+      "meaning": "You have meaningful measurement, but ownership and direction are less established, so insight may not be turning into coordinated action.",
+      "start": "Give one owner the authority to act on what the data shows, with a regular decision forum."
+    },
+    "experience_promise_gap": {
+      "headline": "Your experience may be stronger than your story.",
+      "meaning": "Candidates who get through the process may find a better experience than your positioning communicates.",
+      "start": "Capture what recent hires value most and turn it into proof-led EVP content."
+    }
+  },
+  "even_development": {
+    "fragmented": {
+      "headline": "Your capabilities are developing evenly.",
+      "meaning": "No single area is holding the others back. The fastest gains usually come from setting direction and ownership first."
+    },
+    "forming": {
+      "headline": "Your capabilities are developing evenly.",
+      "meaning": "No single area is holding the others back. The fastest gains usually come from setting direction and ownership first."
+    },
+    "aligned": {
+      "headline": "Your capabilities are consistently established.",
+      "meaning": "The next gains come from closing the specific gaps between you and Compounding."
+    },
+    "compounding": {
+      "headline": "Your system is reinforcing itself.",
+      "meaning": "The work now is protecting it through change in leadership, budget and market, and extending it to new role families."
+    }
+  },
+  "potential_label": "Potential, requires validation",
+  "potential_line": "Some of your answers couldn't be confirmed. If they turn out as the rest of your answers suggest, this pattern would apply.",
+  "no_dominant_pattern": {
+    "headline": "No single imbalance stands out.",
+    "meaning": "Your capabilities don't form one of the recognized patterns. [Lowest dimension] is your least developed area, and the plan below follows the order capabilities depend on."
+  },
+  "critical_blind_spots": "You couldn't confirm [N] of 15 capabilities. Blind spots aren't scored as weaknesses, but they limit how complete this picture is. The verification moves below are the quickest way to close them.",
+  "visibility": {
+    "complete": "Based on your answers to all 15 questions.",
+    "limited": "Based on what you could confirm. [N] answers couldn't be confirmed, so [X]% is the minimum your responses support; it could be as high as [Y]%.",
+    "provisional": "Provisional classification. [N] answers couldn't be confirmed, so [X]% is the minimum your responses support; it could be as high as [Y]%.",
+    "insufficient": "We can't classify reliably yet. You couldn't confirm [N] of 15 capabilities, and that is a finding in itself. Start with the verification moves below."
+  },
+  "explanations": {
+    "floor_reported": "[Score]%, classified as Forming. [Dimension] is below the minimum for Aligned, and one dimension this far behind holds the whole system back.",
+    "floor_unverified": "Your provisional classification is Forming. Your [Dimension] capabilities couldn't be established from your responses. Confirming them could change your classification.",
+    "eligibility_reported": "[Score]%, Aligned. Compounding also needs every capability area at a minimum level, and [Dimension] isn't there yet.",
+    "unverified": "[Score]%, Aligned. Compounding needs every capability confirmed, and [N] couldn't be.",
+    "gate_reported": "[Score]%, Aligned. To reach Compounding, [gate capability] needs to be in place and demonstrable.",
+    "gate_unverified": "[Score]%, Aligned. You couldn't confirm [gate capability]. Confirming it is the first step on your Path to Compounding.",
+    "compounding": "Compounding, based on your responses. The Attraction Diagnostic can confirm it against evidence."
+  },
+  "plan_headers": {
+    "establish_visibility": "Before improving anything, find out where you stand. These moves confirm the capabilities you couldn't.",
+    "build_alignment": "Your plan follows the order capabilities depend on: direction first, then promise, experience and reach, with evidence throughout.",
+    "path_to_compounding": "You're close. This plan closes the specific gaps between you and Compounding.",
+    "sustain_and_strengthen": "Your system is reinforcing itself. This plan protects it and strengthens what's still partial."
+  },
+  "bands": {
+    "fragmented": {
+      "name": "Fragmented",
+      "short": "Disconnected efforts",
+      "definition": "Talent attraction activity runs in isolation, with inconsistent messaging, limited visibility and reactive investment.",
+      "implication": "Activity without cohesion",
+      "objective": "Establish clarity"
+    },
+    "forming": {
+      "name": "Forming",
+      "short": "Emerging foundations",
+      "definition": "Core capabilities are developing, but execution, measurement and organizational alignment are inconsistent.",
+      "implication": "Capabilities without consistency",
+      "objective": "Build foundations"
+    },
+    "aligned": {
+      "name": "Aligned",
+      "short": "Connected capabilities",
+      "definition": "Strategy, employer brand, media, technology and candidate experience work toward shared objectives.",
+      "implication": "Coordination with shared purpose",
+      "objective": "Strengthen integration"
+    },
+    "compounding": {
+      "name": "Compounding",
+      "short": "Sustained strategic advantage",
+      "definition": "Intelligence, measurement and continuous optimization reinforce one another and create increasing value over time.",
+      "implication": "A self-reinforcing system",
+      "objective": "Sustain and accelerate value"
+    }
+  },
+  "self_report_distinction": "The Talent Attraction Baseline reflects your organization's self-reported capabilities. The Attraction Diagnostic validates those capabilities against evidence, identifies underlying performance constraints and sets priorities for action.",
+  "hero_line": "A practitioner-built read on how your talent attraction system works together: where it's aligned, where it drifts, and what to address first."
+}

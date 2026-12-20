@@ -199,14 +199,14 @@ export function BookingModule({ servicePage, intro }: BookingModuleProps) {
               <span>
                 Not ready to talk?{" "}
                 <Link
-                  to="/scorecard"
+                  to="/talent-attraction-baseline"
                   className="underline text-[#0E5A6A] hover:text-[#117C92]"
                   data-cta-label="get_your_baseline"
-                  data-cta-destination="/scorecard"
+                  data-cta-destination="/talent-attraction-baseline"
                   data-cta-type="secondary"
                   data-cta-location="booking_module"
                 >
-                  Get your scorecard
+                  Get your baseline
                 </Link>{" "}
                 first.
               </span>

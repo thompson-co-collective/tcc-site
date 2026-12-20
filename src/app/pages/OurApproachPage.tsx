@@ -959,7 +959,7 @@ export default function OurApproachPage() {
                     color: '#117C92',
                   }}
                 >
-                  Talent Attraction Scorecard
+                  Talent Attraction Baseline
                 </div>
                 <p 
                   className="mb-3"
@@ -970,10 +970,10 @@ export default function OurApproachPage() {
                     color: 'rgba(255,255,255,0.9)',
                   }}
                 >
-                  Not ready for a diagnostic conversation yet? The free, 13-question scorecard offers a directional view of potential gaps in signal, conversion, and experience in about two minutes.
+                  Not ready for a diagnostic conversation yet? The free Talent Attraction Baseline reads 15 capabilities across five dimensions and gives you an Alignment Profile and a first 30 days, based on your responses.
                 </p>
                 <Link 
-                  to="/scorecard"
+                  to="/talent-attraction-baseline"
                   className="text-[#117C92] hover:underline"
                   style={{
                     fontSize: '0.9375rem',
@@ -990,7 +990,7 @@ export default function OurApproachPage() {
                     }
                   }}
                 >
-                  Get your scorecard →
+                  Get your baseline →
                 </Link>
               </div>
             </div>

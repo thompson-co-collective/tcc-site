@@ -122,11 +122,10 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
     description:
       "Terms of use for accessing and using Thompson & Co Collective resources, tools, and website content.",
   },
-  "/scorecard": {
-    title: "Talent Attraction Scorecard | Thompson & Co Collective",
+  "/talent-attraction-baseline": {
+    title: "Talent Attraction Baseline | Thompson & Co Collective",
     description:
-      "Get a directional talent attraction score and prioritized next steps with a free, two-minute self-assessment.",
-    robots: "noindex,follow",
+      "A free, practitioner-built read on where your talent attraction system is aligned and where it drifts: 15 questions, five dimensions, an Alignment Profile and a dependency-led plan.",
   },
   "/sitemap": {
     title: "Sitemap | Thompson & Co Collective",

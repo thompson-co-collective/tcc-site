@@ -159,7 +159,7 @@ export default function HomePage() {
             <CtaPair
               variant="light"
               cta1Label="Schedule a conversation"
-              cta2Label="Take the 2-minute scorecard"
+              cta2Label="Get your baseline"
             />
           </div>
         </div>

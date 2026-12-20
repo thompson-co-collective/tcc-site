@@ -97,7 +97,7 @@ export function GlobalFooter() {
 
       {/* Utility bar */}
       <div style={{ borderTop: "1px solid var(--tcc-nav-border)" }}>
-        {/* Extra bottom space on small screens keeps the floating Scorecard button off the legal links. */}
+        {/* Extra bottom space on small screens keeps the floating Baseline button off the legal links. */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-24 md:pb-5 flex flex-col md:flex-row justify-between items-center gap-3">
           <p className="tcc-footer-muted" style={{ margin: 0 }}>
             © 2026 Thompson & Co Collective. All rights reserved.

@@ -47,7 +47,7 @@ export const FOOTER_GROUPS: { heading: string; links: NavLink[] }[] = [
   },
   {
     heading: "Insights & Resources",
-    links: [INSIGHTS, { label: "Talent Attraction Scorecard", to: "/scorecard" }],
+    links: [INSIGHTS, { label: "Talent Attraction Baseline", to: "/talent-attraction-baseline" }],
   },
   {
     heading: "Join the Collective",

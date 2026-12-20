@@ -52,7 +52,7 @@ for (const url of urls) {
   }
 }
 
-const noindexRoutes = ["/scorecard", "/sitemap"];
+const noindexRoutes = ["/sitemap"];
 for (const route of noindexRoutes) {
   const html = await readFile(
     join(outputDirectory, `${route.slice(1)}.html`),
@@ -78,10 +78,12 @@ const redirects = await readFile(join(outputDirectory, "_redirects"), "utf8");
 for (const redirect of [
   "/home / 301",
   "/blog /insights 301",
-  "/audit /scorecard 301",
-  "/audit/ /scorecard 301",
-  "/talent-maturity-audit /scorecard 301",
-  "/talent-maturity-audit/ /scorecard 301",
+  "/scorecard /talent-attraction-baseline 301",
+  "/baseline /talent-attraction-baseline 301",
+  "/audit /talent-attraction-baseline 301",
+  "/audit/ /talent-attraction-baseline 301",
+  "/talent-maturity-audit /talent-attraction-baseline 301",
+  "/talent-maturity-audit/ /talent-attraction-baseline 301",
   "/tag/featured /insights 301",
 ]) {
   if (!redirects.includes(redirect)) {

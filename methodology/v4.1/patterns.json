@@ -1,0 +1,171 @@
+{
+  "methodology_version": "4.1",
+  "max_shown": 2,
+  "patterns": [
+    {
+      "id": "message_reality_drift",
+      "priority": 1,
+      "name": "Message-Reality Drift",
+      "conditions": [
+        {
+          "dim": "P",
+          "op": ">=",
+          "value": 4
+        },
+        {
+          "dim": "X",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "intervenes": "X"
+    },
+    {
+      "id": "amplifying_unproven_story",
+      "priority": 2,
+      "name": "Amplifying an Unproven Story",
+      "conditions": [
+        {
+          "dim": "R",
+          "op": ">=",
+          "value": 4
+        },
+        {
+          "dim": "P",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "intervenes": "P"
+    },
+    {
+      "id": "spending_without_sight",
+      "priority": 3,
+      "name": "Spending Without Sight",
+      "conditions": [
+        {
+          "dim": "R",
+          "op": ">=",
+          "value": 3
+        },
+        {
+          "dim": "E",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "intervenes": "E"
+    },
+    {
+      "id": "foundation_first",
+      "priority": 4,
+      "name": "Foundation First",
+      "conditions": [
+        {
+          "dim": "S",
+          "op": "<=",
+          "value": 2
+        },
+        {
+          "score_pct": "<",
+          "value": 55
+        }
+      ],
+      "intervenes": "S"
+    },
+    {
+      "id": "fragile_ownership",
+      "priority": 5,
+      "name": "Fragile Ownership",
+      "conditions": [
+        {
+          "dim": "P",
+          "op": ">=",
+          "value": 4
+        },
+        {
+          "dim": "S",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "intervenes": "S"
+    },
+    {
+      "id": "underleveraged_potential",
+      "priority": 6,
+      "name": "Underleveraged Potential",
+      "conditions": [
+        {
+          "dim": "P",
+          "op": ">=",
+          "value": 4
+        },
+        {
+          "dim": "X",
+          "op": ">=",
+          "value": 4
+        },
+        {
+          "dim": "R",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "intervenes": "R"
+    },
+    {
+      "id": "intelligence_without_activation",
+      "priority": 7,
+      "name": "Intelligence Without Activation",
+      "conditions": [
+        {
+          "dim": "E",
+          "op": ">=",
+          "value": 4
+        },
+        {
+          "dim": "S",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "intervenes": "S"
+    },
+    {
+      "id": "experience_promise_gap",
+      "priority": 8,
+      "name": "Experience-Promise Gap",
+      "conditions": [
+        {
+          "dim": "X",
+          "op": ">=",
+          "value": 4
+        },
+        {
+          "dim": "P",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "intervenes": "P"
+    },
+    {
+      "id": "even_development",
+      "priority": 9,
+      "name": "Even Development",
+      "special": "even_development",
+      "max_spread": 1,
+      "intervenes": null
+    }
+  ],
+  "fallback": {
+    "id": "no_dominant_pattern",
+    "name": "No dominant pattern"
+  },
+  "overlay": {
+    "id": "critical_blind_spots",
+    "name": "Critical Blind Spots",
+    "min_not_sure": 3
+  }
+}

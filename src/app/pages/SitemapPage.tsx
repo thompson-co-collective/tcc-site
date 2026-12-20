@@ -86,8 +86,8 @@ export default function SitemapPage() {
       status: 'live',
     },
     {
-      path: '/scorecard',
-      title: 'Talent Attraction Scorecard',
+      path: '/talent-attraction-baseline',
+      title: 'Talent Attraction Baseline',
       description: 'Free self-assessment to establish a directional talent attraction baseline',
       status: 'live',
     },

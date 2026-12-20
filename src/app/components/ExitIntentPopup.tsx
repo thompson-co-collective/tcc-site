@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
 import { X, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { trackEvent } from '../lib/analytics';
 
 export function ExitIntentPopup() {
   const [showPopup, setShowPopup] = useState(false);
   const [hasShown, setHasShown] = useState(false);
+  const { pathname } = useLocation();
+  // Never interrupt someone taking the Baseline.
+  const suppressed = pathname.startsWith('/talent-attraction-baseline');
 
   useEffect(() => {
     // Check if user has already seen the popup
     const hasSeenPopup = localStorage.getItem('exit-intent-shown');
-    if (hasSeenPopup) return;
+    if (hasSeenPopup || suppressed) return;
 
     const handleMouseLeave = (e: MouseEvent) => {
       // Only show if mouse leaves from top of screen (not sides/bottom)
@@ -46,7 +49,7 @@ export function ExitIntentPopup() {
       document.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [hasShown]);
+  }, [hasShown, suppressed]);
 
   const handleClose = () => {
     setShowPopup(false);
@@ -67,7 +70,7 @@ export function ExitIntentPopup() {
     });
   };
 
-  if (!showPopup) return null;
+  if (!showPopup || suppressed) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
@@ -106,18 +109,18 @@ export function ExitIntentPopup() {
               color: '#0A1220',
             }}
           >
-            Get your Talent Attraction Scorecard
+            Get your Talent Attraction Baseline
           </h3>
 
           {/* Subtext */}
           <p className="text-gray-600 mb-6 leading-relaxed">
-            Get a directional view of your talent attraction maturity in about two minutes.
-            Identify potential gaps and priorities — no sales pitch, just actionable insights.
+            See where your talent attraction system is aligned and where it drifts, with a
+            first 30 days you can act on. Your profile shows on screen; no email needed.
           </p>
 
           {/* CTA */}
           <Link
-            to="/scorecard"
+            to="/talent-attraction-baseline"
             onClick={handleCTAClick}
             className="inline-flex items-center justify-center w-full px-6 py-4 rounded-lg font-semibold transition-all hover:scale-105 hover:shadow-lg"
             style={{
@@ -126,7 +129,7 @@ export function ExitIntentPopup() {
               fontFamily: 'var(--font-serif)',
             }}
           >
-            Get My Free Scorecard
+            Get your free baseline
             <ArrowRight size={18} className="ml-2" />
           </Link>
 

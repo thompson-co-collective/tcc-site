@@ -51,7 +51,7 @@ const SYSTEM = [
 ];
 
 const ENTRY_POINTS = [
-  { name: "Talent Attraction Scorecard", cost: "Free · about 2 minutes", text: "A self-assessed snapshot of your talent attraction program.", to: "/scorecard", cta: "Get your scorecard" },
+  { name: "Talent Attraction Baseline", cost: "Free · 15 questions", text: "An Alignment Profile across five dimensions, with your first 30 days.", to: "/talent-attraction-baseline", cta: "Get your baseline" },
   { name: "Clarity call", cost: "Free · 20 minutes", text: "A conversation with a senior practitioner about the problem and the right next step.", to: "#book", cta: "Book a call" },
   { name: "Attraction Diagnostic", cost: "Paid · 2–3 weeks", text: "An evidence review of your promise, channels and candidate journey, with a prioritized plan.", to: "/attraction-diagnostic", cta: "About the diagnostic" },
   { name: "Scoped engagement", cost: "Project · Interim · Fractional", text: "Strategy and execution, scoped to the problem and staffed with senior practitioners.", to: "/fractional", cta: "Engagement models" },

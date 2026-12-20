@@ -35,7 +35,7 @@ interface CtaPairProps {
 /**
  * Standard dual-CTA — used in every hero and bottom-of-page section.
  * CTA 1: "Schedule a clarity call →"  →  /contact, or "#book" on pages with the booking module.
- * CTA 2: Label can be tailored by page; destination defaults to /scorecard.
+ * CTA 2: Label can be tailored by page; destination defaults to /talent-attraction-baseline.
  * data-cta-label values are fixed (schedule_clarity_call, get_your_baseline) so GTM triggers keep working;
  * data-cta-destination reports the real destination.
  * CTAs use the sans-serif UI font so display typography stays reserved for headings.
@@ -45,9 +45,9 @@ export function CtaPair({
   className = "",
   layout = "row",
   cta1Label = "Schedule a clarity call",
-  cta2Label = "Get your scorecard",
+  cta2Label = "Get your baseline",
   cta1To = "/contact",
-  cta2To = "/scorecard",
+  cta2To = "/talent-attraction-baseline",
   location,
 }: CtaPairProps) {
   const isLight = variant === "light";

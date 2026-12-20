@@ -1,0 +1,110 @@
+{
+  "methodology_version": "4.1",
+  "entries": {
+    "q01": {
+      "why": "Without written priorities, attraction effort tends to follow whichever role is loudest this week, and nobody can say which roles matter most to the business plan.",
+      "good": "A one-page, 12-month hiring plan by role family, agreed with business leaders and revisited every quarter.",
+      "first_move": "List the 5–10 roles that most affect next year's business plan, and confirm the list with two business leaders.",
+      "verification_move": "Ask HR or finance whether next year's headcount plan names priority roles, and who owns that plan.",
+      "next_move": "Tie each priority role family to the business goal it supports, and set a quarterly review date."
+    },
+    "q02": {
+      "why": "When accountability for employer brand is shared by everyone, decisions default to whoever pushes hardest, and the program is vulnerable at the first reorg or budget cut. What matters is clear accountability, not where the budget sits on the org chart.",
+      "good": "One named leader accountable for employer brand and recruitment marketing, with written decision rights and an agreed budget, even if that budget is held across several functions.",
+      "first_move": "Name an accountable leader this month and write down the three decisions only they make.",
+      "verification_move": "Find out who approved the last employer brand or recruitment media spend, and who would be held accountable for its results.",
+      "next_move": "Write down decision rights across TA, HR and marketing, and agree the budget the accountable leader can direct."
+    },
+    "q03": {
+      "why": "Messaging and channels can only aim at quality if success is defined. Otherwise campaigns optimize for volume, and screening is left to do the filtering.",
+      "good": "For each critical role family, observable, job-relevant success criteria (what strong performers do, not who they are), agreed with hiring managers and used in ads and screening.",
+      "first_move": "With one critical role's hiring manager, write down three observable behaviors that separate strong performers from adequate ones.",
+      "verification_move": "Ask recruiters whether hiring managers have agreed success criteria beyond the job description, and where they're written down.",
+      "next_move": "Extend agreed criteria to every critical role family, and build them into job ads and screening questions."
+    },
+    "q04": {
+      "why": "An EVP written from the top tends to describe the company leaders want to run, not the one employees experience, and candidates can notice the difference.",
+      "good": "An EVP grounded in recent employee and candidate input (surveys, interviews, exit and decline data), refreshed every two to three years or after major change.",
+      "first_move": "Interview five to eight recent hires and tenured employees in priority roles, and compare what they value with what your careers site says.",
+      "verification_move": "Ask whoever owns the current EVP what research it was based on, and when that research was done.",
+      "next_move": "Add candidate perspectives (recent applicants, offer declines) to the employee research, and update the EVP where the two disagree."
+    },
+    "q05": {
+      "why": "Candidates can check a claim in seconds through reviews and AI summaries. An unproven claim can do more damage than no claim at all.",
+      "good": "Each EVP pillar backed by two or three proof points (stories, data, policies), each with a source and an owner, and reviewed on a set schedule.",
+      "first_move": "List your top five claims, mark which ones you could prove to a skeptic, and fix or cut the rest before the next campaign.",
+      "verification_move": "Take your three most-used claims and ask whoever owns each one for the evidence behind it.",
+      "next_move": "Build a simple proof map (claim, evidence, owner, where it appears) and review it twice a year."
+    },
+    "q06": {
+      "why": "Job ads are often the first place a candidate meets your employer brand, and the place where it most often disappears into a list of requirements.",
+      "good": "Job ad templates that open with role-relevant EVP themes and proof, with requirements kept to what's genuinely essential.",
+      "first_move": "Rewrite the ad for one critical or high-volume role so it opens with why someone would want the job, then compare its performance with the old version.",
+      "verification_move": "Pull five live job ads and check whether any EVP theme appears in the first three lines.",
+      "next_move": "Build EVP-aligned templates for each priority role family, and add a review step before ads go live."
+    },
+    "q07": {
+      "why": "Application volume measures activity. Seeing which channels contribute to hires shows whether media investment supports hiring outcomes.",
+      "good": "Hires and starts by source and role family, with attribution gaps known and shrinking, reviewed alongside investment and conversion data.",
+      "first_move": "Pick one priority role family and trace last quarter's hires back to their recruitment sources.",
+      "verification_move": "Ask for the latest recruitment media performance report and check whether it includes hires, starts and source-level investment.",
+      "next_move": "Standardize source-to-hire reporting across priority role families, with consistent attribution definitions."
+    },
+    "q08": {
+      "why": "Budgets set once a year tend to roll forward. Maturity isn't moving money; it's making a documented, evidence-based decision each time, including the decision to keep an allocation that's working.",
+      "good": "A quarterly review of channel performance that ends in a written investment decision, with vendor terms that allow change when the evidence calls for it.",
+      "first_move": "Schedule a quarterly channel review and end it with a one-paragraph written decision, even if the decision is to change nothing.",
+      "verification_move": "Ask when recruitment media allocation was last reviewed against performance, and whether the decision was recorded.",
+      "next_move": "Agree performance thresholds in advance, so investment decisions follow evidence instead of negotiation."
+    },
+    "q09": {
+      "why": "You can't control what third-party platforms and AI summaries say about you. You can know what they say and respond systematically.",
+      "good": "A scheduled check, with an owner, of what search, AI assistants and review sites say about you as an employer, with material gaps answered through content or operational change.",
+      "first_move": "Ask two AI assistants and a search engine what it's like to work for you, and compare the answers with your careers site.",
+      "verification_move": "Find out whether anyone monitors employer reviews or AI-generated summaries of your company, and how often.",
+      "next_move": "Put the check on a monthly schedule with a named owner, and track which gaps you've acted on."
+    },
+    "q10": {
+      "why": "Each unnecessary step in an application is a point where candidates can drop out. The goal is managed friction, not an arbitrary time limit: some roles have legitimate screening requirements.",
+      "good": "The mobile application journey for priority roles tested at least once a year, unnecessary steps removed, and completion tracked where your systems allow. Under 10 minutes is a useful reference point for most roles, not a rule.",
+      "first_move": "Apply to one of your own priority roles on a phone, time it, and list every step that could be removed or moved later.",
+      "verification_move": "Ask your ATS administrator when the application journey was last tested, and for completion rates if they're available.",
+      "next_move": "Make the test annual, remove or defer non-essential fields, and compare completion before and after."
+    },
+    "q11": {
+      "why": "Silence is where candidates disengage and competitors catch up. A standard only matters if someone measures it and acts when it's missed.",
+      "good": "Written response standards for each stage (application, interview, decision, offer), with adherence measured and a named action when a stage misses.",
+      "first_move": "Set a response standard for the two stages candidates complain about most, and share it with recruiters and hiring managers.",
+      "verification_move": "Ask recruiters what response time is expected at each stage, whether anyone measures it, and what happens when it's missed.",
+      "next_move": "Add stage-level adherence to regular reporting, and agree what happens when a stage misses its standard."
+    },
+    "q12": {
+      "why": "Feedback that never leads to change can teach candidates, and the teams collecting it, that the survey is for show.",
+      "good": "Feedback collected at key stages, including from candidates who were declined or withdrew, reviewed regularly, with at least one change made and communicated in any 12-month period.",
+      "first_move": "Send a three-question survey to everyone who interviewed in the last quarter, including those who weren't hired.",
+      "verification_move": "Ask whether candidate surveys exist, who reads the results, and what has changed because of them in the last 12 months.",
+      "next_move": "Take the most frequent complaint in existing feedback, fix it, and tell candidates you did."
+    },
+    "q13": {
+      "why": "Without a connected funnel, decisions about channels, messages and process are made on partial data, and unattributed hires quietly distort every report.",
+      "good": "For priority roles, one view from original source through application, interview, offer and start, with the share of unattributed hires known and falling.",
+      "first_move": "Map where each funnel stage is recorded today (ATS, CRM, media reports), and mark where the data breaks.",
+      "verification_move": "Ask whether anyone could report last quarter's starts by original source, and what share of hires have no source recorded.",
+      "next_move": "Fix source capture where the data breaks first, then build one standard funnel report that shows attribution completeness."
+    },
+    "q14": {
+      "why": "An offer decline is the most expensive point at which to lose a candidate, and the reasons often point straight at gaps in pay, process or promise.",
+      "good": "Decline reasons captured consistently, reviewed regularly, and fed back into EVP, compensation and process decisions.",
+      "first_move": "Contact the last five candidates who declined an offer and ask what decided it.",
+      "verification_move": "Ask recruiters whether decline reasons are recorded in the ATS, and in what form.",
+      "next_move": "Make decline reason a required field with set categories, and review the results each quarter."
+    },
+    "q15": {
+      "why": "When decisions and their results live in people's heads, knowledge leaves with them, and the same debates and mistakes can repeat after every change of leader, team member or agency.",
+      "good": "A shared record of each talent attraction decision, the reasoning behind it, and what happened when you acted on it, revisited at every review so knowledge survives changes in leadership, staff and agencies.",
+      "first_move": "Start a decision log at your next performance review: what you saw, what you decided, why, who owns it, and when you'll check the result.",
+      "verification_move": "Ask whether last quarter's talent attraction decisions, and their results, are written down anywhere a new team member could find them.",
+      "next_move": "At each review, add what happened to past decisions, and share the log with agency partners."
+    }
+  }
+}

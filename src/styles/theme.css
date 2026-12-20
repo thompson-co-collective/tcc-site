@@ -288,3 +288,39 @@
 }
 .tcc-footer-utility:hover { color: var(--tcc-nav-accent-light); }
 .tcc-footer-utility:focus-visible { outline: 2px solid var(--tcc-nav-focus); outline-offset: 3px; border-radius: 2px; }
+
+/* ==========================================================================
+   Talent Attraction Baseline (/talent-attraction-baseline)
+   Uses the production tokens above; no new colors.
+   ========================================================================== */
+.tcc-baseline-radio {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  accent-color: #117C92;
+}
+.tcc-baseline-option:hover { border-color: #117C92 !important; }
+.tcc-baseline-option:has(.tcc-baseline-radio:focus-visible) {
+  outline: 2px solid #117C92;
+  outline-offset: 2px;
+}
+.tcc-baseline button:focus-visible,
+.tcc-baseline a:focus-visible,
+.tcc-baseline select:focus-visible,
+.tcc-baseline input:focus-visible {
+  outline: 2px solid #89D2DD;
+  outline-offset: 2px;
+}
+.tcc-baseline section[style*="#FFFFFF"] button:focus-visible,
+.tcc-baseline .bg-white button:focus-visible,
+.tcc-baseline .bg-white a:focus-visible {
+  outline-color: #117C92;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tcc-baseline *,
+  .tcc-baseline *::before,
+  .tcc-baseline *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

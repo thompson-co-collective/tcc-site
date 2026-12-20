@@ -25,7 +25,7 @@ const InsightsPage = lazy(() => import("./pages/InsightsPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const TermsPage = lazy(() => import("./pages/TermsPage"));
 const SitemapPage = lazy(() => import("./pages/SitemapPage"));
-const TalentAudit = lazy(() => import("./pages/TalentAudit"));
+const BaselinePage = lazy(() => import("./pages/BaselinePage"));
 const AttractionDiagnosticPage = lazy(() => import("./pages/AttractionDiagnosticPage"));
 const WhatIsRecruitmentMarketing = lazy(() => import("./pages/insights/WhatIsRecruitmentMarketing"));
 const RecruitmentMarketingStrategy = lazy(() => import("./pages/insights/RecruitmentMarketingStrategy"));
@@ -58,7 +58,7 @@ function ScrollToTop() {
 // Preserve campaign parameters and anchors on legacy client-side navigation.
 function LegacyScorecardRedirect() {
   const { search, hash } = useLocation();
-  return <Navigate to={{ pathname: "/scorecard", search, hash }} replace />;
+  return <Navigate to={{ pathname: "/talent-attraction-baseline", search, hash }} replace />;
 }
 
 // Skip link component
@@ -105,7 +105,9 @@ export function AppContent() {
             <Route path="/technology-analytics" element={<TechnologyAnalyticsPage />} />
             <Route path="/our-approach" element={<OurApproachPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/scorecard" element={<TalentAudit />} />
+            <Route path="/talent-attraction-baseline" element={<BaselinePage />} />
+            <Route path="/scorecard" element={<LegacyScorecardRedirect />} />
+            <Route path="/baseline" element={<LegacyScorecardRedirect />} />
 
             {/* Client-side fallbacks; Cloudflare issues 301s for direct requests. */}
             <Route path="/audit" element={<LegacyScorecardRedirect />} />

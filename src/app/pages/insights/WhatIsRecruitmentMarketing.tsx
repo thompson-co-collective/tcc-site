@@ -263,7 +263,7 @@ export default function WhatIsRecruitmentMarketing() {
 <p>Start with one priority role or hiring location. Look at what candidates are told, where they find that information, and what happens after they respond.</p>
 <p>You don&#39;t have to redesign everything at once. You do need to understand whether the next investment should improve reach, clarify the opportunity, reduce application friction, or help qualified candidates move through the process.</p>
 <p>That&#39;s how I&#39;d approach the question of what recruitment marketing should do for your organization: help the right people make an informed decision, then use what happens next to improve the work.</p>
-<p>For a starting assessment, <a href="/scorecard">get your Talent Attraction Scorecard</a>. You can also explore Thompson &amp; Co Collective&#39;s <a href="/capabilities">recruitment marketing and employer brand services</a>.</p>
+<p>For a starting assessment, <a href="/talent-attraction-baseline">get your Talent Attraction Baseline</a>. You can also explore Thompson &amp; Co Collective&#39;s <a href="/capabilities">recruitment marketing and employer brand services</a>.</p>
 
         </div>
       </article>

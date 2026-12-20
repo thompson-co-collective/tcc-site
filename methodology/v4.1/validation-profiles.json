@@ -1,0 +1,553 @@
+{
+  "methodology_version": "4.1",
+  "notation": "Y = yes, P = partly, N = no, ? = not sure. Groups of three: S, P, R, X, E. Phase focus: dimension key, E+ = continued, gates, sustain, verification. Expected values transcribed from the v4.1 specification, Section 9 (reference engine results, Dec 15, 2026).",
+  "profiles": [
+    {
+      "id": "P01",
+      "name": "No established capabilities",
+      "answers": "NNN NNN NNN NNN NNN",
+      "expected": {
+        "score_pct": 0,
+        "score_high_pct": 0,
+        "band_shown": "fragmented",
+        "visibility": "complete",
+        "reasons": [],
+        "patterns_shown": [
+          {
+            "id": "foundation_first",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "build_alignment",
+        "phase_focus": [
+          "S",
+          "E",
+          "P"
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "name": "Every answer Partly",
+      "answers": "PPP PPP PPP PPP PPP",
+      "expected": {
+        "score_pct": 50,
+        "score_high_pct": 50,
+        "band_shown": "forming",
+        "visibility": "complete",
+        "reasons": [],
+        "patterns_shown": [
+          {
+            "id": "even_development",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "build_alignment",
+        "phase_focus": [
+          "S",
+          "P",
+          "X"
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "name": "Mostly Not sure",
+      "answers": "Y?? ?Y? ??Y Y?? ??Y",
+      "expected": {
+        "score_pct": 33,
+        "score_high_pct": 100,
+        "band_shown": null,
+        "visibility": "insufficient",
+        "reasons": [],
+        "patterns_shown": [],
+        "critical_blind_spots": true,
+        "mode": "establish_visibility",
+        "phase_focus": [
+          "verification",
+          "verification",
+          "verification"
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "name": "Strong reach, weak promise",
+      "answers": "PYN NPN YYY YPN PYN",
+      "expected": {
+        "score_pct": 53,
+        "score_high_pct": 53,
+        "band_shown": "forming",
+        "visibility": "complete",
+        "reasons": [],
+        "patterns_shown": [
+          {
+            "id": "amplifying_unproven_story",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "build_alignment",
+        "phase_focus": [
+          "P",
+          "S",
+          "X"
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "name": "Message-Reality Drift",
+      "answers": "YYN YYY YPP NPN YPN",
+      "expected": {
+        "score_pct": 60,
+        "score_high_pct": 60,
+        "band_shown": "forming",
+        "visibility": "complete",
+        "reasons": [
+          {
+            "type": "floor",
+            "dimension": "X",
+            "cause": "reported"
+          }
+        ],
+        "patterns_shown": [
+          {
+            "id": "message_reality_drift",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "build_alignment",
+        "phase_focus": [
+          "X",
+          "S",
+          "R"
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "name": "Spending Without Sight",
+      "answers": "YPP YYN YYY PYP PNN",
+      "expected": {
+        "score_pct": 63,
+        "score_high_pct": 63,
+        "band_shown": "forming",
+        "visibility": "complete",
+        "reasons": [
+          {
+            "type": "floor",
+            "dimension": "E",
+            "cause": "reported"
+          }
+        ],
+        "patterns_shown": [
+          {
+            "id": "spending_without_sight",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "build_alignment",
+        "phase_focus": [
+          "E",
+          "S",
+          "P"
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "name": "Balanced, established",
+      "answers": "YPP PYP PYP YPP PPY",
+      "expected": {
+        "score_pct": 67,
+        "score_high_pct": 67,
+        "band_shown": "aligned",
+        "visibility": "complete",
+        "reasons": [],
+        "patterns_shown": [
+          {
+            "id": "even_development",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "build_alignment",
+        "phase_focus": [
+          "S",
+          "P",
+          "X"
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "name": "Underleveraged potential",
+      "answers": "YPP YYP PNP YYP PPY",
+      "expected": {
+        "score_pct": 67,
+        "score_high_pct": 67,
+        "band_shown": "aligned",
+        "visibility": "complete",
+        "reasons": [],
+        "patterns_shown": [
+          {
+            "id": "underleveraged_potential",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "build_alignment",
+        "phase_focus": [
+          "R",
+          "S",
+          "E"
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "name": "Evenly developed, all gates",
+      "answers": "YYP YYP PYP PYY YPY",
+      "expected": {
+        "score_pct": 80,
+        "score_high_pct": 80,
+        "band_shown": "compounding",
+        "visibility": "complete",
+        "reasons": [],
+        "patterns_shown": [
+          {
+            "id": "even_development",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "sustain_and_strengthen",
+        "phase_focus": [
+          "R",
+          "sustain"
+        ]
+      }
+    },
+    {
+      "id": "P10",
+      "name": "High score, no Evidence",
+      "answers": "YYY YYY YYY YYY NNN",
+      "expected": {
+        "score_pct": 80,
+        "score_high_pct": 80,
+        "band_shown": "forming",
+        "visibility": "complete",
+        "reasons": [
+          {
+            "type": "floor",
+            "dimension": "E",
+            "cause": "reported"
+          }
+        ],
+        "patterns_shown": [
+          {
+            "id": "spending_without_sight",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "build_alignment",
+        "phase_focus": [
+          "E",
+          "E+"
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "name": "High score, one gate failed",
+      "answers": "PYY YYY YPY PYY YPY",
+      "expected": {
+        "score_pct": 87,
+        "score_high_pct": 87,
+        "band_shown": "aligned",
+        "visibility": "complete",
+        "reasons": [
+          {
+            "type": "gate",
+            "question": "q08",
+            "cause": "reported"
+          }
+        ],
+        "patterns_shown": [
+          {
+            "id": "even_development",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "path_to_compounding",
+        "phase_focus": [
+          "gates",
+          "sustain"
+        ]
+      }
+    },
+    {
+      "id": "P12",
+      "name": "All capabilities established",
+      "answers": "YYY YYY YYY YYY YYY",
+      "expected": {
+        "score_pct": 100,
+        "score_high_pct": 100,
+        "band_shown": "compounding",
+        "visibility": "complete",
+        "reasons": [],
+        "patterns_shown": [
+          {
+            "id": "even_development",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "sustain_and_strengthen",
+        "phase_focus": [
+          "sustain"
+        ]
+      }
+    },
+    {
+      "id": "P13",
+      "name": "Evidence entirely unverified",
+      "answers": "YYY YYY YYY YYY ???",
+      "expected": {
+        "score_pct": 80,
+        "score_high_pct": 100,
+        "band_shown": "forming",
+        "visibility": "limited",
+        "reasons": [
+          {
+            "type": "floor",
+            "dimension": "E",
+            "cause": "unverified"
+          }
+        ],
+        "patterns_shown": [
+          {
+            "id": "spending_without_sight",
+            "certainty": "potential"
+          }
+        ],
+        "critical_blind_spots": true,
+        "mode": "build_alignment",
+        "phase_focus": [
+          "E",
+          "E+"
+        ]
+      }
+    },
+    {
+      "id": "P14",
+      "name": "Even development with an unknown",
+      "answers": "YY? PYP PYP PYP PYP",
+      "expected": {
+        "score_pct": 67,
+        "score_high_pct": 73,
+        "band_shown": "aligned",
+        "visibility": "limited",
+        "reasons": [],
+        "patterns_shown": [
+          {
+            "id": "even_development",
+            "certainty": "potential"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "build_alignment",
+        "phase_focus": [
+          "S",
+          "P",
+          "X"
+        ]
+      }
+    },
+    {
+      "id": "P15",
+      "name": "Underleveraged potential, no Evidence",
+      "answers": "YYY YYY PNP YYY NNN",
+      "expected": {
+        "score_pct": 67,
+        "score_high_pct": 67,
+        "band_shown": "forming",
+        "visibility": "complete",
+        "reasons": [
+          {
+            "type": "floor",
+            "dimension": "E",
+            "cause": "reported"
+          }
+        ],
+        "patterns_shown": [
+          {
+            "id": "underleveraged_potential",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "build_alignment",
+        "phase_focus": [
+          "E",
+          "R",
+          "E"
+        ]
+      }
+    },
+    {
+      "id": "P16",
+      "name": "Compounding score, failed gate, Promise developing",
+      "answers": "YYY PPY YPY YYY YYY",
+      "expected": {
+        "score_pct": 90,
+        "score_high_pct": 90,
+        "band_shown": "aligned",
+        "visibility": "complete",
+        "reasons": [
+          {
+            "type": "gate",
+            "question": "q08",
+            "cause": "reported"
+          }
+        ],
+        "patterns_shown": [
+          {
+            "id": "no_dominant_pattern",
+            "certainty": "none"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "path_to_compounding",
+        "phase_focus": [
+          "gates",
+          "P"
+        ]
+      }
+    },
+    {
+      "id": "P17",
+      "name": "Mixed: 3 No, 10 Not sure",
+      "answers": "N?? ?N? ??N ??? ??Y",
+      "expected": {
+        "score_pct": 7,
+        "score_high_pct": 80,
+        "band_shown": null,
+        "visibility": "insufficient",
+        "reasons": [],
+        "patterns_shown": [],
+        "critical_blind_spots": true,
+        "mode": "establish_visibility",
+        "phase_focus": [
+          "verification",
+          "verification",
+          "verification"
+        ]
+      }
+    },
+    {
+      "id": "P18",
+      "name": "Pattern collision",
+      "answers": "NNP YYY YPP NPN PPP",
+      "expected": {
+        "score_pct": 50,
+        "score_high_pct": 50,
+        "band_shown": "forming",
+        "visibility": "complete",
+        "reasons": [],
+        "patterns_shown": [
+          {
+            "id": "message_reality_drift",
+            "certainty": "confirmed"
+          },
+          {
+            "id": "foundation_first",
+            "certainty": "confirmed"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "build_alignment",
+        "phase_focus": [
+          "S",
+          "X",
+          "R"
+        ]
+      }
+    },
+    {
+      "id": "P19",
+      "name": "Gate unverified at the top",
+      "answers": "YYY YYY Y?Y YYY YYY",
+      "expected": {
+        "score_pct": 93,
+        "score_high_pct": 100,
+        "band_shown": "aligned",
+        "visibility": "limited",
+        "reasons": [
+          {
+            "type": "unverified",
+            "count": 1
+          },
+          {
+            "type": "gate",
+            "question": "q08",
+            "cause": "unverified"
+          }
+        ],
+        "patterns_shown": [
+          {
+            "id": "even_development",
+            "certainty": "potential"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "path_to_compounding",
+        "phase_focus": [
+          "gates"
+        ]
+      }
+    },
+    {
+      "id": "P20",
+      "name": "No dominant pattern",
+      "answers": "YYY YYY YYY YPN YYY",
+      "expected": {
+        "score_pct": 90,
+        "score_high_pct": 90,
+        "band_shown": "aligned",
+        "visibility": "complete",
+        "reasons": [
+          {
+            "type": "eligibility",
+            "dimension": "X",
+            "cause": "reported"
+          },
+          {
+            "type": "gate",
+            "question": "q12",
+            "cause": "reported"
+          }
+        ],
+        "patterns_shown": [
+          {
+            "id": "no_dominant_pattern",
+            "certainty": "none"
+          }
+        ],
+        "critical_blind_spots": false,
+        "mode": "path_to_compounding",
+        "phase_focus": [
+          "gates",
+          "X"
+        ]
+      }
+    }
+  ]
+}
