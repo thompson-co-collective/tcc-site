@@ -102,6 +102,8 @@ function PageLoader() {
 }
 
 export function AppContent() {
+  // The homepage supplies its own navigation and conversion controls.
+  const isHome = useLocation().pathname === "/";
   return (
     <HelmetProvider>
       <div className="min-h-screen bg-white">
@@ -111,7 +113,7 @@ export function AppContent() {
         <RouteMetaManager />
         <PageViewTracker />
 
-        <GlobalHeader />
+        {!isHome && <GlobalHeader />}
 
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -172,9 +174,13 @@ export function AppContent() {
           </Routes>
         </Suspense>
 
-        <GlobalFooter />
-        <ExitIntentPopup />
-        <FloatingCTA />
+        {!isHome && (
+          <>
+            <GlobalFooter />
+            <ExitIntentPopup />
+            <FloatingCTA />
+          </>
+        )}
       </div>
     </HelmetProvider>
   );
