@@ -40,6 +40,9 @@ import { SITE_URL } from "../seo/routeSeo";
 export const BASELINE_PATH = "/talent-attraction-baseline";
 const STORE_KEY = `tcc_baseline_v${METHODOLOGY_VERSION}`;
 const PAGE = BASELINE_PATH;
+/** Shown beside the consent checkbox; the Readout endpoint keeps the same wording. */
+const CONTACT_CONSENT_TEXT =
+  "Yes, Thompson & Co Collective may contact me about my results and related services, and send occasional insights by email. This is optional, and I can unsubscribe or withdraw consent at any time.";
 
 type Stage = "intro" | "assessment" | "results";
 interface Saved {
@@ -842,7 +845,7 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
   const [size, setSize] = useState("");
-  const [marketing, setMarketing] = useState(false);
+  const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
@@ -862,7 +865,7 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
           email,
           role,
           company_size: size,
-          marketing_opt_in: marketing,
+          contact_consent: consent,
           website,
           assessment_id: assessmentId,
           methodology_version: result.methodology_version,
@@ -879,6 +882,7 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
         alignment_score: pct(result.score_pct),
         band: result.band_shown || "not_classified",
         company_size_band: size,
+        contact_consent: consent ? "yes" : "no",
         page: PAGE,
       });
     } catch (err) {
@@ -964,10 +968,28 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
                   <label htmlFor="readout-website">Website</label>
                   <input id="readout-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
                 </div>
-                <label className="flex items-start gap-3 cursor-pointer" style={{ ...sans, fontSize: "0.875rem", color: "rgba(255,255,255,0.82)", lineHeight: 1.5 }}>
-                  <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-1 w-4 h-4" style={{ accentColor: TEAL }} />
-                  Also send me occasional TCC insights. Optional, and separate from your Readout.
-                </label>
+                <div className="flex items-start gap-3">
+                  <input
+                    id="readout-consent"
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    aria-describedby="readout-consent-terms"
+                    className="mt-0.5 w-4 h-4 shrink-0 cursor-pointer"
+                    style={{ accentColor: TEAL }}
+                  />
+                  <div>
+                    <label htmlFor="readout-consent" className="cursor-pointer" style={{ ...sans, fontSize: "0.8125rem", color: "rgba(255,255,255,0.85)", lineHeight: 1.55 }}>
+                      {CONTACT_CONSENT_TEXT}
+                    </label>
+                    <p id="readout-consent-terms" className="mt-1" style={{ ...sans, fontSize: "0.75rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.5 }}>
+                      Your Readout is sent either way.{" "}
+                      <Link to="/privacy#email-consent" className="underline underline-offset-2 text-white/85">
+                        How we use your consent
+                      </Link>
+                    </p>
+                  </div>
+                </div>
                 <button
                   type="submit"
                   disabled={status === "sending"}

@@ -78,7 +78,7 @@ export default function PrivacyPage() {
               fontFamily: 'var(--font-sans)',
             }}
           >
-            Effective Date: March 1, 2026 · Last Updated: March 1, 2026
+            Effective Date: March 1, 2026 · Last Updated: December 20, 2026
           </p>
         </div>
       </section>
@@ -121,10 +121,10 @@ export default function PrivacyPage() {
             >
               We've written this policy to be readable — not to bury the important parts. If you have questions about anything here, email us directly at{' '}
               <a 
-                href="mailto:hello@thompsonco.com"
+                href="mailto:hello@thompsoncollective.co"
                 className="text-[#117C92] hover:underline"
               >
-                hello@thompsonco.com
+                hello@thompsoncollective.co
               </a>.
             </p>
           </div>
@@ -143,7 +143,7 @@ export default function PrivacyPage() {
               color: '#374151',
             }}
           >
-            This Privacy Policy explains how Thompson & Co Collective ("we," "us," or "our") collects, uses, and protects information when you visit thompsonco.com, use our tools, or engage with us directly. It applies to all visitors, regardless of location, with specific additional rights for California residents noted in Section 9.
+            This Privacy Policy explains how Thompson & Co Collective ("we," "us," or "our") collects, uses, and protects information when you visit thompsoncollective.co, use our tools, or engage with us directly. It applies to all visitors, regardless of location, with specific additional rights for California residents noted in Section 9.
           </p>
         </div>
       </section>
@@ -197,7 +197,7 @@ export default function PrivacyPage() {
               }}
             >
               <p><strong>Mailing address:</strong> Lake Norman, NC</p>
-              <p><strong>Contact:</strong> <a href="mailto:hello@thompsonco.com" className="text-[#117C92] hover:underline">hello@thompsonco.com</a></p>
+              <p><strong>Contact:</strong> <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">hello@thompsoncollective.co</a></p>
             </div>
           </div>
         </div>
@@ -408,6 +408,32 @@ export default function PrivacyPage() {
             >
               We do not sell your information. We do not use your information to make automated decisions that have legal or significant effects on you.
             </p>
+
+            <div id="email-consent" className="mt-10 p-6 rounded-lg scroll-mt-28" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E5E7EB' }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, fontFamily: 'var(--font-serif)', color: '#0A1220' }}>
+                Email communications and your consent
+              </h3>
+              <div className="mt-4 space-y-4" style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
+                <p>
+                  Some of our forms, including the Talent Attraction Baseline Readout request, include an optional checkbox that reads:
+                  {' '}<em>"Yes, Thompson &amp; Co Collective may contact me about my results and related services, and send occasional insights by email. This is optional, and I can unsubscribe or withdraw consent at any time."</em>
+                </p>
+                <p>
+                  <strong style={{ color: '#0A1220' }}>What you're agreeing to.</strong> If you tick the box, you give us permission to contact you by email about your results and our related services, and to send occasional insights on talent attraction, employer brand and recruitment marketing. The box is never ticked for you, and leaving it blank doesn't affect what you asked for: we still send your Readout.
+                </p>
+                <p>
+                  <strong style={{ color: '#0A1220' }}>Who sends it.</strong> Emails come from Thompson &amp; Co Collective. We use HubSpot to manage contacts and send marketing email, and Resend to deliver transactional email such as your Readout.
+                </p>
+                <p>
+                  <strong style={{ color: '#0A1220' }}>What we record.</strong> When you consent, we record that you agreed, when, and on which form, so we can show what you agreed to.
+                </p>
+                <p>
+                  <strong style={{ color: '#0A1220' }}>Withdrawing consent.</strong> Every marketing email includes an unsubscribe link. You can also email{' '}
+                  <a href="mailto:hello@thompsoncollective.co" style={{ color: '#117C92', textDecoration: 'underline' }}>hello@thompsoncollective.co</a>
+                  {' '}at any time, and we'll stop. Withdrawing consent doesn't affect anything we sent before you withdrew it.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -843,8 +869,8 @@ export default function PrivacyPage() {
               }}
             >
               No method of transmission over the internet is completely secure. While we work to protect your information, we cannot guarantee absolute security. If you believe your information has been compromised, contact us immediately at{' '}
-              <a href="mailto:hello@thompsonco.com" className="text-[#117C92] hover:underline">
-                hello@thompsonco.com
+              <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+                hello@thompsoncollective.co
               </a>.
             </p>
           </div>
@@ -923,8 +949,8 @@ export default function PrivacyPage() {
               }}
             >
               To exercise any of these rights, email us at{' '}
-              <a href="mailto:hello@thompsonco.com" className="text-[#117C92] hover:underline">
-                hello@thompsonco.com
+              <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+                hello@thompsoncollective.co
               </a>. We will respond within 30 days.
             </p>
           </div>
@@ -1020,8 +1046,8 @@ export default function PrivacyPage() {
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
                 Email{' '}
-                <a href="mailto:hello@thompsonco.com" className="text-[#117C92] hover:underline">
-                  hello@thompsonco.com
+                <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+                  hello@thompsoncollective.co
                 </a>{' '}
                 with the subject line 'California Privacy Request' and describe your request. We will verify your identity before processing and respond within 45 days. If we need additional time (up to 90 days total), we will notify you in writing.
               </p>
@@ -1173,8 +1199,8 @@ export default function PrivacyPage() {
             }}
           >
             Our site is not directed to children under the age of 18. We do not knowingly collect personal information from anyone under 18. If you believe we have inadvertently collected information from a minor, contact us immediately at{' '}
-            <a href="mailto:hello@thompsonco.com" className="text-[#117C92] hover:underline">
-              hello@thompsonco.com
+            <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+              hello@thompsoncollective.co
             </a>{' '}
             and we will delete it promptly.
           </p>
@@ -1286,13 +1312,13 @@ export default function PrivacyPage() {
               <p><strong>Thompson & Co Collective</strong></p>
               <p>Lake Norman, North Carolina</p>
               <p>
-                <a href="mailto:hello@thompsonco.com" className="text-[#117C92] hover:underline">
-                  hello@thompsonco.com
+                <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+                  hello@thompsoncollective.co
                 </a>
               </p>
               <p>
-                <a href="https://thompsonco.com" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">
-                  thompsonco.com
+                <a href="https://thompsoncollective.co" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">
+                  thompsoncollective.co
                 </a>
               </p>
             </div>

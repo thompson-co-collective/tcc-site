@@ -6,8 +6,8 @@
  * methodology files the page uses, so the emailed Readout can't drift from (or be altered by) the client.
  *
  * Pipeline (unchanged from the Scorecard): HubSpot form f6b76910 via the Forms API, then Resend.
- * HubSpot fields degrade gracefully: the v4 alignment_* properties are sent when they exist;
- * if HubSpot rejects them, the submission retries with the existing tcc_* fields, then email only.
+ * HubSpot fields: the Scorecard's audit_score and audit_maturity_band, plus tcc_* qualification and attribution.
+ * If HubSpot rejects a field, the submission retries with fewer fields, down to email only.
  */
 import { evaluate, MethodologyError, type BaselineResult } from "../../src/app/lib/baseline/engine";
 import {
@@ -28,6 +28,24 @@ import { COMPANY_SIZE_OPTIONS, ROLE_OPTIONS } from "../../src/app/lib/leadCaptur
 
 interface Env {
   RESEND_API_KEY?: string;
+  /** Optional: a HubSpot marketing subscription type ID. When set, consent also subscribes the contact. */
+  HUBSPOT_MARKETING_SUBSCRIPTION_TYPE_ID?: string;
+}
+
+/** The exact wording shown next to the checkbox. Keep in step with BaselinePage.tsx. */
+export const CONTACT_CONSENT_TEXT =
+  "Yes, Thompson & Co Collective may contact me about my results and related services, and send occasional insights by email. This is optional, and I can unsubscribe or withdraw consent at any time.";
+
+function consentOptions(env: Env) {
+  const id = Number(env.HUBSPOT_MARKETING_SUBSCRIPTION_TYPE_ID || 0);
+  if (!id) return null;
+  return {
+    consent: {
+      consentToProcess: true,
+      text: "Thompson & Co Collective will use the information you provide to send your Alignment Readout and, with your permission, to contact you.",
+      communications: [{ value: true, subscriptionTypeId: id, text: CONTACT_CONSENT_TEXT }],
+    },
+  };
 }
 
 const HUBSPOT_PORTAL_ID = "244175001";
@@ -186,7 +204,7 @@ ${answersHtml}
 
 /* --------------------------------------------------------------- HubSpot */
 
-async function submitHubSpot(fieldSets: { name: string; value: string }[][], context: Record<string, string>) {
+async function submitHubSpot(fieldSets: { name: string; value: string }[][], context: Record<string, string>, legal: unknown) {
   let last: Response | null = null;
   for (const fields of fieldSets) {
     const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`, {
@@ -196,6 +214,8 @@ async function submitHubSpot(fieldSets: { name: string; value: string }[][], con
         submittedAt: String(Date.now()),
         fields: fields.filter((f) => f.value !== "").map((f) => ({ objectTypeId: "0-1", ...f })),
         context,
+        // Consent travels with the first (fullest) attempt only, so a form without GDPR options still saves the lead.
+        ...(legal && fieldSets.indexOf(fields) === 0 ? { legalConsentOptions: legal } : {}),
       }),
     });
     if (res.ok) return { ok: true, level: fieldSets.indexOf(fields) };
@@ -251,9 +271,18 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     if (hutk) context.hutk = hutk;
     if (ip) context.ipAddress = ip;
 
+    // Existing HubSpot fields from the Scorecard, so reporting and workflows keep working.
+    // audit_score now holds the Alignment Score (0–100%). audit_maturity_band keeps its internal values,
+    // mapped by stage position: nascent = Fragmented, developing = Forming, aligned = Aligned, optimized = Compounding.
+    const BAND_TO_AUDIT: Record<string, string> = { fragmented: "nascent", forming: "developing", aligned: "aligned", compounding: "optimized" };
     const base = [{ name: "email", value: email }];
-    const existing = [
+    const audit = [
       ...base,
+      { name: "audit_score", value: String(pct(result.score_pct)) },
+      { name: "audit_maturity_band", value: result.band_shown ? BAND_TO_AUDIT[result.band_shown] : "" },
+    ];
+    const existing = [
+      ...audit,
       { name: "tcc_role", value: role },
       { name: "tcc_company_size", value: size },
       { name: "tcc_google_click_id", value: clean(attribution.gclid) },
@@ -263,30 +292,16 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       { name: "tcc_latest_utm_medium", value: clean(utms.utm_medium) },
       { name: "tcc_latest_utm_campaign", value: clean(utms.utm_campaign) },
     ];
-    const d = result.dimensions;
-    const alignment = [
-      ...existing,
-      { name: "alignment_last_assessment_id", value: assessmentId },
-      { name: "alignment_methodology_version", value: result.methodology_version },
-      { name: "alignment_score_latest", value: String(pct(result.score_pct)) },
-      { name: "alignment_band_latest", value: result.band_shown || "not_classified" },
-      { name: "alignment_confidence_latest", value: result.visibility },
-      { name: "alignment_coverage_latest", value: String(Math.round(result.coverage * 100)) },
-      { name: "alignment_primary_pattern_latest", value: result.patterns_shown[0]?.id || "none" },
-      { name: "alignment_dim_strategy_latest", value: String(d.S.low) },
-      { name: "alignment_dim_promise_latest", value: String(d.P.low) },
-      { name: "alignment_dim_reach_latest", value: String(d.R.low) },
-      { name: "alignment_dim_experience_latest", value: String(d.X.low) },
-      { name: "alignment_dim_evidence_latest", value: String(d.E.low) },
-      { name: "alignment_marketing_opt_in", value: body.marketing_opt_in === true ? "true" : "false" },
-    ];
+    // Permission to contact: only an explicit, unticked-by-default checkbox records consent.
+    const consented = body.contact_consent === true;
+    const withConsent = consented ? [...existing, { name: "hs_legal_basis", value: "Freely given consent from contact" }] : existing;
 
-    const hs = await submitHubSpot([alignment, existing, base], context);
+    const hs = await submitHubSpot([withConsent, existing, audit, base], context, consented ? consentOptions(env) : null);
     if (!hs.ok) {
       console.error("HubSpot Baseline submission failed", { status: hs.status });
       return json({ error: "Your Readout request could not be saved." }, 502);
     }
-    console.log("HubSpot Baseline submission accepted", { fieldLevel: ["alignment", "tcc", "email_only"][hs.level ?? 0] });
+    console.log("HubSpot Baseline submission accepted", { fieldLevel: ["consent", "tcc", "audit", "email_only"][hs.level ?? 0], consented });
 
     if (!env.RESEND_API_KEY) {
       console.error("Readout delivery unavailable: RESEND_API_KEY missing");
