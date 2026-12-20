@@ -1,3 +1,4 @@
+import { ConnectLink } from "./SiteDialogs";
 export function HeroSection() {
   return (
     <section 
@@ -134,8 +135,7 @@ export function HeroSection() {
             className="flex flex-col sm:flex-row gap-4 animate-fadeInUp" 
             style={{ animationDelay: '0.3s' }}
           >
-            <a 
-              href="#contact"
+            <ConnectLink placement="partner_hero"
               className="inline-flex items-center justify-center px-8 py-4 bg-white text-[#0E5A6A] rounded transition-all hover:bg-white hover:scale-105 hover:shadow-2xl relative group overflow-hidden"
               style={{ 
                 minHeight: '56px',
@@ -145,11 +145,11 @@ export function HeroSection() {
                 boxShadow: '0 20px 50px rgba(255,255,255,0.15), 0 0 30px rgba(255,255,255,0.1)',
               }}
             >
-              <span className="relative z-10">Book a Clarity Call</span>
+              <span className="relative z-10">Connect</span>
               <div 
                 className="absolute inset-0 bg-gradient-to-r from-transparent via-[#117C92]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"
               />
-            </a>
+            </ConnectLink>
             <a 
               href="#how-we-plug-in"
               className="inline-flex items-center justify-center px-8 py-4 bg-transparent text-white border-2 border-white/40 rounded hover:bg-white/10 hover:border-white/70 hover:scale-105 transition-all relative group"

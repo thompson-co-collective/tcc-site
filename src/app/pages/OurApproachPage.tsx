@@ -1,3 +1,4 @@
+import { ConnectLink } from "../components/SiteDialogs";
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -915,8 +916,7 @@ export default function OurApproachPage() {
 
               {/* Primary CTA */}
               <div className="mb-6">
-                <Link
-                  to="/contact"
+                <ConnectLink placement="approach"
                   className="inline-flex items-center justify-center px-8 py-4 rounded transition-all hover:scale-105 hover:shadow-lg"
                   style={{
                     minHeight: '56px',
@@ -930,14 +930,14 @@ export default function OurApproachPage() {
                     if (typeof window !== 'undefined' && (window as any).gtag) {
                       (window as any).gtag('event', 'cta_primary_clicked', {
                         'event_category': 'conversion',
-                        'event_label': 'Schedule a clarity call'
+                        'event_label': 'Connect'
                       });
                     }
                   }}
-                  aria-label="Schedule a clarity call - contact Thompson and Co Collective"
+                  aria-label="Connect"
                 >
-                  <span>Schedule a clarity call →</span>
-                </Link>
+                  <span>Connect →</span>
+                </ConnectLink>
               </div>
 
               {/* Baseline callout block */}

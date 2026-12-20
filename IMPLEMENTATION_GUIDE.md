@@ -8,7 +8,7 @@
 
 ### Pages Completed
 - ✅ `/src/app/pages/HomePage.tsx` - Complete with all required sections
-- ✅ `/src/app/pages/ContactPage.tsx` - Form-first with Calendly secondary
+- ✅ `/src/app/pages/ContactPage.tsx` - Contact form and direct email
 - ✅ `/src/app/pages/PartnerPage.tsx` - Converted existing Partner page
 
 ### Routing
@@ -338,10 +338,10 @@ Primary CTA:
 2. Contact page → Form submission
 3. Success state → Links to Capabilities + Blog
 
-### Secondary: Calendly
+### Secondary: Direct email
 - Text link only (not button)
 - Below form on Contact page
-- "Prefer to schedule? Book 20 minutes."
+- "Prefer email? hello@thompsoncollective.co"
 
 ---
 
@@ -556,7 +556,7 @@ XL: ≥ 1600px (maintain center alignment)
 
 ### CTA Text (Serif, 600):
 - "Start Here" / "Contact Us" / "Get Started"
-- "Book a Clarity Call" (Contact page only)
+- "Connect" (sitewide)
 - NO: "Click Here" / "Learn More" / "Submit"
 
 ---

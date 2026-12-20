@@ -8,7 +8,7 @@ export function ExitIntentPopup() {
   const [hasShown, setHasShown] = useState(false);
   const { pathname } = useLocation();
   // Never interrupt someone taking the Baseline.
-  const suppressed = pathname.startsWith('/talent-attraction-baseline');
+  const suppressed = pathname.startsWith('/talent-attraction-baseline') || pathname.startsWith('/contact');
 
   useEffect(() => {
     // Check if user has already seen the popup
@@ -17,7 +17,7 @@ export function ExitIntentPopup() {
 
     const handleMouseLeave = (e: MouseEvent) => {
       // Only show if mouse leaves from top of screen (not sides/bottom)
-      if (e.clientY <= 0 && !hasShown) {
+      if (e.clientY <= 0 && !hasShown && !document.querySelector("dialog[open], #contact-form:focus-within")) {
         setShowPopup(true);
         setHasShown(true);
         localStorage.setItem('exit-intent-shown', 'true');
@@ -33,7 +33,7 @@ export function ExitIntentPopup() {
     const handleScroll = () => {
       if (window.scrollY <= 100 && !hasShown) {
         setTimeout(() => {
-          if (!hasShown) {
+          if (!hasShown && !document.querySelector("dialog[open], #contact-form:focus-within")) {
             setShowPopup(true);
             setHasShown(true);
             localStorage.setItem('exit-intent-shown', 'true');

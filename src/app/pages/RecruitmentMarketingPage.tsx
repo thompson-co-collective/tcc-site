@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BookingModule } from "../components/BookingModule";
+import { ServiceInquiry } from "../components/ServiceInquiry";
 import {
   Body,
   Eyebrow,
@@ -178,7 +178,7 @@ export default function RecruitmentMarketingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <div>
             <Eyebrow>Questions</Eyebrow>
-            <H2>Before you book.</H2>
+            <H2>Before we talk.</H2>
             <HowWeWorkLine />
           </div>
           <div className="lg:col-span-2">
@@ -198,7 +198,7 @@ export default function RecruitmentMarketingPage() {
                 },
                 {
                   q: "What does the first step cost?",
-                  a: "The clarity call is free. The Attraction Diagnostic is a fixed-scope paid engagement, priced once we understand your role families, channels and data access.",
+                  a: "The first conversation is free. The Attraction Diagnostic is a fixed-scope paid engagement, priced once we understand your role families, channels and data access.",
                 },
               ]}
             />
@@ -216,9 +216,9 @@ export default function RecruitmentMarketingPage() {
         </div>
       </Section>
 
-      <BookingModule
+      <ServiceInquiry
         servicePage="/recruitment-marketing"
-        intro="Bring what you know about your spend and your hires, even if it's incomplete. We'll use the call to find where the evidence is thinnest and what to look at first."
+        intro="Bring what you know about your spend and your hires, even if it's incomplete. We’ll use that context to find where the evidence is thinnest and what to look at first."
       />
     </main>
   );

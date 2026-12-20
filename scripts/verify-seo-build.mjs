@@ -21,6 +21,19 @@ if (
   failures.push("sitemap.xml routes do not match the indexable route manifest");
 }
 
+function verifySharedNavigation(route, html) {
+  if ((html.match(/class="tcc-home site-header\b/g) || []).length !== 1 ||
+      (html.match(/class="tcc-home site-footer"/g) || []).length !== 1 ||
+      !html.includes('data-cta-label="lets_connect"') ||
+      /calend[l]y|clarity[ _-]+call/i.test(html)) {
+    failures.push(route + ": check shared navigation, footer and Connect flow");
+  }
+  const forms = ["/contact", "/capabilities", "/employer-brand", "/recruitment-marketing", "/technology-analytics", "/fractional"];
+  if (forms.includes(route) && (html.match(/<form id="contact-form"/g) || []).length !== 1) {
+    failures.push(route + ": missing or duplicate local inquiry form");
+  }
+}
+
 for (const url of urls) {
   const parsed = new URL(url);
   const route = parsed.pathname === "/" ? "/" : parsed.pathname.replace(/\/$/, "");
@@ -37,6 +50,7 @@ for (const url of urls) {
   }
 
   const html = await readFile(file, "utf8");
+  verifySharedNavigation(route, html);
   const canonical = route === "/" ? `${siteUrl}/` : `${siteUrl}${route}`;
   if (!html.includes(`<link rel="canonical" href="${canonical}" />`)) {
     failures.push(`${route}: missing self-referencing canonical`);
@@ -142,6 +156,7 @@ for (const route of noindexRoutes) {
     join(outputDirectory, `${route.slice(1)}.html`),
     "utf8",
   );
+  verifySharedNavigation(route, html);
   if (!html.includes('<meta name="robots" content="noindex,follow" />')) {
     failures.push(`${route}: expected noindex,follow`);
   }
@@ -151,6 +166,7 @@ for (const route of noindexRoutes) {
 }
 
 const notFound = await readFile(join(outputDirectory, "404.html"), "utf8");
+verifySharedNavigation("/404", notFound);
 if (!notFound.includes('<meta name="robots" content="noindex,follow" />')) {
   failures.push("404.html: expected noindex,follow");
 }

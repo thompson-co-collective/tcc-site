@@ -86,7 +86,7 @@ Current content breakdown:
 
 ### CTA Language
 Primary CTAs use action-oriented language:
-- "Schedule a Consultation" (Hero)
+- "Connect" (Hero)
 - "Get Started" (Navigation, Mobile Sticky)
 - "Schedule Your Consultation" (Mid-page CTA)
 - "Send Inquiry" (Contact Form)

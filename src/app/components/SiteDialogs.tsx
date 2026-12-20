@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type ComponentPropsWithoutRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import { PAGE_SERVICE_INTEREST } from "../lib/leadCapture";
 import { trackEvent } from "../lib/analytics";
 
 type DialogContent = {
@@ -157,19 +158,19 @@ function isPanel(key: string): key is Panel {
   return Object.prototype.hasOwnProperty.call(panels, key);
 }
 
-type TriggerProps = {
+type TriggerProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
   panel: Panel;
   children: ReactNode;
   className?: string;
   placement?: string;
 };
 
-export function HomeLink({ panel, children, className, placement }: TriggerProps) {
+export function SiteLink({ panel, children, className, placement, onClick, ...props }: TriggerProps) {
   const open = useContext(DialogContext);
   const primary = panel === "contact";
   const inHeader = placement === "header" || placement === "mobile_menu";
   const cta = placement && (primary || panel === "baseline");
-  const label = primary ? (inHeader ? "lets_connect" : "schedule_clarity_call") : "get_your_baseline";
+  const label = primary ? "lets_connect" : "get_your_baseline";
   return (
     <a href={panels[panel].href} aria-haspopup="dialog" className={className}
       data-cta-label={cta ? label : undefined}
@@ -177,7 +178,9 @@ export function HomeLink({ panel, children, className, placement }: TriggerProps
       data-cta-destination={cta ? panels[panel].href : undefined}
       data-cta-location={cta ? placement : undefined}
       data-nav-location={placement}
+      {...props}
       onClick={event => {
+        onClick?.(event);
         if (!open || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         open(panel, event.currentTarget);
@@ -192,11 +195,16 @@ export function HomeLink({ panel, children, className, placement }: TriggerProps
   );
 }
 
+/** The same intent and tracking attributes apply to every primary inquiry CTA. */
+export function ConnectLink({ children = "Connect", ...props }: Omit<TriggerProps, "panel" | "children"> & { children?: ReactNode }) {
+  return <SiteLink panel="contact" placement="content" {...props}>{children}</SiteLink>;
+}
+
 function Action({ href, text, className }: { href: string; text: string; className: string }) {
   const key = href.slice(1);
   const content = <>{text} <ArrowUpRight aria-hidden="true" className="arrow" /></>;
   if (href.startsWith("#") && isPanel(key)) {
-    return <HomeLink panel={key} className={className}>{content}</HomeLink>;
+    return <SiteLink panel={key} placement="dialog" className={className}>{content}</SiteLink>;
   }
   if (href.startsWith("/")) return <Link className={className} to={href}>{content}</Link>;
   const external = href.startsWith("https:");
@@ -204,18 +212,22 @@ function Action({ href, text, className }: { href: string; text: string; classNa
     rel={external ? "noopener noreferrer" : undefined}>{content}</a>;
 }
 
-export function HomeDialogs({ children }: { children: ReactNode }) {
+export function SiteDialogs({ children }: { children: ReactNode }) {
   const [active, setActive] = useState<Panel | null>(null);
   const box = useRef<HTMLDialogElement>(null);
   const restore = useRef<HTMLElement | null>(null);
-  const { hash } = useLocation();
+  const location = useLocation();
+  const { hash } = location;
+  const pathname = location.pathname.replace(/\/$/, "") || "/";
+  const formAction = useRef(false);
   const current: DialogContent | null = active ? panels[active] : null;
 
   useEffect(() => {
     const key = hash.slice(1);
+    restore.current = null;
     if (isPanel(key) && panels[key].href === hash) setActive(key);
     else box.current?.close();
-  }, [hash]);
+  }, [location, hash]);
 
   useEffect(() => {
     const dialog = box.current;
@@ -224,6 +236,13 @@ export function HomeDialogs({ children }: { children: ReactNode }) {
     dialog.scrollTop = 0;
     dialog.querySelector("button")?.focus({ preventScroll: true });
   }, [active]);
+
+  // Keep service context, attribution and partially entered values when a form is already on this page.
+  const useLocalForm = pathname === "/contact" || Object.prototype.hasOwnProperty.call(PAGE_SERVICE_INTEREST, pathname);
+  function goToForm() {
+    formAction.current = true;
+    box.current?.close();
+  }
 
   const open: OpenPanel = (key, trigger) => {
     if (!active) {
@@ -238,7 +257,8 @@ export function HomeDialogs({ children }: { children: ReactNode }) {
   return (
     <DialogContext.Provider value={open}>
       {children}
-      <dialog ref={box} aria-labelledby="home-dialog-title"
+      <div className="tcc-home">
+      <dialog ref={box} aria-labelledby="site-dialog-title"
         onClick={event => {
           if (event.target !== event.currentTarget) return;
           const r = event.currentTarget.getBoundingClientRect();
@@ -248,24 +268,34 @@ export function HomeDialogs({ children }: { children: ReactNode }) {
         }}
         onClose={() => {
           setActive(null);
-          restore.current?.focus({ preventScroll: true });
+          if (formAction.current) {
+            formAction.current = false;
+            const form = document.getElementById("contact-form");
+            form?.scrollIntoView({ block: "start" });
+            form?.querySelector<HTMLElement>("input:not([tabindex='-1']):not([type=hidden]), textarea")?.focus({ preventScroll: true });
+          } else if (restore.current?.isConnected) {
+            restore.current.focus({ preventScroll: true });
+          }
           restore.current = null;
         }}>
         <button type="button" className="close" aria-label="Close dialog" onClick={() => box.current?.close()}>×</button>
         {current && (
           <div aria-live="polite">
             <p className="label">{current.label}</p>
-            <h2 id="home-dialog-title">{current.title}</h2>
+            <h2 id="site-dialog-title">{current.title}</h2>
             <p>{current.intro}</p>
             {current.body}
             <div className="actions">
               {current.actions.map((action, i) =>
-                <Action key={action.href} {...action} className={i === 0 ? "btn teal" : "link"} />
+                action.href === "/contact" && useLocalForm && document.getElementById("contact-form")
+                  ? <button key="contact-form" type="button" className="link" onClick={goToForm}>{action.text} <ArrowUpRight className="arrow" aria-hidden="true" /></button>
+                  : <Action key={action.href} {...action} className={i === 0 ? "btn teal" : "link"} />
               )}
             </div>
           </div>
         )}
       </dialog>
+      </div>
     </DialogContext.Provider>
   );
 }

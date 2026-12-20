@@ -9,7 +9,7 @@
 - **Eyebrow:** Employer Brand · Recruitment Marketing · Talent Strategy
 - **H1:** Talent. Brand. Experience. *Aligned.*
 - **Subhead:** We align employer brand, recruitment marketing, and candidate experience so your story is credible, your spend is defensible, and the system holds after launch.
-- **CTA Primary:** Schedule a conversation
+- **CTA Primary:** Connect
 - **CTA Secondary:** Take the 2-minute scorecard
 
 ### SECTION 2 - MARKET REALITY
@@ -96,7 +96,7 @@
 - **Eyebrow:** Ready to Move Forward?
 - **H2:** Start with clarity. Not a sales pitch.
 - **Subhead:** The first conversation is a diagnosis — we'll tell you honestly where we think the gaps are, what success could look like, and whether Thompson & Co Collective is the right fit to close them.
-- **CTA Primary:** Schedule a Clarity Call
+- **CTA Primary:** Connect
 - **CTA Secondary:** Take the Talent Attraction Scorecard
 
 ---
@@ -184,7 +184,7 @@
 - **Eyebrow:** READY TO MOVE FORWARD?
 - **H2:** Let's assess what's working — and what's holding you back.
 - **Body:** The first conversation is a diagnosis, not a pitch...
-- **CTA Primary:** Schedule a Clarity Call
+- **CTA Primary:** Connect
 - **CTA Secondary:** Take the Talent Attraction Scorecard
 
 ---
@@ -240,7 +240,7 @@
 - **Eyebrow:** READY TO MOVE FORWARD?
 - **H2:** Let's diagnose the gaps together.
 - **Body:** The first conversation is a diagnosis...
-- **CTA Primary:** Schedule a Clarity Call
+- **CTA Primary:** Connect
 - **CTA Secondary:** Take the Talent Attraction Scorecard
 
 ---
@@ -306,7 +306,7 @@
 - **Eyebrow:** READY TO START?
 - **H2:** Let's diagnose the gaps together.
 - **Body:** The first conversation is a diagnosis...
-- **CTA Primary:** Schedule a Clarity Call
+- **CTA Primary:** Connect
 - **CTA Secondary:** Take the Talent Attraction Scorecard
 
 ---

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BookingModule } from "../components/BookingModule";
+import { ServiceInquiry } from "../components/ServiceInquiry";
 import {
   Body,
   Eyebrow,
@@ -58,7 +58,7 @@ const ROWS: { key: keyof (typeof MODELS)[number]; label: string }[] = [
 ];
 
 const STEPS = [
-  { name: "Clarity call", text: "Twenty minutes on the gap, the priorities and what can't wait." },
+  { name: "First conversation", text: "We discuss the leadership gap, your priorities and what can’t wait." },
   { name: "Scoping conversation", text: "We agree the remit, who we report to and how success will be judged." },
   { name: "Written scope", text: "Responsibilities, cadence, success measures and a start date, in one document." },
   { name: "Embedded start", text: "We join your operating rhythm with your team, agencies and vendors." },
@@ -228,7 +228,7 @@ export default function FractionalPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <div>
             <Eyebrow>Questions</Eyebrow>
-            <H2>Before you book.</H2>
+            <H2>Before we talk.</H2>
             <HowWeWorkLine />
           </div>
           <div className="lg:col-span-2">
@@ -248,7 +248,7 @@ export default function FractionalPage() {
                 },
                 {
                   q: "Is this only for large employers?",
-                  a: "We work mainly with mid-market and enterprise talent teams, but fast-growing smaller employers with an urgent gap can be a strong fit. The clarity call is where we test that.",
+                  a: "We work mainly with mid-market and enterprise talent teams, but fast-growing smaller employers with an urgent gap can be a strong fit. We’ll discuss fit in our first conversation.",
                 },
               ]}
             />
@@ -262,9 +262,9 @@ export default function FractionalPage() {
         </div>
       </Section>
 
-      <BookingModule
+      <ServiceInquiry
         servicePage="/fractional"
-        intro="Tell us what's uncovered and what can't wait. We'll use the call to decide whether project, interim or fractional support fits, and what a first scope would include."
+        intro="Tell us what's uncovered and what can't wait. We’ll use that context to decide whether project, interim or fractional support fits, and what a first scope would include."
       />
     </main>
   );

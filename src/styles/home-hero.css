@@ -1,4 +1,4 @@
-/* Styles and type are local to the homepage. See public/assets/home-v2/font-licenses.txt. */
+/* Styles are scoped to the shared navigation, dialogs, footer and homepage. See public/assets/home-v2/font-licenses.txt. */
 @font-face { font-family: HomeDisplay; font-weight: 400; font-style: normal; src: url('/assets/home-v2/display.woff') format('woff'); font-display: swap; }
 @font-face { font-family: HomeDisplay; font-weight: 400; font-style: italic; src: url('/assets/home-v2/display-italic.woff') format('woff'); font-display: swap; }
 @font-face { font-family: HomeSans; font-weight: 400; font-style: normal; src: url('/assets/home-v2/sans.woff') format('woff'); font-display: swap; }
@@ -59,7 +59,7 @@ body:has(.tcc-home dialog[open]) { overflow: hidden; }
 .tcc-home .btn.teal { background: linear-gradient(115deg,#057e94,#006476); border: 0; color: white; }
 .tcc-home .btn.teal:hover { background: #07667b; box-shadow: 0 4px 19px #0b8ca038; }
 .tcc-home .actions { display: flex; gap: clamp(14px,1.5vw,25px); flex-wrap: wrap; margin-top: clamp(28px,2.45vw,48px); }
-.tcc-home header { background: #030e19; color: white; position: sticky; top: 0; z-index: 20; border-bottom: 1px solid #ffffff0d; }
+.tcc-home header { background: #030e19; color: white; position: relative; border-bottom: 1px solid #ffffff0d; }
 .tcc-home .bar, .tcc-home nav, .tcc-home .trigger, .tcc-home .mobile, .tcc-home .legal { display: flex; align-items: center; }
 .tcc-home .bar { height: var(--head); justify-content: space-between; }
 .tcc-home .logo img { display: block; width: clamp(286px,32.6vw,550px); height: auto; }
@@ -350,3 +350,13 @@ body:has(.tcc-home dialog[open]) { overflow: hidden; }
 .tcc-home .feature>img { width: 100%; display: block; margin-bottom: 1.2em; background: radial-gradient(ellipse at 98% 73%,#037d8b 0,transparent 23%),var(--midnight); }
 .tcc-home .legal button:hover { color: #81deef; text-decoration: underline; }
 .tcc-home [id] { scroll-margin-top: var(--head); }
+
+/* Interior heroes already reserve space for a fixed header. */
+.tcc-home.site-header { position: fixed; top: 0; inset-inline: 0; z-index: 50; background: transparent; }
+.tcc-home.site-header-home { position: sticky; }
+.tcc-home .panel, .tcc-home dialog { font-family: HomeSans, Arial, sans-serif; }
+.tcc-home .actions button.link { text-align: left; }
+#contact-form { scroll-margin-top: 104px; }
+@media (max-width: 767px) {
+  .site-footer .legal { padding-bottom: 60px; }
+}

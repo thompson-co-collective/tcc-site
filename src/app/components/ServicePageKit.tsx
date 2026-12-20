@@ -16,7 +16,7 @@ linear-gradient(135deg, #010308 0%, #02050b 18%, #040912 42%, #08131d 68%, #0d2a
 
 export const DARK_BAND = "linear-gradient(135deg, #0A1220, #0E5A6A)";
 
-/** Scrolls to a hash target (e.g. #book) after route render, offset for the fixed header. */
+/** Scrolls to a hash target (e.g. #inquiry) after route render, offset for the fixed header. */
 export function useHashScroll() {
   const location = useLocation();
   useEffect(() => {
@@ -171,8 +171,6 @@ export function ServiceHero({ eyebrow, breadcrumb, title, lead, audience }: Serv
         </p>
         <CtaPair
           variant="light"
-          cta1Label="Book a 20-minute clarity call"
-          cta1To="#book"
           location="hero"
         />
         {audience && (

@@ -244,7 +244,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form id="contact-form" onSubmit={handleSubmit} className="space-y-6">
             <div
               aria-hidden="true"
               style={{
@@ -502,30 +502,12 @@ export default function ContactPage() {
             </p>
           </form>
 
-          {/* Calendly Secondary Option */}
-          <div className="mt-12 pt-12 border-t border-gray-200 text-center">
-            <p 
-              className="text-gray-600 mb-3"
-              style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9375rem' }}
-            >
-              Prefer to schedule directly?
-            </p>
-            <a
-              href="https://calendly.com/thompsonco/20min"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#117C92] underline hover:text-[#0E5A6A] transition-colors"
-              style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9375rem', fontWeight: 500 }}
-              onClick={() => {
-                trackEvent("calendly_clicked", {
-                  event_category: "External Link",
-                  event_label: "Calendly",
-                });
-              }}
-            >
-              Book 20 minutes
+          <p className="mt-12 pt-12 border-t border-gray-200 text-center text-gray-600">
+            Prefer email?{" "}
+            <a className="underline text-[#0E5A6A]" href="mailto:hello@thompsoncollective.co">
+              hello@thompsoncollective.co
             </a>
-          </div>
+          </p>
         </div>
       </section>
 
@@ -599,7 +581,7 @@ export default function ContactPage() {
                   color: '#0A1220',
                 }}
               >
-                Clarity call
+                First conversation
               </h3>
               <p 
                 className="text-gray-600"
@@ -609,7 +591,7 @@ export default function ContactPage() {
                   fontFamily: 'var(--font-sans)',
                 }}
               >
-                20-minute conversation to understand where you are
+                We discuss your hiring priorities and where you need support
               </p>
             </div>
 

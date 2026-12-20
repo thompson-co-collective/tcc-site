@@ -1,5 +1,5 @@
+import { ConnectLink } from "../components/SiteDialogs";
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 
 export default function PrivacyPage() {
   useEffect(() => {
@@ -270,10 +270,6 @@ export default function PrivacyPage() {
                   <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
                   <span><strong>Newsletter and blog subscriptions</strong> — your email address. We use this to send you content you've asked for. You can unsubscribe at any time.</span>
                 </li>
-                <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                  <span><strong>Calendly bookings</strong> — your name, email, and scheduling information when you book a meeting through our Calendly link. Calendly's own privacy policy also applies to this data.</span>
-                </li>
               </ul>
             </div>
 
@@ -379,10 +375,6 @@ export default function PrivacyPage() {
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
                 <span>To send newsletters or blog content you've subscribed to</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                <span>To schedule meetings you've initiated through Calendly</span>
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
@@ -533,24 +525,6 @@ export default function PrivacyPage() {
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
                 We use HubSpot as our CRM and email marketing platform. Information submitted through our contact form, newsletter signup, and Talent Attraction Baseline Readout requests may be stored in HubSpot. HubSpot's privacy policy governs their handling of this data.
-              </p>
-            </div>
-
-            {/* Calendly */}
-            <div>
-              <h3 
-                className="mb-2"
-                style={{
-                  fontSize: '1.125rem',
-                  fontWeight: 600,
-                  fontFamily: 'var(--font-sans)',
-                  color: '#0A1220',
-                }}
-              >
-                Calendly
-              </h3>
-              <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
-                When you book a meeting through our Calendly link, your scheduling information is processed by Calendly. Calendly's privacy policy governs their handling of this data.
               </p>
             </div>
 
@@ -856,7 +830,7 @@ export default function PrivacyPage() {
               </li>
               <li className="flex items-start">
                 <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                <span>Use of reputable, security-certified third-party platforms (Google, HubSpot, Meta, Calendly)</span>
+                <span>Use of reputable, security-certified third-party platforms (Google, HubSpot, Meta)</span>
               </li>
             </ul>
             <p 
@@ -1345,8 +1319,7 @@ export default function PrivacyPage() {
           >
             Questions about how we handle your information? We're here to help.
           </p>
-          <Link
-            to="/contact"
+          <ConnectLink placement="privacy"
             className="inline-flex items-center justify-center px-8 py-4 bg-white rounded transition-all hover:scale-105 hover:shadow-2xl"
             style={{ 
               minHeight: '56px',
@@ -1355,10 +1328,10 @@ export default function PrivacyPage() {
               fontFamily: 'var(--font-serif)',
               color: '#0A1220',
             }}
-            aria-label="Contact Us"
+            aria-label="Connect"
           >
-            <span>Contact Us</span>
-          </Link>
+            <span>Connect</span>
+          </ConnectLink>
         </div>
       </section>
     </main>

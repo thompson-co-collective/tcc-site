@@ -3,7 +3,7 @@ const HUBSPOT_FORM_ID = "8250ec16-527c-4b18-b8ab-acb1d53140ec";
 const HUBSPOT_SUBMIT_URL = `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`;
 
 const SERVICE_NEEDS = new Set([
-  // Service areas and engagement models (service pages and the shared booking module).
+  // Service areas and engagement models (service pages and the shared service inquiry form).
   "employer-brand",
   "talent-attraction",
   "technology-analytics",

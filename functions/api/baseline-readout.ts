@@ -170,7 +170,7 @@ ${phaseHtml}
 <div style="background:#EAF4F6;padding:24px;margin:36px 0 0">
 <div style="font-family:Georgia,serif;font-size:19px;color:${ink};margin:0 0 8px">Your answers show where you stand. Evidence shows why.</div>
 <p style="${p}">${esc(COPY.self_report_distinction)}</p>
-<p style="margin:16px 0 0"><a href="${SITE}/contact" style="display:inline-block;background:#117C92;color:#FFFFFF;text-decoration:none;padding:12px 20px;font-size:15px;font-weight:bold">Book a 20-minute clarity call</a></p>
+<p style="margin:16px 0 0"><a href="${SITE}/contact" style="display:inline-block;background:#117C92;color:#FFFFFF;text-decoration:none;padding:12px 20px;font-size:15px;font-weight:bold">Connect</a></p>
 </div>
 
 <h2 style="${h2}">Your answers</h2>
@@ -194,7 +194,7 @@ ${answersHtml}
     ...r.phases.flatMap((ph) => [`${ph.label}: ${phaseTitle(ph)}`, ...ph.moves.map((m) => `- ${m.text}`)]),
     "",
     COPY.self_report_distinction,
-    `Book a 20-minute clarity call: ${SITE}/contact`,
+    `Connect: ${SITE}/contact`,
     "",
     "You requested this Readout at thompsoncollective.co/talent-attraction-baseline. It isn't a marketing subscription.",
   ].join("\n");

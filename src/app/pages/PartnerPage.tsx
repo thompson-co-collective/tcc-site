@@ -92,22 +92,6 @@ export default function PartnerPage() {
       <FaqSection />
       <ContactSection />
 
-      {/* Mobile Sticky CTA */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 p-4 bg-white border-t border-gray-200 shadow-lg">
-        <a
-          href="#contact"
-          className="block w-full text-center px-6 py-3 rounded text-white transition-colors"
-          style={{
-            minHeight: "48px",
-            fontWeight: 600,
-            fontFamily: "var(--font-serif)",
-            background: "linear-gradient(180deg, var(--accentHero), var(--accentHero2))",
-            boxShadow: "0 12px 34px rgba(17,124,146,.22)",
-          }}
-        >
-          Explore Partner Support
-        </a>
-      </div>
     </main>
   );
 }

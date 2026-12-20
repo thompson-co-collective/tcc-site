@@ -1,6 +1,7 @@
+import { ConnectLink } from "../components/SiteDialogs";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { BookingModule } from "../components/BookingModule";
+import { ServiceInquiry } from "../components/ServiceInquiry";
 import {
   Body,
   Eyebrow,
@@ -52,7 +53,7 @@ const SYSTEM = [
 
 const ENTRY_POINTS = [
   { name: "Talent Attraction Baseline", cost: "Free · 15 questions", text: "An Alignment Profile across five dimensions, with your first 30 days.", to: "/talent-attraction-baseline", cta: "Get your baseline" },
-  { name: "Clarity call", cost: "Free · 20 minutes", text: "A conversation with a senior practitioner about the problem and the right next step.", to: "#book", cta: "Book a call" },
+  { name: "First conversation", cost: "Free", text: "A conversation with a senior practitioner about the problem and the right next step.", to: "/contact", cta: "Connect" },
   { name: "Attraction Diagnostic", cost: "Paid · 2–3 weeks", text: "An evidence review of your promise, channels and candidate journey, with a prioritized plan.", to: "/attraction-diagnostic", cta: "About the diagnostic" },
   { name: "Scoped engagement", cost: "Project · Interim · Fractional", text: "Strategy and execution, scoped to the problem and staffed with senior practitioners.", to: "/fractional", cta: "Engagement models" },
 ];
@@ -60,10 +61,8 @@ const ENTRY_POINTS = [
 function EntryLink({ to, children }: { to: string; children: string }) {
   const className = "inline-flex items-center gap-1 underline text-[#0E5A6A] hover:text-[#117C92]";
   const style = { fontFamily: "var(--font-sans)", fontSize: "0.9375rem", fontWeight: 500 };
-  return to.startsWith("#") ? (
-    <a href={to} className={className} style={style} data-cta-label="schedule_clarity_call" data-cta-destination={to} data-cta-type="primary" data-cta-location="entry_points">
-      {children}
-    </a>
+  return to === "/contact" ? (
+    <ConnectLink placement="entry_points" className={className} style={style}>{children}</ConnectLink>
   ) : (
     <Link to={to} className={className} style={style}>
       {children}
@@ -237,7 +236,7 @@ export default function CapabilitiesPage() {
         </div>
       </Section>
 
-      <BookingModule servicePage="/capabilities" />
+      <ServiceInquiry servicePage="/capabilities" />
     </main>
   );
 }

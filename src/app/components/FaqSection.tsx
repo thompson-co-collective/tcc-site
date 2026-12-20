@@ -1,3 +1,4 @@
+import { ConnectLink } from "./SiteDialogs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 
 const faqs = [
@@ -31,7 +32,7 @@ const faqs = [
   },
   {
     question: "What's the best next step to get started?",
-    answer: "Book a 20-minute clarity call. We'll talk through where you need capacity, what the work looks like, and whether this is the right fit — for both of us. No pitch. Just a clear path forward or an honest answer if it's not the right match.",
+    answer: "Choose Connect to send a note or use our contact form. Tell us what your client needs, where you need capacity, and when the work starts. We’ll confirm fit and availability.",
   },
 ];
 
@@ -121,8 +122,7 @@ export function FaqSection() {
           >
             Ready to see if we're a fit?
           </p>
-          <a 
-            href="#contact" 
+          <ConnectLink placement="partner_faq"
             className="inline-flex items-center justify-center px-8 py-4 rounded text-white transition-all hover:shadow-xl hover:scale-105"
             style={{ 
               minHeight: '56px',
@@ -133,8 +133,8 @@ export function FaqSection() {
               boxShadow: '0 12px 34px rgba(17,124,146,.22)',
             }}
           >
-            Book a Clarity Call
-          </a>
+            Connect
+          </ConnectLink>
         </div>
       </div>
     </section>

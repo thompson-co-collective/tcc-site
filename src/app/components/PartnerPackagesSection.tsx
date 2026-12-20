@@ -1,3 +1,4 @@
+import { ConnectLink } from "./SiteDialogs";
 export function PartnerPackagesSection() {
   const packages = [
     {
@@ -101,16 +102,15 @@ export function PartnerPackagesSection() {
             }}
           >
             Custom project and/or retainer based project scopes available.{' '}
-            <a 
-              href="#contact"
+            <ConnectLink placement="partner_packages"
               style={{
                 textDecoration: 'underline',
                 color: '#117C92',
                 fontWeight: 500,
               }}
             >
-              Let's Chat
-            </a>
+              Connect
+            </ConnectLink>
           </p>
         </div>
 
@@ -221,8 +221,7 @@ export function PartnerPackagesSection() {
                 ))}
               </ul>
 
-              <a
-                href="#contact"
+              <ConnectLink placement="partner_packages"
                 className="block w-full text-center px-6 py-3 rounded transition-all hover:shadow-lg"
                 style={{
                   background: pkg.isRecommended 
@@ -235,8 +234,8 @@ export function PartnerPackagesSection() {
                   fontSize: '0.9375rem',
                 }}
               >
-                Explore Partner Support
-              </a>
+                Connect
+              </ConnectLink>
             </div>
           ))}
         </div>

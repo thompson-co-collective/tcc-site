@@ -1,3 +1,4 @@
+import { ConnectLink } from "../components/SiteDialogs";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, ChevronUp } from "lucide-react";
@@ -169,14 +170,14 @@ export default function AttractionDiagnosticPage() {
         "Not as part of the diagnostic. The diagnostic tells us whether your EVP is defensible, where the gaps are, and what claims need better proof or tighter scope. EVP development is a separate engagement — and one that's significantly more effective when it follows a diagnostic rather than preceding it.",
     },
     {
-      question: "What should we do before the call?",
+      question: "What should we bring to our first conversation?",
       answer:
-        "Nothing required. If you've completed the Talent Attraction Baseline, bring your Alignment Profile. If you have existing EVP documentation, channel data, or recent candidate feedback, have it on hand. But the clarity call is a conversation — we'll tell you what we need once we understand your situation.",
+        "Nothing required. If you've completed the Talent Attraction Baseline, bring your Alignment Profile. If you have existing EVP documentation, channel data, or recent candidate feedback, have it on hand. We’ll let you know what else would help once we understand your situation.",
     },
     {
       question: "How is this priced?",
       answer:
-        "Scoped based on complexity, access, and role families. Pricing is confirmed after the clarity call, once we understand what we're actually looking at. We don't publish fixed rates because scope variability is real — but we're direct about numbers once we have enough context to be accurate.",
+        "Scoped based on complexity, access, and role families. Pricing is confirmed after our first conversation, once we understand what we're actually looking at. We don't publish fixed rates because scope variability is real — but we're direct about numbers once we have enough context to be accurate.",
     },
   ];
 
@@ -282,8 +283,7 @@ export default function AttractionDiagnosticPage() {
               </p>
               {/* CTA Row */}
               <div className="flex flex-wrap gap-4">
-                <Link
-                  to="/contact"
+                <ConnectLink placement="diagnostic"
                   className="inline-flex items-center px-6 py-3 rounded text-white transition-all hover:shadow-2xl hover:scale-105 relative group overflow-hidden"
                   style={{
                     background: "linear-gradient(135deg, #117C92, #0E5A6A)",
@@ -293,12 +293,12 @@ export default function AttractionDiagnosticPage() {
                     fontSize: "1.0625rem",
                     minHeight: "48px",
                   }}
-                  onClick={() => trackCta("Schedule a clarity call", "/contact")}
-                  aria-label="Schedule a clarity call"
+                  onClick={() => trackCta("Connect", "/contact")}
+                  aria-label="Connect"
                 >
-                  <span className="relative z-10">Schedule a clarity call →</span>
+                  <span className="relative z-10">Connect →</span>
                   <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
-                </Link>
+                </ConnectLink>
                 <Link
                   to="/talent-attraction-baseline"
                   className="inline-flex items-center px-6 py-3 rounded transition-all hover:bg-white/10"
@@ -915,8 +915,7 @@ export default function AttractionDiagnosticPage() {
             We'll show you what's working, what's breaking, and what to fix first.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              to="/contact"
+            <ConnectLink placement="diagnostic"
               className="inline-flex items-center px-8 py-3 rounded text-white transition-all hover:shadow-2xl hover:scale-105 relative group overflow-hidden"
               style={{
                 background: "linear-gradient(135deg, #117C92, #0E5A6A)",
@@ -926,12 +925,12 @@ export default function AttractionDiagnosticPage() {
                 fontSize: "1.0625rem",
                 minHeight: "48px",
               }}
-              onClick={() => trackCta("Schedule a clarity call", "/contact")}
-              aria-label="Schedule a clarity call"
+              onClick={() => trackCta("Connect", "/contact")}
+              aria-label="Connect"
             >
-              <span className="relative z-10">Schedule a clarity call →</span>
+              <span className="relative z-10">Connect →</span>
               <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
-            </Link>
+            </ConnectLink>
             <Link
               to="/talent-attraction-baseline"
               className="inline-flex items-center px-8 py-3 rounded transition-all hover:bg-white/10"

@@ -1,13 +1,11 @@
 /**
- * Shared lead-capture configuration for the booking module.
+ * Shared lead-capture configuration for the service inquiry form.
  *
  * Values here must match functions/api/contact.js and the HubSpot property options
  * (tcc_company_size, tcc_role, tcc_project_timeline, tcc_service_interest, tcc_service_page).
  * The Talent Attraction Baseline uses the same role and company-size values.
  *
- * Calendar eligibility is deliberately separate from sales qualification:
- * every employer sees the calendar; qualification is reviewed by a person in HubSpot
- * (tcc_lead_qualification) and is never decided by this file.
+ * Sales qualification remains a manual HubSpot review.
  */
 
 export type Option = { value: string; label: string };
@@ -59,15 +57,6 @@ export const PAGE_SERVICE_INTEREST: Record<ServicePage, string | null> = {
   "/technology-analytics": "technology-analytics",
   "/fractional": "fractional-interim-project",
 };
-
-export const CALENDLY_URL = "https://calendly.com/thompsonco/20min";
-
-export type CalendarRoute = "calendar" | "partner";
-
-/** Who sees the calendar after submitting. Only agencies and consultants are routed elsewhere. */
-export function calendarRoute(role: string): CalendarRoute {
-  return role === "agency-consultant" ? "partner" : "calendar";
-}
 
 /** Click identifiers from the Google Ads final URL taxonomy, persisted on landing. */
 const CLICK_PARAMS = ["gclid", "campaign_id", "ad_id"] as const;
@@ -133,15 +122,4 @@ export function readAttribution(): Attribution {
   } catch {
     return empty;
   }
-}
-
-export function calendlyEmbedUrl(name: string, email: string) {
-  const params = new URLSearchParams({
-    embed_domain: typeof window !== "undefined" ? window.location.hostname : "thompsoncollective.co",
-    embed_type: "Inline",
-    hide_gdpr_banner: "1",
-    name,
-    email,
-  });
-  return `${CALENDLY_URL}?${params.toString()}`;
 }

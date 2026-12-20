@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HOME_HERO } from "../seo/homeHero";
 import { SITE_URL, ROUTE_SEO } from "../seo/routeSeo";
-import { HomeHeader, HomeFooter } from "./HomeNavigation";
-import { HomeDialogs, HomeLink } from "./HomeDialogs";
+import { SiteLink } from "../components/SiteDialogs";
 
 const faqs = [
   {
@@ -46,9 +45,7 @@ const faqs = [
 
 export default function HomePage() {
   return (
-    <div className="tcc-home" id="top">
-      <HomeDialogs>
-        <HomeHeader />
+    <div className="tcc-home">
         <main id="main-content" tabIndex={-1}>
           {/* Prerendered structured data, derived from the same FAQ answers displayed below. */}
           <script type="application/ld+json" id="home-structured-data" dangerouslySetInnerHTML={{
@@ -136,8 +133,8 @@ export default function HomePage() {
                 <h1 id="home-hero-title">Talent. Brand.<br />Experience. <em>Aligned.</em></h1>
                 <p className="intro">Our senior consultants help talent acquisition teams align employer brand, recruitment marketing and candidate experience, with the technology and measurement to understand what’s driving hires.</p>
                 <div className="actions">
-                  <HomeLink panel="contact" className="btn" placement="hero">Connect <span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span></HomeLink>
-                  <HomeLink panel="baseline" className="btn outlined" placement="hero">Start the free Baseline <span aria-hidden="true"><ArrowRight className="arrow" aria-hidden="true" /></span></HomeLink>
+                  <SiteLink panel="contact" className="btn" placement="hero">Connect <span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span></SiteLink>
+                  <SiteLink panel="baseline" className="btn outlined" placement="hero">Start the free Baseline <span aria-hidden="true"><ArrowRight className="arrow" aria-hidden="true" /></span></SiteLink>
                 </div>
               </div>
             </div>
@@ -148,33 +145,33 @@ export default function HomePage() {
             <h2>Where does hiring lose momentum?</h2>
             <p className="lead">More applications won’t solve a credibility gap. A new careers site won’t fix a broken handoff.</p>
             <div className="cards">
-              <HomeLink panel="employer-brand" className="card">
+              <SiteLink panel="employer-brand" className="card">
                 <div className="icons">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span>
                 </div>
                 <h3>Employer Brand<span aria-hidden="true">&nbsp;| </span><span className="sr">and </span>Candidate Experience</h3>
-                <p>Candidates hear one story and experience another when they apply.</p></HomeLink>
-              <HomeLink panel="recruitment-marketing" className="card">
+                <p>Candidates hear one story and experience another when they apply.</p></SiteLink>
+              <SiteLink panel="recruitment-marketing" className="card">
                 <div className="icons">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg><span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span>
                 </div>
                 <h3>Recruitment Marketing<span aria-hidden="true">&nbsp;| </span><span className="sr">and </span>Talent Attraction</h3>
-                <p>Applications are coming in. Priority roles are still open.</p></HomeLink>
-              <HomeLink panel="technology-analytics" className="card">
+                <p>Applications are coming in. Priority roles are still open.</p></SiteLink>
+              <SiteLink panel="technology-analytics" className="card">
                 <div className="icons">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span>
                 </div>
                 <h3>Recruitment Technology &amp; Analytics</h3>
-                <p>Your media reports and ATS disagree about which sources led to hires.</p></HomeLink>
-              <HomeLink panel="fractional" className="card">
+                <p>Your media reports and ATS disagree about which sources led to hires.</p></SiteLink>
+              <SiteLink panel="fractional" className="card">
                 <div className="icons">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/></svg><span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span>
                 </div>
                 <h3>Fractional &amp; Interim Leadership</h3>
-                <p>A vacancy or launch calls for someone senior to own the work.</p></HomeLink>
+                <p>A vacancy or launch calls for someone senior to own the work.</p></SiteLink>
             </div>
             <p className="guide">Unsure where the problem starts?{" "}
-              <HomeLink panel="diagnostic" className="link">Explore the Attraction Diagnostic <ArrowRight className="arrow" aria-hidden="true" /></HomeLink>
+              <SiteLink panel="diagnostic" className="link">Explore the Attraction Diagnostic <ArrowRight className="arrow" aria-hidden="true" /></SiteLink>
             </p>
           </section>
 
@@ -205,9 +202,9 @@ export default function HomePage() {
 
           <section className="pad wrap pair team" id="collective">
             <figure id="founder">
-              <HomeLink panel="founder">
+              <SiteLink panel="founder">
                 <img loading="lazy" width="720" height="896" src="/assets/home-v2/founder.webp" alt="Candice Thompson seated in a leather chair" />
-                <figcaption><b>Candice Thompson</b> Founder &amp; Principal Consultant</figcaption></HomeLink>
+                <figcaption><b>Candice Thompson</b> Founder &amp; Principal Consultant</figcaption></SiteLink>
             </figure>
             <div>
               <p className="label">The Collective</p>
@@ -221,7 +218,7 @@ export default function HomePage() {
                 <div><dt>Fractional</dt><dd>Ongoing senior ownership on a recurring schedule.</dd>
                 </div>
               </dl>
-              <HomeLink panel="fractional" className="link">Compare leadership options <ArrowRight className="arrow" aria-hidden="true" /></HomeLink>
+              <SiteLink panel="fractional" className="link">Compare leadership options <ArrowRight className="arrow" aria-hidden="true" /></SiteLink>
             </div>
           </section>
 
@@ -246,7 +243,7 @@ export default function HomePage() {
             </div>
             <div>
               <p className="lead">You retain the client relationship. We can work behind the scenes, alongside your account team or as a named specialist.</p>
-              <HomeLink panel="partner" className="btn teal">Explore agency partnerships <span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span></HomeLink>
+              <SiteLink panel="partner" className="btn teal">Explore agency partnerships <span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span></SiteLink>
             </div>
           </section>
 
@@ -303,8 +300,8 @@ export default function HomePage() {
                 <details key={question}>
                   <summary>{question}</summary>
                   <p>{answer.split(/(Talent Attraction Baseline|Attraction Diagnostic)/).map((part, i) => {
-                    if (part === "Talent Attraction Baseline") return <HomeLink key={i} panel="baseline">{part}</HomeLink>;
-                    if (part === "Attraction Diagnostic") return <HomeLink key={i} panel="diagnostic">{part}</HomeLink>;
+                    if (part === "Talent Attraction Baseline") return <SiteLink key={i} panel="baseline">{part}</SiteLink>;
+                    if (part === "Attraction Diagnostic") return <SiteLink key={i} panel="diagnostic">{part}</SiteLink>;
                     return part;
                   })}</p>
                 </details>
@@ -319,14 +316,12 @@ export default function HomePage() {
               <h2>What hiring decision<br /> is on your desk?</h2>
               <p className="lead">Bring the question your team is working through. We’ll talk about what you know, what’s missing and which step makes sense.</p>
               <div className="actions">
-                <HomeLink panel="contact" className="btn" placement="page_end">Connect <span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span></HomeLink>
-                <HomeLink panel="baseline" className="btn outlined" placement="page_end">Start the free Baseline <span aria-hidden="true"><ArrowRight className="arrow" aria-hidden="true" /></span></HomeLink>
+                <SiteLink panel="contact" className="btn" placement="page_end">Connect <span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span></SiteLink>
+                <SiteLink panel="baseline" className="btn outlined" placement="page_end">Start the free Baseline <span aria-hidden="true"><ArrowRight className="arrow" aria-hidden="true" /></span></SiteLink>
               </div>
             </div>
           </section>
         </main>
-        <HomeFooter />
-      </HomeDialogs>
     </div>
   );
 }

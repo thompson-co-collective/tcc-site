@@ -1,3 +1,4 @@
+import { ConnectLink } from "../components/SiteDialogs";
 import { Link } from 'react-router-dom';
 import { ExternalLink, CheckCircle } from 'lucide-react';
 
@@ -93,7 +94,7 @@ export default function SitemapPage() {
     },
     {
       path: '/contact',
-      title: 'Contact',
+      title: 'Connect',
       description: 'Get in touch with our team',
       status: 'live',
     },
@@ -423,8 +424,7 @@ export default function SitemapPage() {
           >
             Have questions or need assistance navigating our site?
           </p>
-          <Link
-            to="/contact"
+          <ConnectLink placement="sitemap"
             className="inline-block px-8 py-3 rounded text-white transition-all hover:shadow-2xl hover:scale-105"
             style={{
               background: 'linear-gradient(135deg, #117C92, #0E5A6A)',
@@ -434,8 +434,8 @@ export default function SitemapPage() {
               fontSize: '1.0625rem',
             }}
           >
-            Get in Touch
-          </Link>
+            Connect
+          </ConnectLink>
         </div>
       </div>
     </main>

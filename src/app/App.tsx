@@ -1,3 +1,4 @@
+import { SiteDialogs } from "./components/SiteDialogs";
 import { recruitmentMarketingInsight } from "./seo/recruitmentMarketingInsight";
 import { useEffect, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
@@ -54,7 +55,7 @@ function ScrollToTop() {
       window.scrollTo(0, 0);
       return;
     }
-    const id = decodeURIComponent(hash.slice(1));
+    const id = hash === "#book" ? "inquiry" : decodeURIComponent(hash.slice(1));
     let tries = 0;
     let timer: ReturnType<typeof setTimeout>;
     const seek = () => {
@@ -102,18 +103,20 @@ function PageLoader() {
 }
 
 export function AppContent() {
-  // The homepage supplies its own navigation and conversion controls.
   const isHome = useLocation().pathname === "/";
   return (
     <HelmetProvider>
-      <div className="min-h-screen bg-white">
+      <div id="top" className="min-h-screen bg-white">
         <SkipLink />
         <ScrollToTop />
         <ClickIdPersistence />
         <RouteMetaManager />
         <PageViewTracker />
 
-        {!isHome && <GlobalHeader />}
+        <SiteDialogs>
+          <div className={`tcc-home site-header${isHome ? " site-header-home" : ""}`}>
+            <GlobalHeader />
+          </div>
 
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -174,9 +177,11 @@ export function AppContent() {
           </Routes>
         </Suspense>
 
+          <div className="tcc-home site-footer"><GlobalFooter /></div>
+        </SiteDialogs>
+
         {!isHome && (
           <>
-            <GlobalFooter />
             <ExitIntentPopup />
             <FloatingCTA />
           </>
