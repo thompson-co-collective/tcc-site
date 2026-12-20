@@ -44,13 +44,32 @@ function ClickIdPersistence() {
   return null;
 }
 
-// Scroll to top on route change
+// Scroll to top on route change; when the URL has a #section, scroll to it once the
+// (lazy-loaded) page has rendered it, leaving room for the fixed header.
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const id = decodeURIComponent(hash.slice(1));
+    let tries = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const seek = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: "auto" });
+      } else if (tries++ < 40) {
+        timer = setTimeout(seek, 50);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    };
+    seek();
+    return () => clearTimeout(timer);
+  }, [pathname, hash]);
 
   return null;
 }

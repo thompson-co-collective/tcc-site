@@ -1,21 +1,46 @@
 import { recruitmentMarketingGuide } from "./recruitmentMarketingGuide";
 import { recruitmentMarketingInsight } from "./recruitmentMarketingInsight";
+import { HOME_HERO } from "./homeHero";
 
 export const SITE_URL = "https://thompsoncollective.co";
 export const SOCIAL_IMAGE_URL = `${SITE_URL}/logo.png`;
+
+type SocialImage = {
+  url: string;
+  alt: string;
+  width: number;
+  height: number;
+  type: string;
+};
+
+const DEFAULT_SOCIAL_IMAGE: SocialImage = {
+  url: SOCIAL_IMAGE_URL,
+  alt: "The Collective by Thompson & Co. wordmark",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+};
 
 export type RouteSeo = {
   title: string;
   description: string;
   robots?: string;
   ogType?: "website" | "article";
+  socialImage?: SocialImage;
 };
 
 export const ROUTE_SEO: Record<string, RouteSeo> = {
   "/": {
     title: "Thompson & Co Collective – Employer Brand & Recruitment Marketing",
     description:
-      "Strategic employer branding and recruitment marketing that moves hiring outcomes. EVP development, candidate experience, and media governance that drives measurable results.",
+      "Thompson & Co Collective aligns employer brand, recruitment marketing and candidate experience through evidence-led strategy, media governance and measurement.",
+    socialImage: {
+      url: `${SITE_URL}${HOME_HERO.socialImage}`,
+      alt: HOME_HERO.imageDescription,
+      width: 1200,
+      height: 630,
+      type: "image/jpeg",
+    },
   },
   "/about": {
     title: "About | Thompson & Co Collective",
@@ -133,6 +158,10 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
     robots: "noindex,follow",
   },
 };
+
+export function getRouteSocialImage(seo: RouteSeo): SocialImage {
+  return seo.socialImage ?? DEFAULT_SOCIAL_IMAGE;
+}
 
 export const INDEXABLE_ROUTES = Object.entries(ROUTE_SEO)
   .filter(([, seo]) => seo.robots !== "noindex,follow")

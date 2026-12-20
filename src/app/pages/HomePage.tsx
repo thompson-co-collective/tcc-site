@@ -1,41 +1,13 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/ui/accordion";
 import { CtaPair } from "../components/CtaPair";
+import { HOME_HERO } from "../seo/homeHero";
+import { SITE_URL, ROUTE_SEO } from "../seo/routeSeo";
 import logoStacked from "../../assets/logo-stacked.png";
 import ampersandWhite from "../../assets/ampersand-white.png";
 
 export default function HomePage() {
-  useEffect(() => {
-    // Add FAQ Schema for SEO/AEO
-    const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": faqs.map((faq) => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": faq.answer
-        }
-      }))
-    };
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(faqSchema);
-    script.id = 'faq-schema';
-    document.head.appendChild(script);
-
-    return () => {
-      const existingScript = document.getElementById('faq-schema');
-      if (existingScript) {
-        document.head.removeChild(existingScript);
-      }
-    };
-  }, []);
-
   const faqs = [
     {
       question: "What does an employer brand consultant do?",
@@ -67,97 +39,104 @@ export default function HomePage() {
     },
     {
       question: "What do you need from us to get started with employer brand or recruitment marketing work?",
-      answer: "Not much to begin a conversation. We will want to understand your current hiring challenges, where you believe the gaps are, and what success looks like for your leadership. If you have existing brand assets, recruitment marketing campaign data, EVP documentation, or prior diagnostic work — bring it. If you do not have any of that yet, the Talent Attraction Scorecard is a free, structured self-assessment that provides a directional baseline in about two minutes. The first conversation is a diagnosis — we will tell you honestly what we see, where we think the highest-impact opportunities are, and whether Thompson & Co Collective is the right fit to address them."
+      answer: "Not much to begin a conversation. We will want to understand your current hiring challenges, where you believe the gaps are, and what success looks like for your leadership. If you have existing brand assets, recruitment marketing campaign data, EVP documentation, or prior diagnostic work — bring it. If you do not have any of that yet, the Talent Attraction Baseline is a free, structured self-assessment that gives you an Alignment Profile across five dimensions and a first 30 days. The first conversation is a diagnosis — we will tell you honestly what we see, where we think the highest-impact opportunities are, and whether Thompson & Co Collective is the right fit to address them."
     }
   ];
 
   return (
     <main id="main-content">
-      {/* Hero Section */}
-      <section 
-        id="talent-audit"
-        className="relative pt-24 pb-20 md:pt-40 md:pb-32 overflow-hidden"
-        style={{
-          background: `radial-gradient(
-            ellipse 85% 65% at 68% 58%,
-            rgba(17,124,146,0.14) 0%,
-            rgba(17,124,146,0.08) 22%,
-            rgba(17,124,146,0.03) 40%,
-            rgba(17,124,146,0) 64%
-          ),
-          radial-gradient(
-            ellipse 120% 90% at 50% -10%,
-            rgba(255,255,255,0.04) 0%,
-            rgba(255,255,255,0.015) 18%,
-            rgba(255,255,255,0) 42%
-          ),
-          linear-gradient(
-            135deg,
-            #010308 0%,
-            #02050b 18%,
-            #040912 42%,
-            #08131d 68%,
-            #0d2a36 88%,
-            #123f4c 100%
-          )`,
-          color: 'white',
-        }}
-      >
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Eyebrow - left aligned */}
-          <div 
-            className="mb-6"
-            style={{
-              fontFamily: 'var(--font-sans)',
-              fontSize: '0.75rem',
-              fontWeight: 600,
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              color: 'rgba(255,255,255,0.5)',
-            }}
-          >
-            Employer Brand · Recruitment Marketing · Talent Strategy
-          </div>
-
-          {/* H1 - left aligned, large serif, with italic teal "Aligned." */}
-          <h1 
-            className="mb-8"
-            style={{
-              fontSize: 'clamp(2.25rem, 5vw, 3.75rem)',
-              fontWeight: 400,
-              lineHeight: 1.1,
-              letterSpacing: '-0.02em',
-              fontFamily: 'var(--font-serif)',
-            }}
-          >
-            <span>Talent. Brand. Experience.{' '}</span>
-            <span 
-              style={{
-                color: '#117C92',
-                fontStyle: 'italic',
-              }}
-            >
-              Aligned.
-            </span>
-          </h1>
-          
-          {/* Subhead - left aligned, comfortable line length */}
-          <p 
-            className="mb-12 text-white/80 max-w-2xl"
-            style={{
-              fontSize: 'clamp(1.0625rem, 1.75vw, 1.1875rem)',
-              lineHeight: 1.6,
-              fontFamily: 'var(--font-sans)',
-              fontWeight: 400,
-            }}
-          >
-            We align employer brand, recruitment marketing, and candidate experience so your story is credible, your spend is defensible, and the system holds after launch.
-          </p>
-
-          {/* CTA System */}
-          <div>
+      {/* Prerendered structured data, derived from the same FAQ answers displayed below. */}
+      <script type="application/ld+json" id="home-structured-data" dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organization`,
+              name: "Thompson & Co Collective",
+              url: `${SITE_URL}/`,
+              logo: `${SITE_URL}/logo.png`,
+              description: ROUTE_SEO["/"].description,
+              email: "hello@thompsoncollective.co",
+              sameAs: [
+                "https://linkedin.com/company/thompson-co-collective",
+                "https://instagram.com/thompsoncollective",
+                "https://facebook.com/thompsoncollective",
+                "https://youtube.com/@thompsoncollective",
+              ],
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              name: "Thompson & Co Collective",
+              url: `${SITE_URL}/`,
+              publisher: { "@id": `${SITE_URL}/#organization` },
+            },
+            {
+              "@type": "ImageObject",
+              "@id": `${SITE_URL}/#primaryimage`,
+              contentUrl: `${SITE_URL}${HOME_HERO.primaryImage}`,
+              width: HOME_HERO.desktop.width,
+              height: HOME_HERO.desktop.height,
+              caption: HOME_HERO.imageDescription,
+            },
+            {
+              "@type": ["WebPage", "FAQPage"],
+              "@id": `${SITE_URL}/#webpage`,
+              url: `${SITE_URL}/`,
+              name: ROUTE_SEO["/"].title,
+              description: ROUTE_SEO["/"].description,
+              isPartOf: { "@id": `${SITE_URL}/#website` },
+              about: { "@id": `${SITE_URL}/#organization` },
+              primaryImageOfPage: { "@id": `${SITE_URL}/#primaryimage` },
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: { "@type": "Answer", text: faq.answer },
+              })),
+            },
+          ],
+        }).replace(/</g, "\\u003c"),
+      }} />
+      {/* Hero Section — approved cinematic image; text and CTAs remain live HTML. */}
+      <section id="talent-audit" className="tcc-home-hero" aria-labelledby="home-hero-title">
+        <picture className="tcc-home-hero__picture" aria-hidden="true">
+          <source
+            media={HOME_HERO.mobile.media}
+            srcSet={HOME_HERO.mobile.srcSet}
+            sizes={HOME_HERO.sizes}
+            width={HOME_HERO.mobile.width}
+            height={HOME_HERO.mobile.height}
+            type="image/webp"
+          />
+          <img
+            className="tcc-home-hero__image"
+            src={HOME_HERO.desktop.src}
+            srcSet={HOME_HERO.desktop.srcSet}
+            sizes={HOME_HERO.sizes}
+            width={HOME_HERO.desktop.width}
+            height={HOME_HERO.desktop.height}
+            alt=""
+            loading="eager"
+            decoding="async"
+            {...{ fetchpriority: "high" }}
+          />
+        </picture>
+        <div className="tcc-home-hero__inner">
+          <div className="tcc-home-hero__content">
+            <p className="tcc-home-hero__eyebrow">
+              Employer Brand · Recruitment Marketing · Talent Strategy
+            </p>
+            <h1 id="home-hero-title" className="tcc-home-hero__title">
+              <span className="tcc-home-hero__title-line">Talent. Brand.</span>{" "}
+              <span className="tcc-home-hero__title-line">Experience. <em>Aligned.</em></span>
+            </h1>
+            <p className="tcc-home-hero__copy">
+              We align employer brand, recruitment marketing, and candidate experience so your story is credible, your spend is defensible, and the system holds after launch.
+            </p>
             <CtaPair
               variant="light"
+              className="tcc-home-hero__ctas"
               cta1Label="Schedule a conversation"
               cta2Label="Get your baseline"
             />
@@ -1387,7 +1366,8 @@ export default function HomePage() {
                         {faq.question}
                       </h3>
                     </AccordionTrigger>
-                    <AccordionContent 
+                    <AccordionContent
+                      forceMount
                       className="pb-6 pr-8 faq-answer"
                       style={{
                         fontSize: '15px',
@@ -1438,7 +1418,8 @@ export default function HomePage() {
                         {faq.question}
                       </h3>
                     </AccordionTrigger>
-                    <AccordionContent 
+                    <AccordionContent
+                      forceMount
                       className="pb-6 pr-8 faq-answer"
                       style={{
                         fontSize: '15px',

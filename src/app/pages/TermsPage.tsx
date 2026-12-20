@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 export default function TermsPage() {
   useEffect(() => {
     // Scroll to top on page load
-    window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, []);
 
   return (

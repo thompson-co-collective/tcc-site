@@ -7,9 +7,12 @@ export {
   INDEXABLE_ROUTES,
   PRERENDER_ROUTES,
   SOCIAL_IMAGE_URL,
+  getRouteSocialImage,
   canonicalUrl,
   resolveRouteSeo,
 } from "./app/seo/routeSeo";
+
+export { HOME_HERO } from "./app/seo/homeHero";
 
 export function render(url: string): Promise<string> {
   return new Promise((resolve, reject) => {

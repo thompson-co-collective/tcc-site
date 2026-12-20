@@ -1,4 +1,4 @@
-import { access, readFile, rm } from "node:fs/promises";
+import { access, readFile, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 
 const siteUrl = "https://thompsoncollective.co";
@@ -50,6 +50,75 @@ for (const url of urls) {
   if (!/<div id="root">\s*<div/.test(html)) {
     failures.push(`${route}: page body was not prerendered`);
   }
+}
+
+// Homepage media + AEO safeguards: catch broken metadata, duplicate preloads, and
+// accidental loss of crawler-readable FAQ content before Cloudflare publishes.
+const homeHtml = await readFile(join(outputDirectory, "index.html"), "utf8");
+const homePicture = homeHtml.match(/<picture class="tcc-home-hero__picture"[^>]*>([\s\S]*?)<\/picture>/)?.[1] || "";
+const pictureSrcsets = [...homePicture.matchAll(/srcSet="([^"]+)"|srcset="([^"]+)"/gi)]
+  .map((match) => match[1] || match[2]);
+const preloadTags = [...homeHtml.matchAll(/<link rel="preload" as="image"[^>]*>/g)];
+const preloadSrcsets = preloadTags.map(([tag]) => tag.match(/imagesrcset="([^"]+)"/)?.[1]);
+if (pictureSrcsets.length !== 2 ||
+    JSON.stringify([...pictureSrcsets].sort()) !== JSON.stringify([...preloadSrcsets].sort()) ||
+    !/fetchpriority="high"/i.test(homePicture) || !/loading="eager"/.test(homePicture) ||
+    !/alt=""/.test(homePicture)) {
+  failures.push("/: responsive hero picture, matched preloads, decorative alt or image priority missing");
+}
+if (!homeHtml.includes('id="home-hero-title"') ||
+    !homeHtml.includes("Schedule a conversation") ||
+    !homeHtml.includes("Get your baseline")) {
+  failures.push("/: homepage headline or CTAs missing from prerendered HTML");
+}
+const heroUrls = new Set(pictureSrcsets.flatMap((srcset) =>
+  srcset.split(",").map((candidate) => candidate.trim().split(" ")[0])));
+for (const url of heroUrls) {
+  try {
+    const asset = await stat(join(outputDirectory, url.slice(1)));
+    if (asset.size > 80000) failures.push(`/: hero image exceeds 80KB budget: ${url}`);
+  } catch {
+    failures.push(`/: missing responsive hero asset ${url}`);
+  }
+}
+
+const social = homeHtml.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+if (!social || !social.endsWith("/assets/tcc-home-hero-social-v1.jpg") ||
+    !homeHtml.includes(`<meta name="twitter:image" content="${social}" />`) ||
+    !homeHtml.includes('<meta property="og:image:width" content="1200" />') ||
+    !homeHtml.includes('<meta property="og:image:height" content="630" />') ||
+    !homeHtml.includes('<meta property="og:image:alt" content="')) {
+  failures.push("/: homepage social image metadata missing or inconsistent");
+}
+for (const file of ["assets/tcc-home-hero-social-v1.jpg", "logo.png"]) {
+  try {
+    await access(join(outputDirectory, file));
+  } catch {
+    failures.push(`/: missing social/organization image ${file}`);
+  }
+}
+
+try {
+  const match = homeHtml.match(/<script[^>]*id="home-structured-data"[^>]*>([\s\S]*?)<\/script>/);
+  const graph = JSON.parse(match?.[1] || "{}")["@graph"];
+  const faq = graph.find((item) => item["@type"]?.includes("FAQPage"));
+  const documentBody = homeHtml.replace(match[0], "");
+  const encode = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;")
+    .replaceAll("'", "&#x27;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  if (!graph.some((item) => item["@type"] === "Organization") ||
+      !graph.some((item) => item["@type"] === "WebSite") ||
+      !graph.some((item) => item["@type"] === "ImageObject") ||
+      !faq || faq.mainEntity.length !== 8 ||
+      !faq.mainEntity.every((item) => documentBody.includes(encode(item.acceptedAnswer.text)))) {
+    failures.push("/: prerendered entity graph or visible-on-expansion FAQ answers are incomplete");
+  }
+} catch {
+  failures.push("/: structured data could not be parsed");
+}
+const innerHtml = await readFile(join(outputDirectory, "about.html"), "utf8");
+if (innerHtml.includes("tcc-home-hero-social-v1.jpg") ||
+    innerHtml.includes('imagesrcset="/assets/tcc-home-hero')) {
+  failures.push("/about: homepage-specific image metadata/preload leaked into inner route");
 }
 
 const noindexRoutes = ["/sitemap"];
