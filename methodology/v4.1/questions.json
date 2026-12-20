@@ -1,0 +1,193 @@
+{
+  "methodology_version": "4.1",
+  "answers": [
+    {
+      "value": "yes",
+      "label": "Yes, and we could show you",
+      "points": 2,
+      "definitive": true
+    },
+    {
+      "value": "partly",
+      "label": "Partly or informally",
+      "points": 1,
+      "definitive": true
+    },
+    {
+      "value": "no",
+      "label": "No",
+      "points": 0,
+      "definitive": true
+    },
+    {
+      "value": "not_sure",
+      "label": "Not sure",
+      "points": 0,
+      "definitive": false
+    }
+  ],
+  "dimensions": [
+    {
+      "key": "S",
+      "slug": "strategy",
+      "name": "Strategy & Ownership",
+      "headline": "Direction and accountability.",
+      "role": "First in every sequence, because everything downstream needs a target and an accountable owner. Q2 is a Compounding gate."
+    },
+    {
+      "key": "P",
+      "slug": "promise",
+      "name": "Promise",
+      "headline": "Credible positioning.",
+      "role": "Second in dependency order: a promise needs direction, and it has to be credible before it's amplified."
+    },
+    {
+      "key": "R",
+      "slug": "reach",
+      "name": "Reach",
+      "headline": "Effective amplification.",
+      "role": "Last in dependency order, unless Underleveraged Potential applies and no prerequisite is missing. Q8 is a Compounding gate."
+    },
+    {
+      "key": "X",
+      "slug": "experience",
+      "name": "Experience",
+      "headline": "Delivery and validation.",
+      "role": "Before Reach: this is where candidates test the promise for themselves. Q12 is a Compounding gate."
+    },
+    {
+      "key": "E",
+      "slug": "evidence",
+      "name": "Evidence",
+      "headline": "Continuous measurement and learning.",
+      "role": "Evidence runs through every phase rather than sitting at the end. Q13 and Q15 are Compounding gates."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "number": 1,
+      "dimension": "S",
+      "text": "Hiring priorities for the next 12 months are written down and tied to business plans.",
+      "gate": false,
+      "for_a_yes": "a written plan agreed with business leaders."
+    },
+    {
+      "id": "q02",
+      "number": 2,
+      "dimension": "S",
+      "text": "One named leader is accountable for employer brand and recruitment marketing, with clear decision rights and an agreed budget.",
+      "gate": true,
+      "for_a_yes": "all three: a named accountable leader, written decision rights, and an agreed budget (it need not be consolidated under that leader).",
+      "gate_capability": "one accountable leader with decision rights and an agreed budget"
+    },
+    {
+      "id": "q03",
+      "number": 3,
+      "dimension": "S",
+      "text": "For critical roles, hiring managers have agreed on observable success criteria beyond the stated requirements.",
+      "gate": false,
+      "for_a_yes": "agreed, written criteria for every critical role family."
+    },
+    {
+      "id": "q04",
+      "number": 4,
+      "dimension": "P",
+      "text": "Our EVP is based on research with employees or candidates, not leadership opinion alone.",
+      "gate": false,
+      "for_a_yes": "research you could share, completed in the last three years."
+    },
+    {
+      "id": "q05",
+      "number": 5,
+      "dimension": "P",
+      "text": "Every major EVP claim has proof we could show a skeptical candidate.",
+      "gate": false,
+      "for_a_yes": "proof for every major claim, each with a source and an owner."
+    },
+    {
+      "id": "q06",
+      "number": 6,
+      "dimension": "P",
+      "text": "Our job ads reflect our EVP, not just the role requirements.",
+      "gate": false,
+      "for_a_yes": "EVP themes in ads for all priority role families."
+    },
+    {
+      "id": "q07",
+      "number": 7,
+      "dimension": "R",
+      "text": "We can see which channels contribute to hires, not just applicants, for critical roles.",
+      "gate": false,
+      "for_a_yes": "hire-level source data for critical roles."
+    },
+    {
+      "id": "q08",
+      "number": 8,
+      "dimension": "R",
+      "text": "At least quarterly, we review channel performance and make documented investment decisions based on it.",
+      "gate": true,
+      "for_a_yes": "a quarterly review and a written decision, whether that decision is to move budget or to keep it where it is.",
+      "gate_capability": "a quarterly channel review that ends in a documented investment decision"
+    },
+    {
+      "id": "q09",
+      "number": 9,
+      "dimension": "R",
+      "text": "We regularly check what candidates find about us in search, AI assistants and review sites, and act on material gaps.",
+      "gate": false,
+      "for_a_yes": "both: a scheduled check with an owner, and at least one action taken on what it found."
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "dimension": "X",
+      "text": "At least once a year, we test the mobile application journey for priority roles and remove the friction we find.",
+      "gate": false,
+      "for_a_yes": "both: a test in the last 12 months, and changes made because of it."
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "dimension": "X",
+      "text": "We have response-time standards for each hiring stage, measure adherence, and act when we miss them.",
+      "gate": false,
+      "for_a_yes": "all three parts: standards, measurement and action. One or two parts is Partly."
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "dimension": "X",
+      "text": "In the last 12 months, we collected candidate feedback and changed something because of it.",
+      "gate": true,
+      "for_a_yes": "both: feedback collected, and a change you could name.",
+      "gate_capability": "acting on candidate feedback"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "dimension": "E",
+      "text": "We can trace priority-role hires from their original source through to start.",
+      "gate": true,
+      "for_a_yes": "source captured for most hires, not only the attributable ones.",
+      "gate_capability": "tracing priority-role hires from source to start"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "dimension": "E",
+      "text": "We know the top reasons candidates decline our offers.",
+      "gate": false,
+      "for_a_yes": "reasons recorded consistently, not anecdotes."
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "dimension": "E",
+      "text": "We keep a shared record of talent attraction decisions, why we made them, and what happened when we acted on them.",
+      "gate": true,
+      "for_a_yes": "all three: the decision, the reasoning, and the outcome.",
+      "gate_capability": "a shared record of decisions, reasons and outcomes"
+    }
+  ]
+}

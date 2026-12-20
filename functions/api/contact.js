@@ -3,6 +3,12 @@ const HUBSPOT_FORM_ID = "8250ec16-527c-4b18-b8ab-acb1d53140ec";
 const HUBSPOT_SUBMIT_URL = `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`;
 
 const SERVICE_NEEDS = new Set([
+  // Service areas and engagement models (service pages and the shared booking module).
+  "employer-brand",
+  "talent-attraction",
+  "technology-analytics",
+  "fractional-interim-project",
+  // Legacy /contact values, kept so the existing form keeps working.
   "talent-attraction-hiring",
   "employer-brand-positioning",
   "recruitment-marketing-advertising",
@@ -10,6 +16,39 @@ const SERVICE_NEEDS = new Set([
   "strategic-consulting-advisory",
   "other-not-sure",
 ]);
+
+// Shared qualification values. Keep in sync with src/app/lib/leadCapture.ts.
+const COMPANY_SIZES = new Set(["under-200", "200-500", "501-2000", "2001-5000", "5001-plus"]);
+const ROLES = new Set([
+  "executive-leadership",
+  "hr-people-talent",
+  "marketing-communications",
+  "technology-operations",
+  "agency-consultant",
+  "other",
+]);
+const TIMELINES = new Set(["within-30-days", "this-quarter", "next-quarter-or-later", "researching"]);
+const SERVICE_PAGES = new Set(["/capabilities", "/employer-brand", "/recruitment-marketing", "/technology-analytics", "/fractional", "/contact"]);
+// Preserve existing HubSpot service_need semantics; normalize new reporting separately.
+const LEGACY_SERVICE_NEED = {
+  "employer-brand": "employer-brand-positioning",
+  "talent-attraction": "recruitment-marketing-advertising",
+  "technology-analytics": "technology-data-analytics",
+  "fractional-interim-project": "strategic-consulting-advisory",
+};
+const NORMALIZED_SERVICE_INTEREST = {
+  "talent-attraction-hiring": "talent-attraction",
+  "recruitment-marketing-advertising": "talent-attraction",
+  "employer-brand-positioning": "employer-brand",
+  "technology-data-analytics": "technology-analytics",
+  "strategic-consulting-advisory": "fractional-interim-project",
+};
+
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+
+function cleanToken(value, maxLength = 200) {
+  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+}
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -61,6 +100,14 @@ export async function onRequestPost({ request }) {
     const needHelp = typeof body.needHelp === "string" ? body.needHelp.trim() : "";
     const message = typeof body.message === "string" ? body.message.trim() : "";
     const website = typeof body.website === "string" ? body.website.trim() : "";
+    const companySize = cleanToken(body.companySize, 40);
+    const role = cleanToken(body.role, 40);
+    const timeline = cleanToken(body.timeline, 40);
+    const servicePage = cleanToken(body.servicePage, 60);
+    const gclid = cleanToken(body.gclid, 200);
+    const campaignId = cleanToken(body.campaignId, 100);
+    const adId = cleanToken(body.adId, 100);
+    const utms = body.utms && typeof body.utms === "object" ? body.utms : {};
 
     // Honeypot: legitimate visitors never see or fill this field.
     if (website) {
@@ -76,7 +123,11 @@ export async function onRequestPost({ request }) {
       !company ||
       company.length > 200 ||
       !SERVICE_NEEDS.has(needHelp) ||
-      message.length > 4000
+      message.length > 4000 ||
+      (companySize && !COMPANY_SIZES.has(companySize)) ||
+      (role && !ROLES.has(role)) ||
+      (timeline && !TIMELINES.has(timeline)) ||
+      (servicePage && !SERVICE_PAGES.has(servicePage))
     ) {
       return jsonResponse({ error: "Please check the form fields and try again." }, 400);
     }
@@ -87,7 +138,7 @@ export async function onRequestPost({ request }) {
       { objectTypeId: "0-1", name: "email", value: email },
       { objectTypeId: "0-1", name: "company", value: company },
       { objectTypeId: "0-2", name: "name", value: company },
-      { objectTypeId: "0-1", name: "service_need", value: needHelp },
+      { objectTypeId: "0-1", name: "service_need", value: LEGACY_SERVICE_NEED[needHelp] || needHelp },
     ];
 
     if (lastName) {
@@ -98,9 +149,40 @@ export async function onRequestPost({ request }) {
       fields.push({ objectTypeId: "0-1", name: "message", value: message });
     }
 
+    // Qualification and attribution fields. These HubSpot properties must exist before deploy.
+    // If HubSpot rejects them, the inquiry is resubmitted with the same values written into the
+    // message field, so neither the lead nor its qualification data is lost.
+    const extendedFields = [];
+    const pushExtended = (fieldName, value) => {
+      if (value) extendedFields.push({ objectTypeId: "0-1", name: fieldName, value });
+    };
+    pushExtended("tcc_company_size", companySize);
+    pushExtended("tcc_role", role);
+    pushExtended("tcc_project_timeline", timeline);
+    pushExtended("tcc_service_interest", NORMALIZED_SERVICE_INTEREST[needHelp] || needHelp);
+    pushExtended("tcc_service_page", servicePage);
+    // HubSpot manages hs_google_click_id from the tracked visit. Do not duplicate it.
+    pushExtended("tcc_google_campaign_id", campaignId);
+    pushExtended("tcc_google_ad_id", adId);
+    // Reuse the existing governed latest-touch fields. First-touch fields remain write-once.
+    for (const key of ["utm_source", "utm_medium", "utm_campaign"]) {
+      pushExtended(`tcc_latest_${key}`, cleanToken(utms[key], 200));
+    }
+
+    const pagePath = servicePage || "/contact";
+    // Preserve attribution supplied with the inquiry in the form page context.
+    // Only allowlisted tracking parameters are forwarded; never arbitrary URL query data.
+    const pageUri = new URL(pagePath, "https://thompsoncollective.co");
+    for (const [key, value] of Object.entries({ gclid, campaign_id: campaignId, ad_id: adId })) {
+      if (value) pageUri.searchParams.set(key, value);
+    }
+    for (const key of UTM_KEYS) {
+      const value = cleanToken(utms[key], 200);
+      if (value) pageUri.searchParams.set(key, value);
+    }
     const hubspotContext = {
-      pageName: "Contact – Thompson & Co Collective",
-      pageUri: "https://thompsoncollective.co/contact",
+      pageName: "Thompson & Co Collective",
+      pageUri: pageUri.toString(),
     };
     const hubspotCookie = getCookie(request, "hubspotutk");
     const visitorIp = request.headers.get("CF-Connecting-IP") || "";
@@ -113,15 +195,39 @@ export async function onRequestPost({ request }) {
       hubspotContext.ipAddress = visitorIp;
     }
 
-    const hubspotResponse = await fetch(HUBSPOT_SUBMIT_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        submittedAt: String(Date.now()),
-        fields,
-        context: hubspotContext,
-      }),
-    });
+    const submit = (submittedFields) =>
+      fetch(HUBSPOT_SUBMIT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          submittedAt: String(Date.now()),
+          fields: submittedFields,
+          context: hubspotContext,
+        }),
+      });
+
+    let hubspotResponse = await submit([...fields, ...extendedFields]);
+
+    if (!hubspotResponse.ok && extendedFields.length > 0) {
+      // Never lose the inquiry because a qualification property is missing in HubSpot.
+      console.error("HubSpot rejected extended fields; retrying with core fields", {
+        status: hubspotResponse.status,
+        fieldNames: extendedFields.map((field) => field.name),
+      });
+      const preserved = extendedFields.map((field) => `${field.name}: ${field.value}`).join("\n");
+      const fallbackFields = fields.filter((field) => field.name !== "message");
+      fallbackFields.push({
+        objectTypeId: "0-1",
+        name: "message",
+        value: `[Qualification data: HubSpot properties missing]\n${preserved}\n\n${message}`.slice(0, 5000),
+      });
+      hubspotResponse = await submit(fallbackFields);
+      if (hubspotResponse.ok) {
+        console.error("HubSpot accepted fallback; qualification properties need mapping", {
+          fieldNames: extendedFields.map((field) => field.name),
+        });
+      }
+    }
 
     if (!hubspotResponse.ok) {
       // Log only validation metadata; never log submitted names, emails, or message text.

@@ -1,776 +1,243 @@
-import { useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { CtaPair } from "../components/CtaPair";
+import { BookingModule } from "../components/BookingModule";
+import {
+  Body,
+  Eyebrow,
+  H2,
+  INK,
+  BODY,
+  TEAL,
+  TEAL_DEEP,
+  Section,
+  ServiceHero,
+  useHashScroll,
+} from "../components/ServicePageKit";
+
+const SERVICE_AREAS = [
+  {
+    id: "employer-brand-evp",
+    legacyId: "candidate-experience",
+    name: "Employer Brand",
+    covers: "EVP, positioning, messaging and candidate experience",
+    text: "What you promise candidates, tested against what they experience, so every claim can be defended.",
+    to: "/employer-brand",
+    linkText: "Employer brand and EVP consulting",
+  },
+  {
+    id: "recruitment-marketing",
+    name: "Talent Attraction",
+    covers: "Recruitment marketing, campaigns and media governance",
+    text: "How you reach the right candidates, with spend judged on qualified candidates and hires rather than applications alone.",
+    to: "/recruitment-marketing",
+    linkText: "Recruitment marketing consulting",
+  },
+  {
+    id: "technology-analytics-card",
+    name: "Technology | Analytics",
+    covers: "Attribution, intelligence and performance measurement",
+    text: "What you can prove: tracking and reporting that connect investment to hiring outcomes.",
+    to: "/technology-analytics",
+    linkText: "Technology and analytics consulting",
+  },
+];
+
+const SYSTEM = [
+  { name: "Service areas", text: "Employer Brand, Talent Attraction, Technology | Analytics" },
+  { name: "Connecting capabilities", text: "Recruitment marketing and media" },
+  { name: "Signals", text: "Candidate behavior and funnel performance" },
+  { name: "Evidence", text: "What the signals show, measured against a baseline" },
+  { name: "Better decisions", text: "Where to invest, what to fix, what to stop" },
+];
+
+const ENTRY_POINTS = [
+  { name: "Talent Attraction Baseline", cost: "Free · 15 questions", text: "An Alignment Profile across five dimensions, with your first 30 days.", to: "/talent-attraction-baseline", cta: "Get your baseline" },
+  { name: "Clarity call", cost: "Free · 20 minutes", text: "A conversation with a senior practitioner about the problem and the right next step.", to: "#book", cta: "Book a call" },
+  { name: "Attraction Diagnostic", cost: "Paid · 2–3 weeks", text: "An evidence review of your promise, channels and candidate journey, with a prioritized plan.", to: "/attraction-diagnostic", cta: "About the diagnostic" },
+  { name: "Scoped engagement", cost: "Project · Interim · Fractional", text: "Strategy and execution, scoped to the problem and staffed with senior practitioners.", to: "/fractional", cta: "Engagement models" },
+];
+
+function EntryLink({ to, children }: { to: string; children: string }) {
+  const className = "inline-flex items-center gap-1 underline text-[#0E5A6A] hover:text-[#117C92]";
+  const style = { fontFamily: "var(--font-sans)", fontSize: "0.9375rem", fontWeight: 500 };
+  return to.startsWith("#") ? (
+    <a href={to} className={className} style={style} data-cta-label="schedule_clarity_call" data-cta-destination={to} data-cta-type="primary" data-cta-location="entry_points">
+      {children}
+    </a>
+  ) : (
+    <Link to={to} className={className} style={style}>
+      {children}
+    </Link>
+  );
+}
 
 export default function CapabilitiesPage() {
-  const location = useLocation();
-
-  useEffect(() => {
-    // Track time on page
-    const startTime = Date.now();
-    return () => {
-      const timeOnPage = Math.floor((Date.now() - startTime) / 1000);
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        (window as any).gtag('event', 'time_on_page', {
-          'event_category': 'engagement',
-          'event_label': `${timeOnPage}s`
-        });
-      }
-    };
-  }, []);
-
-  // Handle hash anchor scrolling
-  useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace('#', '');
-      setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element) {
-          const headerOffset = 80; // Account for fixed header
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-          
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-          });
-        }
-      }, 100);
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [location]);
+  useHashScroll();
 
   return (
     <main id="main-content">
-      {/* Page Header */}
-      <section 
-        className="relative pt-24 pb-20 md:pt-32 md:pb-24 overflow-hidden"
-        style={{
-          background: `radial-gradient(
-            ellipse 85% 65% at 68% 58%,
-            rgba(17,124,146,0.14) 0%,
-            rgba(17,124,146,0.08) 22%,
-            rgba(17,124,146,0.03) 40%,
-            rgba(17,124,146,0) 64%
-          ),
-          radial-gradient(
-            ellipse 120% 90% at 50% -10%,
-            rgba(255,255,255,0.04) 0%,
-            rgba(255,255,255,0.015) 18%,
-            rgba(255,255,255,0) 42%
-          ),
-          linear-gradient(
-            135deg,
-            #010308 0%,
-            #02050b 18%,
-            #040912 42%,
-            #08131d 68%,
-            #0d2a36 88%,
-            #123f4c 100%
-          )`,
-          color: 'white',
-        }}
-      >
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          {/* Eyebrow */}
-          <div 
-            className="mb-5"
-            style={{
-              fontFamily: 'var(--font-sans)',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: '#117C92',
-            }}
-          >
-            Our Capabilities
-          </div>
-          
-          {/* H1 Heading */}
-          <h1 
-            className="mb-6"
-            style={{
-              fontSize: 'clamp(2.5rem, 5vw, 3.75rem)',
-              fontWeight: 600,
-              lineHeight: 1.2,
-              letterSpacing: '-0.02em',
-              fontFamily: 'var(--font-serif)',
-            }}
-          >
-            Work that holds up where it matters.
-          </h1>
-          
-          {/* Subhead */}
-          <p 
-            className="max-w-3xl mx-auto mb-10 text-white/80"
-            style={{
-              fontSize: '1.125rem',
-              lineHeight: 1.6,
-              fontFamily: 'var(--font-sans)',
-            }}
-          >
-            Employer brand strategy, recruitment marketing, and candidate experience — delivered by a collective of industry veterans, accountable to your outcomes.
-          </p>
+      <ServiceHero
+        eyebrow="Services"
+        title="Employer brand, talent attraction and analytics. Built as one system."
+        lead="We connect what you promise candidates, how you reach them and what you can prove, from first search to accepted offer."
+        audience="Senior-led consulting for CHROs, talent acquisition and employer brand leaders."
+      />
 
-          {/* Hero CTAs */}
-          <div className="flex justify-center">
-            <CtaPair variant="light" />
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Service Groups */}
-          <div className="space-y-24">
-            {/* GROUP 1 - Employer Brand & EVP */}
-            <div id="employer-brand-evp">
-              {/* Group Opener - Two Column - Priority Fix #2: Increased spacing & scale */}
-              <div className="group-opener grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16" style={{ marginBottom: '48px' }}>
-                {/* Left - Heading & Positioning */}
-                <div>
-                  <div 
-                    className="service-group-eyebrow"
-                    style={{
-                      fontFamily: 'var(--font-sans)',
-                      fontSize: '0.8125rem',
-                      fontWeight: 600,
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                      color: '#117C92',
-                      marginBottom: '16px',
-                    }}
-                  >
-                    Employer Brand & EVP
-                  </div>
-
-                  <h2 
-                    style={{
-                      fontSize: 'clamp(1.75rem, 3vw, 2rem)',
-                      fontWeight: 600,
-                      lineHeight: 1.3,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    The story your best candidates find, believe, and act on.
-                  </h2>
-                  <p
-                    className="mt-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      lineHeight: 1.6,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Governed across every channel it touches — from the first search impression to the offer conversation.
-                  </p>
-                </div>
-
-                {/* Right - Right for you if */}
-                <div className="flex flex-col justify-center">
-                  <h3 
-                    className="mb-5"
-                    style={{
-                      fontSize: '1rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Right for you if:
-                  </h3>
-                  <ul 
-                    className="space-y-3"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    <li className="flex items-start">
-                      <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
-                      <span>Your EVP is undefined, inconsistent, or hasn't been validated with real candidate or employee input.</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
-                      <span>Your employer brand exists visually but lacks a proof-led narrative.</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
-                      <span>You're losing candidates at the awareness or consideration stage and can't identify why.</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              {/* Service Cards */}
-              <div className="service-cards-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div className="p-6 border rounded-lg hover:border-[#117C92]/50 transition-colors" style={{ borderColor: '#E0E0E0' }}>
-                  <h3 
-                    className="mb-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    EVP & Messaging
-                  </h3>
-                  <p 
-                    style={{
-                      fontSize: '0.875rem',
-                      lineHeight: 1.5,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Evidence-backed value propositions candidates can verify. Built on research, structured for consistency, and governed so claims hold up across every touchpoint.
-                  </p>
-                </div>
-
-                <div className="p-6 border rounded-lg hover:border-[#117C92]/50 transition-colors" style={{ borderColor: '#E0E0E0' }}>
-                  <h3 
-                    className="mb-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Employer Brand Strategy
-                  </h3>
-                  <p 
-                    style={{
-                      fontSize: '0.875rem',
-                      lineHeight: 1.5,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Clear positioning in the talent market — differentiated, defensible, and built to hold up under AI-assisted research. From brand spine to messaging architecture.
-                  </p>
-                </div>
-
-                <div className="p-6 border rounded-lg hover:border-[#117C92]/50 transition-colors" style={{ borderColor: '#E0E0E0' }}>
-                  <h3 
-                    className="mb-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Creative & Content
-                  </h3>
-                  <p 
-                    style={{
-                      fontSize: '0.875rem',
-                      lineHeight: 1.5,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Employer brand assets built to perform — not just look good. Career site content, social creative, recruitment collateral, and campaign assets aligned to your governed narrative.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Priority Fix #2: Group Divider */}
-            <div style={{ borderTop: '1px solid #EEEEEE', paddingTop: '64px', marginTop: '64px' }}></div>
-
-            {/* Contextual Crosslink - Confirmed locked copy */}
-            <div className="text-center" style={{ padding: '40px 0' }}>
-              <p 
-                style={{
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.6,
-                  fontFamily: 'var(--font-serif)',
-                  fontStyle: 'italic',
-                  color: 'rgba(13,115,119,0.7)',
-                }}
-              >
-                Senior assembled. Work accountable.{' '}
-                <Link 
-                  to="/our-approach" 
-                  className="text-[#0D7377] hover:underline"
-                  onClick={() => {
-                    if (typeof window !== 'undefined' && (window as any).gtag) {
-                      (window as any).gtag('event', 'crosslink_clicked', {
-                        'event_category': 'navigation',
-                        'event_label': 'our-approach',
-                        'event_source': 'capabilities-page'
-                      });
-                    }
-                  }}
-                >
-                  Learn how we work →
-                </Link>
-                {' '}
-                <Link 
-                  to="/insights" 
-                  className="text-[#0D7377] hover:underline"
-                  onClick={() => {
-                    if (typeof window !== 'undefined' && (window as any).gtag) {
-                      (window as any).gtag('event', 'crosslink_clicked', {
-                        'event_category': 'navigation',
-                        'event_label': 'insights',
-                        'event_source': 'capabilities-page'
-                      });
-                    }
-                  }}
-                >
-                  Read our insights →
-                </Link>
+      {/* Service areas */}
+      <Section>
+        <Eyebrow>Service areas</Eyebrow>
+        <H2 className="max-w-3xl">Three service areas. One connected talent system.</H2>
+        <Body className="max-w-3xl mb-12">
+          Each area can be engaged on its own. Each works better when it shares evidence with the other two.
+        </Body>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {SERVICE_AREAS.map((area) => (
+            <article
+              key={area.name}
+              id={area.id}
+              className="p-8 flex flex-col"
+              style={{ backgroundColor: "#F8F9FA", borderTop: `3px solid ${TEAL}`, borderRadius: "9px", scrollMarginTop: "96px" }}
+            >
+              {area.legacyId && <span id={area.legacyId} aria-hidden="true" />}
+              <h3 className="mb-2" style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", fontWeight: 600, color: INK }}>
+                {area.name}
+              </h3>
+              <p className="mb-5" style={{ fontFamily: "var(--font-sans)", fontSize: "0.875rem", fontWeight: 600, color: TEAL_DEEP }}>
+                {area.covers}
               </p>
-            </div>
-
-            {/* Priority Fix #2: Group Divider */}
-            <div style={{ borderTop: '1px solid #EEEEEE', paddingTop: '64px', marginTop: '64px' }}></div>
-
-            {/* GROUP 2 - Recruitment Marketing - Priority Fix #3: Consolidated to 4 cards */}
-            <div id="recruitment-marketing">
-              {/* Group Opener - Two Column - Priority Fix #2: Increased spacing & scale */}
-              <div className="group-opener grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16" style={{ marginBottom: '48px' }}>
-                {/* Left - Heading & Positioning */}
-                <div>
-                  <div 
-                    className="service-group-eyebrow"
-                    style={{
-                      fontFamily: 'var(--font-sans)',
-                      fontSize: '0.8125rem',
-                      fontWeight: 600,
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                      color: '#117C92',
-                      marginBottom: '16px',
-                    }}
-                  >
-                    Recruitment Marketing
-                  </div>
-
-                  <h2 
-                    style={{
-                      fontSize: 'clamp(1.75rem, 3vw, 2rem)',
-                      fontWeight: 600,
-                      lineHeight: 1.3,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Campaigns, content, and media that convert — with spend accountability built in.
-                  </h2>
-                  <p
-                    className="mt-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      lineHeight: 1.6,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Designed and governed from strategy through to performance. Every channel justified by data, not assumption.
-                  </p>
-                </div>
-
-                {/* Right - Right for you if */}
-                <div className="flex flex-col justify-center">
-                  <h3 
-                    className="mb-5"
-                    style={{
-                      fontSize: '1rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Right for you if:
-                  </h3>
-                  <ul 
-                    className="space-y-3"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    <li className="flex items-start">
-                      <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
-                      <span>Your media spend is increasing but qualified application volume isn't following.</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
-                      <span>You have vendor relationships without clear performance accountability.</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
-                      <span>Your job ads aren't converting or aren't consistent with your employer brand.</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
-                      <span>You're spending on channels without knowing which ones are actually working.</span>
-                    </li>
-                  </ul>
-                </div>
+              <p className="mb-8" style={{ fontFamily: "var(--font-sans)", fontSize: "1rem", lineHeight: 1.65, color: BODY }}>
+                {area.text}
+              </p>
+              <div className="mt-auto">
+                {area.to.startsWith("#") ? (
+                  <a href={area.to} className="inline-flex items-center gap-2 text-[#0E5A6A] hover:text-[#117C92]" style={{ fontFamily: "var(--font-sans)", fontWeight: 600 }}>
+                    {area.linkText} <ArrowRight size={16} />
+                  </a>
+                ) : (
+                  <Link to={area.to} className="inline-flex items-center gap-2 text-[#0E5A6A] hover:text-[#117C92]" style={{ fontFamily: "var(--font-sans)", fontWeight: 600 }}>
+                    {area.linkText} <ArrowRight size={16} />
+                  </Link>
+                )}
               </div>
+            </article>
+          ))}
+        </div>
+      </Section>
 
-              {/* Service Cards - Priority Fix #3: 4 cards in single row */}
-              <div className="service-cards-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div className="p-6 border rounded-lg hover:border-[#117C92]/50 transition-colors" style={{ borderColor: '#E0E0E0' }}>
-                  <h3 
-                    className="mb-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Recruitment Marketing Campaigns
-                  </h3>
-                  <p 
-                    style={{
-                      fontSize: '0.875rem',
-                      lineHeight: 1.5,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Multi-channel campaigns designed to convert. Strategy, execution, and optimization — accountable to the benchmarks established in the diagnostic, not built from assumptions at launch.
-                  </p>
-                </div>
+      {/* How the system connects */}
+      <Section tone="dark">
+        <Eyebrow light>How it connects</Eyebrow>
+        <H2 light className="max-w-3xl">From services to decisions you can defend.</H2>
+        <Body light className="max-w-3xl mb-12">
+          Recruitment marketing and media connect the three service areas. Candidate behavior and funnel performance
+          are the signals. Governance surrounds all of it, so evidence reaches the people making decisions.
+        </Body>
+        <ol className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          {SYSTEM.map((step, index) => (
+            <li key={step.name} className="relative pt-5" style={{ borderTop: "1px solid rgba(137,210,221,0.45)" }}>
+              <h3 className="mb-2" style={{ fontFamily: "var(--font-serif)", fontSize: "1.1875rem", fontWeight: 600, color: "#FFFFFF" }}>
+                {step.name}
+              </h3>
+              <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.875rem", lineHeight: 1.6, color: "rgba(255,255,255,0.75)" }}>{step.text}</p>
+              {index < SYSTEM.length - 1 && (
+                <ArrowRight aria-hidden="true" size={16} className="hidden md:block absolute -right-3 -top-2" style={{ color: "#89D2DD" }} />
+              )}
+            </li>
+          ))}
+        </ol>
+      </Section>
 
-                <div className="p-6 border rounded-lg hover:border-[#117C92]/50 transition-colors" style={{ borderColor: '#E0E0E0' }}>
-                  <h3 
-                    className="mb-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Media & Vendor Governance
-                  </h3>
-                  <p 
-                    style={{
-                      fontSize: '0.875rem',
-                      lineHeight: 1.5,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Vendor oversight and budget accountability built in from day one. Spend allocated based on what actually performs — not habit or contract inertia. We manage the relationships so your team doesn't have to.
-                  </p>
-                </div>
+      {/* Technology | Analytics */}
+      <Section id="technology-analytics">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+          <div>
+            <Eyebrow>Technology | Analytics</Eyebrow>
+            <H2>The evidence layer under the other two.</H2>
+            <Body>
+              Employer brand and recruitment marketing decisions are only as good as the data behind them. We set up the
+              tracking and reporting that show where candidates come from, where they drop and what turns into a hire,
+              then report it in a form leadership can act on.
+            </Body>
+          </div>
+          <ul className="flex flex-col justify-center">
+            {[
+              { name: "Source and attribution", text: "Source-to-hire tracking and attribution definitions your finance team will accept." },
+              { name: "Funnel analytics", text: "Conversion by stage, time to decision and offer acceptance, measured against a baseline." },
+              { name: "AI and search visibility", text: "What search engines and AI assistants are assembling about you as an employer." },
+            ].map((item) => (
+              <li key={item.name} className="py-5" style={{ borderTop: "1px solid #E5E7EB" }}>
+                <h3 className="mb-1" style={{ fontFamily: "var(--font-sans)", fontSize: "1rem", fontWeight: 600, color: INK }}>{item.name}</h3>
+                <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.9375rem", lineHeight: 1.6, color: BODY }}>{item.text}</p>
+              </li>
+            ))}
+            <li className="pt-5" style={{ borderTop: "1px solid #E5E7EB" }}>
+              <Link to="/technology-analytics" className="inline-flex items-center gap-2 text-[#0E5A6A] hover:text-[#117C92]" style={{ fontFamily: "var(--font-sans)", fontWeight: 600 }}>
+                Technology and analytics consulting <ArrowRight size={16} />
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </Section>
 
-                <div className="p-6 border rounded-lg hover:border-[#117C92]/50 transition-colors" style={{ borderColor: '#E0E0E0' }}>
-                  <h3 
-                    className="mb-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Job Ad & Content Governance
-                  </h3>
-                  <p 
-                    style={{
-                      fontSize: '0.875rem',
-                      lineHeight: 1.5,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Job ads are claims. We treat them that way. Consistent messaging structured for search and AI visibility — aligned to your employer narrative across every role, channel, and platform. Includes organic social content built to work alongside paid activity.
-                  </p>
-                </div>
-
-                <div className="p-6 border rounded-lg hover:border-[#117C92]/50 transition-colors" style={{ borderColor: '#E0E0E0' }}>
-                  <h3 
-                    className="mb-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Channel Strategy & Analytics
-                  </h3>
-                  <p 
-                    style={{
-                      fontSize: '0.875rem',
-                      lineHeight: 1.5,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Strategic placement and governance across job boards, aggregators, and digital channels. Source tracking, performance monitoring, and spend accountability built in. Every channel justified by data, not assumption.
-                  </p>
-                </div>
+      {/* Ways to start */}
+      <Section tone="surface">
+        <Eyebrow>Ways to start</Eyebrow>
+        <H2 className="max-w-3xl">Start wherever fits. None of these is a prerequisite.</H2>
+        <Body className="max-w-3xl mb-12">
+          Some teams want a quick read first. Others already know the work and want it scoped. A leadership gap that
+          can't wait can go straight to a fractional or interim conversation.
+        </Body>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {ENTRY_POINTS.map((entry) => (
+            <article key={entry.name} className="p-6 bg-white flex flex-col" style={{ border: "1px solid #E5E7EB", borderRadius: "9px" }}>
+              <p className="mb-3" style={{ fontFamily: "var(--font-sans)", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: TEAL_DEEP }}>
+                {entry.cost}
+              </p>
+              <h3 className="mb-3" style={{ fontFamily: "var(--font-serif)", fontSize: "1.3125rem", fontWeight: 600, color: INK }}>
+                {entry.name}
+              </h3>
+              <p className="mb-6" style={{ fontFamily: "var(--font-sans)", fontSize: "0.9375rem", lineHeight: 1.6, color: BODY }}>
+                {entry.text}
+              </p>
+              <div className="mt-auto">
+                <EntryLink to={entry.to}>{entry.cta}</EntryLink>
               </div>
-            </div>
+            </article>
+          ))}
+        </div>
+      </Section>
 
-            {/* Priority Fix #2: Group Divider */}
-            <div style={{ borderTop: '1px solid #EEEEEE', paddingTop: '64px', marginTop: '64px' }}></div>
-
-            {/* GROUP 3 - Candidate Experience - Priority Fix #6: Updated positioning with data */}
-            <div id="candidate-experience">
-              {/* Group Opener - Two Column - Priority Fix #2: Increased spacing & scale */}
-              <div className="group-opener grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16" style={{ marginBottom: '48px' }}>
-                {/* Left - Heading & Positioning */}
-                <div>
-                  <div 
-                    className="service-group-eyebrow"
-                    style={{
-                      fontFamily: 'var(--font-sans)',
-                      fontSize: '0.8125rem',
-                      fontWeight: 600,
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                      color: '#117C92',
-                      marginBottom: '16px',
-                    }}
-                  >
-                    Candidate Experience
-                  </div>
-
-                  {/* Priority Fix #6: Updated positioning sentence with data point */}
-                  <h2 
-                    style={{
-                      fontSize: 'clamp(1.75rem, 3vw, 2rem)',
-                      fontWeight: 600,
-                      lineHeight: 1.3,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Close the gap between your brand promise and what candidates actually experience.
-                  </h2>
-                  <p
-                    className="mt-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      lineHeight: 1.6,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Over 40% of applications are abandoned before completion. We close the gap — at every stage of the journey.
-                  </p>
-                </div>
-
-                {/* Right - Right for you if */}
-                <div className="flex flex-col justify-center">
-                  <h3 
-                    className="mb-5"
-                    style={{
-                      fontSize: '1rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Right for you if:
-                  </h3>
-                  <ul 
-                    className="space-y-3"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    <li className="flex items-start">
-                      <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
-                      <span>Your application completion rate is low or declining.</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
-                      <span>Candidate feedback doesn't match your employer brand narrative.</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
-                      <span>You're losing strong candidates between offer and acceptance.</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
-                      <span>Your careers page isn't converting visitors into applicants.</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              {/* Service Cards */}
-              <div className="service-cards-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div className="p-6 border rounded-lg hover:border-[#117C92]/50 transition-colors" style={{ borderColor: '#E0E0E0' }}>
-                  <h3 
-                    className="mb-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Candidate Experience Design
-                  </h3>
-                  <p 
-                    style={{
-                      fontSize: '0.875rem',
-                      lineHeight: 1.5,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Apply-to-offer journeys that reflect the quality of your brand. Every touchpoint mapped, every friction point identified, every SLA treated as a claim that requires evidence.
-                  </p>
-                </div>
-
-                <div className="p-6 border rounded-lg hover:border-[#117C92]/50 transition-colors" style={{ borderColor: '#E0E0E0' }}>
-                  <h3 
-                    className="mb-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Careers Page & Job Ad Content
-                  </h3>
-                  <p 
-                    style={{
-                      fontSize: '0.875rem',
-                      lineHeight: 1.5,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Content that converts. AI-safe messaging, structured for search and generative engines, consistent from the first click through to application. Built to hold up where candidates evaluate you first.
-                  </p>
-                </div>
-
-                <div className="p-6 border rounded-lg hover:border-[#117C92]/50 transition-colors" style={{ borderColor: '#E0E0E0' }}>
-                  <h3 
-                    className="mb-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Funnel Analytics
-                  </h3>
-                  <p 
-                    style={{
-                      fontSize: '0.875rem',
-                      lineHeight: 1.5,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Measurement built into the engagement from day one. Source of hire, conversion rates, time to decision, offer acceptance trends — tracked against the baselines we established together and reported in a format your leadership can act on.
-                  </p>
-                </div>
-
-                <div className="p-6 border rounded-lg hover:border-[#117C92]/50 transition-colors" style={{ borderColor: '#E0E0E0' }}>
-                  <h3 
-                    className="mb-4"
-                    style={{
-                      fontSize: '0.9375rem',
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-serif)',
-                      color: '#0A1220',
-                    }}
-                  >
-                    Review Platform Strategy
-                  </h3>
-                  <p 
-                    style={{
-                      fontSize: '0.875rem',
-                      lineHeight: 1.5,
-                      fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
-                    }}
-                  >
-                    Glassdoor, Indeed, and Blind aren't passive channels. We govern your narrative presence on review platforms — responding with consistency, monitoring for message-reality drift, and ensuring what candidates find aligns with what you're claiming elsewhere.
-                  </p>
-                </div>
-              </div>
-            </div>
+      {/* Methodology and proof */}
+      <Section>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+          <div>
+            <Eyebrow>Our methodology</Eyebrow>
+            <H2>Every claim earns its place.</H2>
+            <Body className="mb-6">
+              Message-Reality Drift names the gap between what employers say and what candidates find. Truth Tiers rate
+              each claim by the evidence behind it. The Proof Gate keeps unproven claims out of market. The same
+              standard applies to our own work.
+            </Body>
+            <Link to="/our-approach" className="underline text-[#0E5A6A] hover:text-[#117C92]" style={{ fontFamily: "var(--font-sans)" }}>
+              How we work
+            </Link>
+          </div>
+          <div>
+            <Eyebrow>Experience</Eyebrow>
+            <H2>Senior practitioners, assembled for the problem.</H2>
+            <Body className="mb-6">
+              TCC's founder brings more than 13 years in recruitment marketing and employer brand, including client
+              strategy for Fortune 50 and Fortune 500 employers. Each engagement is staffed with senior practitioners
+              chosen for that problem.
+            </Body>
+            <Link to="/about" className="underline text-[#0E5A6A] hover:text-[#117C92]" style={{ fontFamily: "var(--font-sans)" }}>
+              About the collective
+            </Link>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* Bottom CTA */}
-      <section 
-        className="relative py-20 md:py-28 overflow-hidden"
-        style={{
-          background: 'linear-gradient(135deg, #0A1628, #0E5A6A)',
-          color: '#FFFFFF',
-        }}
-      >
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div 
-            className="mb-4"
-            style={{
-              fontFamily: 'var(--font-sans)',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: '#117C92',
-            }}
-          >
-            Let's Connect
-          </div>
-
-          <h2 
-            className="mb-6"
-            style={{
-              fontSize: 'clamp(2rem, 4vw, 2.75rem)',
-              fontWeight: 600,
-              lineHeight: 1.2,
-              letterSpacing: '-0.02em',
-              fontFamily: 'var(--font-serif)',
-            }}
-          >
-            Ready to strengthen your talent attraction?
-          </h2>
-          
-          <p 
-            className="mb-10 text-white/90 max-w-2xl mx-auto"
-            style={{
-              fontSize: '1.0625rem',
-              lineHeight: 1.6,
-              fontFamily: 'var(--font-sans)',
-            }}
-          >
-            Start with a conversation. We'll listen first, then tell you honestly where we think we can have the most impact.
-          </p>
-
-          <div className="flex justify-center">
-            <CtaPair variant="light" />
-          </div>
-        </div>
-      </section>
+      <BookingModule servicePage="/capabilities" />
     </main>
   );
 }

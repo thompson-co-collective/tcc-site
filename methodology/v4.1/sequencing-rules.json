@@ -1,0 +1,42 @@
+{
+  "methodology_version": "4.1",
+  "dependency_order": [
+    "S",
+    "P",
+    "X",
+    "R",
+    "E"
+  ],
+  "prerequisite_order": [
+    "S",
+    "E"
+  ],
+  "phases": [
+    {
+      "id": "days_1_30",
+      "label": "Days 1\u201330"
+    },
+    {
+      "id": "days_31_60",
+      "label": "Days 31\u201360"
+    },
+    {
+      "id": "days_61_90",
+      "label": "Days 61\u201390"
+    }
+  ],
+  "moves_per_phase": 2,
+  "verification_moves_per_phase": 3,
+  "answer_order": [
+    "not_sure",
+    "no",
+    "partly"
+  ],
+  "modes": {
+    "establish_visibility": "Establish Visibility",
+    "build_alignment": "Build Alignment",
+    "path_to_compounding": "Path to Compounding",
+    "sustain_and_strengthen": "Sustain & Strengthen"
+  },
+  "path_to_compounding_min_points": 24
+}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, Clock } from "lucide-react";
 import { trackEvent } from "../lib/analytics";
+import { readAttribution } from "../lib/leadCapture";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -51,10 +52,11 @@ export default function ContactPage() {
     setFormStatus("submitting");
     setSubmitErrorMessage("");
     try {
+      const { gclid, campaign_id, ad_id, utms } = readAttribution();
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, servicePage: "/contact", gclid, campaignId: campaign_id, adId: ad_id, utms }),
       });
 
       if (!response.ok) {
@@ -64,6 +66,7 @@ export default function ContactPage() {
       trackEvent("contact_form_submitted", {
         event_category: "Form",
         event_label: "Contact Form",
+        form_location: "/contact",
       });
 
       setFormStatus("success");
@@ -421,12 +424,11 @@ export default function ContactPage() {
                 }}
               >
                 <option value="">Select what best fits your needs</option>
-                <option value="talent-attraction-hiring">Talent Attraction & Hiring</option>
-                <option value="employer-brand-positioning">Employer Brand & Positioning</option>
-                <option value="recruitment-marketing-advertising">Recruitment Marketing & Advertising</option>
-                <option value="technology-data-analytics">Technology, Data & Analytics</option>
-                <option value="strategic-consulting-advisory">Strategic Consulting & Advisory</option>
-                <option value="other-not-sure">Something Else / Not Sure Yet</option>
+                <option value="employer-brand">Employer Brand &amp; EVP</option>
+                <option value="talent-attraction">Talent Attraction &amp; Recruitment Marketing</option>
+                <option value="technology-analytics">Technology &amp; Analytics</option>
+                <option value="fractional-interim-project">Fractional / Interim Support</option>
+                <option value="other-not-sure">Not Sure Yet</option>
               </select>
               {errors.needHelp && (
                 <p id="needHelp-error" role="alert" style={{ color: '#EF4444', fontSize: '0.875rem', marginTop: '0.5rem', fontFamily: 'var(--font-sans)' }}>
@@ -607,7 +609,7 @@ export default function ContactPage() {
                   fontFamily: 'var(--font-sans)',
                 }}
               >
-                20-30 minute conversation to understand where you are
+                20-minute conversation to understand where you are
               </p>
             </div>
 

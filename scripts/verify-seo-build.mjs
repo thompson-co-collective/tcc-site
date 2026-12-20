@@ -68,7 +68,7 @@ if (pictureSrcsets.length !== 2 ||
 }
 if (!homeHtml.includes('id="home-hero-title"') ||
     !homeHtml.includes("Schedule a conversation") ||
-    !homeHtml.includes("Take the 2-minute scorecard")) {
+    !homeHtml.includes("Get your baseline")) {
   failures.push("/: homepage headline or CTAs missing from prerendered HTML");
 }
 const heroUrls = new Set(pictureSrcsets.flatMap((srcset) =>
@@ -121,7 +121,7 @@ if (innerHtml.includes("tcc-home-hero-social-v1.jpg") ||
   failures.push("/about: homepage-specific image metadata/preload leaked into inner route");
 }
 
-const noindexRoutes = ["/scorecard", "/sitemap"];
+const noindexRoutes = ["/sitemap"];
 for (const route of noindexRoutes) {
   const html = await readFile(
     join(outputDirectory, `${route.slice(1)}.html`),
@@ -147,10 +147,12 @@ const redirects = await readFile(join(outputDirectory, "_redirects"), "utf8");
 for (const redirect of [
   "/home / 301",
   "/blog /insights 301",
-  "/audit /scorecard 301",
-  "/audit/ /scorecard 301",
-  "/talent-maturity-audit /scorecard 301",
-  "/talent-maturity-audit/ /scorecard 301",
+  "/scorecard /talent-attraction-baseline 301",
+  "/baseline /talent-attraction-baseline 301",
+  "/audit /talent-attraction-baseline 301",
+  "/audit/ /talent-attraction-baseline 301",
+  "/talent-maturity-audit /talent-attraction-baseline 301",
+  "/talent-maturity-audit/ /talent-attraction-baseline 301",
   "/tag/featured /insights 301",
 ]) {
   if (!redirects.includes(redirect)) {

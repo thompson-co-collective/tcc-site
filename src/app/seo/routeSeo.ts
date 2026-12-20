@@ -48,9 +48,29 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
       "Meet Thompson & Co Collective and learn how we help organizations strengthen employer brand, recruitment marketing, and candidate experience.",
   },
   "/capabilities": {
-    title: "Employer Brand Strategy & Recruitment Marketing Services | Thompson & Co Collective",
+    title: "Employer Brand & Recruitment Marketing Consulting | Thompson & Co Collective",
     description:
-      "Explore employer brand strategy, recruitment marketing, candidate experience, and governance services built to improve hiring outcomes.",
+      "Employer brand, talent attraction and analytics consulting, built as one system. Explore service areas, engagement models and ways to start.",
+  },
+  "/employer-brand": {
+    title: "Employer Brand & EVP Consulting | Thompson & Co Collective",
+    description:
+      "Employer brand and EVP consulting grounded in evidence. Test what you promise candidates against what they experience before a rebrand or new messaging.",
+  },
+  "/recruitment-marketing": {
+    title: "Recruitment Marketing Consulting | Thompson & Co Collective",
+    description:
+      "Recruitment marketing consulting built around hiring outcomes: media strategy, vendor governance and measurement to hires, not just applies.",
+  },
+  "/technology-analytics": {
+    title: "Talent Acquisition Technology & Analytics Consulting | Thompson & Co Collective",
+    description:
+      "Recruitment analytics and talent acquisition technology consulting: source-to-hire measurement, tech stack reviews and AI search visibility, connected to hiring outcomes.",
+  },
+  "/fractional": {
+    title: "Fractional & Interim Employer Brand Leadership | Thompson & Co Collective",
+    description:
+      "Fractional, interim and project-based employer brand and recruitment marketing leadership. Senior ownership embedded in your team without a permanent hire.",
   },
   "/our-approach": {
     title: "How We Work | Employer Brand Methodology | Thompson & Co Collective",
@@ -127,11 +147,10 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
     description:
       "Terms of use for accessing and using Thompson & Co Collective resources, tools, and website content.",
   },
-  "/scorecard": {
-    title: "Talent Attraction Scorecard | Thompson & Co Collective",
+  "/talent-attraction-baseline": {
+    title: "Talent Attraction Baseline | Thompson & Co Collective",
     description:
-      "Get a directional talent attraction score and prioritized next steps with a free, two-minute self-assessment.",
-    robots: "noindex,follow",
+      "A free, practitioner-built read on where your talent attraction system is aligned and where it drifts: 15 questions, five dimensions, an Alignment Profile and a dependency-led plan.",
   },
   "/sitemap": {
     title: "Sitemap | Thompson & Co Collective",

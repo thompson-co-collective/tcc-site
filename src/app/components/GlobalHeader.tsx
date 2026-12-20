@@ -1,315 +1,349 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
+import {
+  ABOUT_LABEL,
+  ABOUT_MENU,
+  ALL_SERVICES,
+  INSIGHTS,
+  PRIMARY_CTA,
+  SERVICES_MENU,
+  isCurrent,
+  type NavLink,
+} from "../lib/navigation";
+
+type MenuId = "services" | "about";
+
+// Approved dark-background variant (white ampersand) for legibility on the midnight header.
+const LOGO_SRC = "/brand/tcc-signature-horizontal-white-teal.svg";
+const LOGO_RATIO = 16256.8749 / 1221.8; // approved lockup viewBox
+
+function trackCta(location: string) {
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  w.gtag?.("event", "cta_primary_clicked", {
+    event_category: "conversion",
+    cta_location: location,
+    cta_label: "lets_connect", // legacy key kept for reporting continuity
+    cta_text: "book_a_clarity_call",
+  });
+}
 
 export function GlobalHeader() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileGroup, setMobileGroup] = useState<MenuId | null>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const triggerRefs = { services: useRef<HTMLButtonElement>(null), about: useRef<HTMLButtonElement>(null) };
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // A pointer that hovers then clicks should not close the menu it just opened.
+  const openedByHover = useRef(false);
 
+  // Reset all menus on navigation.
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    setOpenMenu(null);
+    setMobileOpen(false);
+    setMobileGroup(null);
+  }, [location.pathname, location.hash]);
+
+  // Desktop: outside click and Escape close the open menu.
+  useEffect(() => {
+    if (!openMenu) return;
+    const onPointer = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) setOpenMenu(null);
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location]);
-
-  // Close mobile menu on Escape key
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMobileMenuOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        const current = openMenu;
+        setOpenMenu(null);
+        triggerRefs[current].current?.focus();
       }
     };
-
-    if (mobileMenuOpen) {
-      document.addEventListener("keydown", handleEscape);
-      // Prevent body scroll when menu is open
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("keydown", handleEscape);
-      document.body.style.overflow = "";
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
     };
-  }, [mobileMenuOpen]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openMenu]);
 
-  // Navigation structure
-  const navLinks = [
-    { label: "Capabilities", path: "/capabilities" },
-    { label: "Approach", path: "/our-approach" },
-    { label: "About", path: "/about" },
-    { label: "Attraction Diagnostic", path: "/attraction-diagnostic" },
-    { label: "AI & Visibility", path: "/our-approach#ai-visibility" },
-  ];
+  // Mobile drawer: lock scroll, focus the drawer, restore focus on close.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    document.body.style.overflow = "hidden";
+    drawerRef.current?.querySelector<HTMLElement>("button, a")?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const toggle = mobileToggleRef.current;
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      toggle?.focus();
+    };
+  }, [mobileOpen]);
 
-  const isActive = (path: string) => {
-    if (path === "/") return location.pathname === "/";
-    return location.pathname.startsWith(path);
+  // Close the drawer if the viewport grows to the desktop layout.
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => query.matches && setMobileOpen(false);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  const trapFocus = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab" || !drawerRef.current) return;
+    const focusable = Array.from(drawerRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"));
+    if (focusable.length === 0) return;
+    const first = focusable.at(0)!;
+    const last = focusable.at(-1)!;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   };
 
-  // Check if we're on the scorecard page
-  const isAuditPage = location.pathname.replace(/\/$/, "") === "/scorecard";
+  const hoverOpen = (id: MenuId) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    if (openMenu !== id) openedByHover.current = true;
+    setOpenMenu(id);
+  };
+  const hoverClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 150);
+  };
+
+  const groupActive = (links: NavLink[]) => links.some((l) => isCurrent(l, location.pathname, location.hash));
+  const servicesActive = groupActive([...SERVICES_MENU, ALL_SERVICES]);
+  const aboutActive = groupActive(ABOUT_MENU);
+
+  const dropdown = (id: MenuId, label: string, links: NavLink[], overview?: NavLink) => {
+    const open = openMenu === id;
+    const active = id === "services" ? servicesActive : aboutActive;
+    return (
+      <li className="relative" onMouseEnter={() => hoverOpen(id)} onMouseLeave={hoverClose}>
+        <button
+          ref={triggerRefs[id]}
+          type="button"
+          className="tcc-nav-link"
+          data-active={active ? "true" : undefined}
+          aria-expanded={open}
+          aria-controls={`${id}-menu`}
+          onClick={() => {
+            if (open && openedByHover.current) {
+              openedByHover.current = false;
+              return;
+            }
+            openedByHover.current = false;
+            setOpenMenu(open ? null : id);
+          }}
+        >
+          {label}
+          <ChevronDown size={14} aria-hidden="true" className={`opacity-80 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
+        </button>
+        {/* Always in the HTML so crawlers see the links; hidden until opened. */}
+        <div id={`${id}-menu`} hidden={!open} className="absolute left-0 top-full pt-3">
+          <div className="tcc-nav-panel">
+            <ul>
+              {links.map((link) => {
+                const current = isCurrent(link, location.pathname, location.hash);
+                return (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className="tcc-nav-item"
+                      aria-current={current ? "page" : undefined}
+                      data-nav-location="header"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            {overview && (
+              <div className="tcc-nav-divider">
+                <Link
+                  to={overview.to}
+                  className="tcc-nav-overview"
+                  aria-current={isCurrent(overview, location.pathname, location.hash) ? "page" : undefined}
+                  data-nav-location="header"
+                >
+                  {overview.label} <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+      </li>
+    );
+  };
+
+  const mobileGroupBlock = (id: MenuId, label: string, links: NavLink[], overview?: NavLink) => {
+    const open = mobileGroup === id;
+    return (
+      <li style={{ borderBottom: "1px solid var(--tcc-nav-border)" }}>
+        <button
+          type="button"
+          className="w-full flex items-center justify-between py-4 text-left"
+          style={{ fontFamily: "var(--font-sans)", fontSize: "1.125rem", fontWeight: 500, minHeight: "48px", color: "var(--tcc-nav-text-strong)" }}
+          aria-expanded={open}
+          aria-controls={`mobile-${id}`}
+          onClick={() => setMobileGroup(open ? null : id)}
+        >
+          {label}
+          <ChevronDown size={20} aria-hidden="true" className={`transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
+        </button>
+        <ul id={`mobile-${id}`} hidden={!open} className="pb-3">
+          {[...links, ...(overview ? [overview] : [])].map((link) => {
+            const current = isCurrent(link, location.pathname, location.hash);
+            return (
+              <li key={link.to}>
+                <Link
+                  to={link.to}
+                  className={`block py-3 pl-4 ${current ? "font-semibold" : "hover:opacity-100"}`}
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: "1rem",
+                    color: current ? "var(--tcc-nav-text-strong)" : "var(--tcc-nav-text)",
+                    borderLeft: current ? "2px solid var(--tcc-nav-accent-light)" : "2px solid transparent",
+                    minHeight: "44px",
+                  }}
+                  aria-current={current ? "page" : undefined}
+                  data-nav-location="mobile_menu"
+                >
+                  {link === overview ? `${link.label} →` : link.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </li>
+    );
+  };
 
   return (
     <>
-      <nav 
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? 'backdrop-blur-xl border-b border-white/10' : 'backdrop-blur-sm'
-        }`}
-        style={{
-          background: isAuditPage 
-            ? 'transparent'
-            : isScrolled 
-              ? 'rgba(10,18,32,0.95)' 
-              : 'rgba(10,18,32,0.3)',
-        }}
-        role="banner"
-        aria-label="Main navigation"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16 lg:h-18">
-            {/* Logo - Left */}
-            <div className="flex items-center flex-shrink-0 min-w-0 mr-3">
-              <Link 
-                to="/" 
-                className="flex items-center hover:opacity-80 transition-opacity min-w-0 max-w-full"
-                aria-label="Thompson & Co Collective - Home"
-              >
-                <div 
-                  className="truncate"
-                  style={{
-                    fontFamily: 'Georgia, serif',
-                    fontSize: '18px',
-                    fontWeight: 'normal',
-                    color: '#FFFFFF',
-                    maxWidth: 'calc(100vw - 200px)', // Leave room for CTA + hamburger on mobile
-                  }}
-                >
-                  Thompson & Co Collective
-                </div>
-              </Link>
-            </div>
+      <header className="tcc-nav-bar fixed top-0 left-0 right-0 z-50">
+        <div ref={navRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-6">
+          <Link to="/" className="tcc-nav-logo flex-shrink-0" aria-label="Thompson & Co Collective, home">
+            <img
+              src={LOGO_SRC}
+              alt=""
+              className="block h-[20px] sm:h-[22px] lg:h-[26px] w-auto"
+              width={Math.round(26 * LOGO_RATIO)}
+              height={26}
+            />
+          </Link>
 
-            {/* Right Group: Desktop Navigation + CTA + Hamburger */}
-            <div className="flex items-center gap-5">
-              {/* Desktop Navigation - Right aligned with CTA */}
-              <div className="hidden lg:flex items-center gap-5">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    className={`transition-all duration-200 ${
-                      isActive(link.path) 
-                        ? 'text-white border-b-2 border-[#117C92]' 
-                        : 'text-white/80 hover:text-white'
-                    }`}
-                    style={{ 
-                      fontFamily: 'Arial, sans-serif',
-                      fontSize: '12px',
-                      fontWeight: 'normal',
-                      paddingBottom: '2px',
-                    }}
-                    aria-current={isActive(link.path) ? "page" : undefined}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-
-              {/* CTA + Hamburger Container */}
-              <div className="flex items-center gap-3">
-                {/* CTA - Always Visible */}
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-8">
+              {dropdown("services", "Services", SERVICES_MENU, ALL_SERVICES)}
+              {dropdown("about", ABOUT_LABEL, ABOUT_MENU)}
+              <li>
                 <Link
-                  to="/contact"
-                  className="px-4 lg:px-6 py-2 rounded text-white transition-all hover:shadow-2xl hover:scale-105 relative group overflow-hidden"
-                  style={{ 
-                    minHeight: '44px',
-                    background: 'linear-gradient(135deg, #117C92, #0E5A6A)',
-                    boxShadow: '0 8px 24px rgba(17,124,146,.35)',
-                    fontFamily: 'var(--font-serif)',
-                    fontWeight: 600,
-                    fontSize: 'clamp(0.8125rem, 2vw, 0.9375rem)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
+                  to={INSIGHTS.to}
+                  className="tcc-nav-link"
+                  data-active={location.pathname.startsWith("/insights") ? "true" : undefined}
+                  aria-current={isCurrent(INSIGHTS, location.pathname, location.hash) ? "page" : undefined}
+                  data-nav-location="header"
+                >
+                  {INSIGHTS.label}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to={PRIMARY_CTA.to}
+                  className="tcc-nav-cta"
                   data-cta-label="lets_connect"
                   data-cta-location="header"
                   data-cta-type="primary"
-                  onClick={() => {
-                    if (typeof window !== 'undefined' && (window as any).gtag) {
-                      (window as any).gtag('event', 'cta_primary_clicked', {
-                        'event_category': 'conversion',
-                        'cta_location': 'header',
-                        'cta_label': 'lets_connect'
-                      });
-                    }
-                  }}
+                  onClick={() => trackCta("header")}
                 >
-                  <span className="relative z-10">Let's Connect</span>
-                  <div 
-                    className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"
-                  />
+                  {PRIMARY_CTA.label}
                 </Link>
+              </li>
+            </ul>
+          </nav>
 
-                {/* Hamburger - Mobile/Tablet Only */}
-                <button
-                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="lg:hidden p-2 text-white hover:bg-white/10 rounded transition-colors"
-                  style={{ minHeight: '44px', minWidth: '44px' }}
-                  aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-                  aria-expanded={mobileMenuOpen}
-                  aria-controls="mobile-menu"
-                >
-                  {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                </button>
-              </div>
-            </div>
-          </div>
+          <button
+            ref={mobileToggleRef}
+            type="button"
+            className="lg:hidden p-2 text-white hover:bg-white/10 rounded"
+            style={{ minHeight: "44px", minWidth: "44px" }}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && (
+      {mobileOpen && (
         <>
-          {/* Backdrop - Click to Close */}
-          <div 
-            className="fixed inset-0 bg-black/60 z-40 lg:hidden"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
-          
-          {/* Menu Drawer - Right Side */}
-          <div 
+          <div className="fixed inset-0 bg-black/60 z-40 lg:hidden" onClick={() => setMobileOpen(false)} aria-hidden="true" />
+          <div
+            ref={drawerRef}
             id="mobile-menu"
-            className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#0A1628] z-50 lg:hidden shadow-2xl"
-            style={{
-              animation: 'slideInRight 0.3s ease-out',
-            }}
             role="dialog"
             aria-modal="true"
-            aria-label="Mobile navigation menu"
+            aria-label="Site menu"
+            onKeyDown={trapFocus}
+            className="fixed top-0 right-0 bottom-0 w-full sm:max-w-sm z-50 lg:hidden overflow-y-auto"
+            style={{ background: "var(--tcc-nav-bg)" }}
           >
-            {/* Menu Header */}
-            <div className="flex justify-between items-center px-6 py-4 border-b-2 border-white/20">
-              <div 
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: '1.125rem',
-                  fontWeight: 600,
-                  color: 'white',
-                }}
-              >
-                Menu
-              </div>
+            <div className="flex justify-between px-4 h-16 items-center" style={{ borderBottom: "1px solid var(--tcc-nav-border)" }}>
+              <img src={LOGO_SRC} alt="" aria-hidden="true" className="block h-[18px] w-auto" />
               <button
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-white hover:bg-white/10 rounded transition-colors"
-                style={{ minHeight: '44px', minWidth: '44px' }}
+                type="button"
+                className="p-2 text-white hover:bg-white/10 rounded"
+                style={{ minHeight: "44px", minWidth: "44px" }}
                 aria-label="Close menu"
+                onClick={() => setMobileOpen(false)}
               >
                 <X size={24} />
               </button>
             </div>
-
-            {/* Menu Content */}
-            <div className="flex flex-col px-6 py-6">
-              {/* CTA Button - First Item */}
+            <nav aria-label="Main" className="px-6 py-4">
+              <ul>
+                {mobileGroupBlock("services", "Services", SERVICES_MENU, ALL_SERVICES)}
+                {mobileGroupBlock("about", ABOUT_LABEL, ABOUT_MENU)}
+                <li style={{ borderBottom: "1px solid var(--tcc-nav-border)" }}>
+                  <Link
+                    to={INSIGHTS.to}
+                    className="block py-4"
+                    style={{ fontFamily: "var(--font-sans)", fontSize: "1.125rem", fontWeight: 500, minHeight: "48px", color: "var(--tcc-nav-text-strong)" }}
+                    aria-current={isCurrent(INSIGHTS, location.pathname, location.hash) ? "page" : undefined}
+                    data-nav-location="mobile_menu"
+                  >
+                    {INSIGHTS.label}
+                  </Link>
+                </li>
+              </ul>
               <Link
-                to="/contact"
-                className="mb-6 px-6 py-3 rounded text-white text-center transition-all hover:shadow-2xl hover:scale-105 relative group overflow-hidden"
-                style={{ 
-                  minHeight: '52px',
-                  background: 'linear-gradient(135deg, #117C92, #0E5A6A)',
-                  boxShadow: '0 8px 24px rgba(17,124,146,.35)',
-                  fontFamily: 'var(--font-serif)',
-                  fontWeight: 600,
-                  fontSize: '1.0625rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
+                to={PRIMARY_CTA.to}
+                className="tcc-nav-cta mt-6 w-full"
+                style={{ minHeight: "52px", fontSize: "1rem" }}
                 data-cta-label="lets_connect"
                 data-cta-location="mobile_menu"
                 data-cta-type="primary"
-                onClick={() => {
-                  if (typeof window !== 'undefined' && (window as any).gtag) {
-                    (window as any).gtag('event', 'cta_primary_clicked', {
-                      'event_category': 'conversion',
-                      'cta_location': 'mobile_menu',
-                      'cta_label': 'lets_connect'
-                    });
-                  }
-                }}
+                onClick={() => trackCta("mobile_menu")}
               >
-                <span className="relative z-10">Let's Connect</span>
-                <div 
-                  className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"
-                />
+                {PRIMARY_CTA.label}
               </Link>
-
-              {/* Navigation Links */}
-              <div className="flex flex-col">
-                <Link
-                  to="/"
-                  className={`py-4 border-b border-white/10 transition-all duration-200 ${
-                    isActive("/") 
-                      ? 'text-white font-semibold border-l-4 border-l-[#117C92] pl-4 -ml-4' 
-                      : 'text-white/80 hover:text-white hover:pl-2'
-                  }`}
-                  style={{ 
-                    fontFamily: 'var(--font-sans)',
-                    fontSize: '1.125rem',
-                  }}
-                  aria-current={isActive("/") ? "page" : undefined}
-                >
-                  Home
-                </Link>
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    className={`py-4 border-b border-white/10 transition-all duration-200 ${
-                      isActive(link.path) 
-                        ? 'text-white font-semibold border-l-4 border-l-[#117C92] pl-4 -ml-4' 
-                        : 'text-white/80 hover:text-white hover:pl-2'
-                    }`}
-                    style={{ 
-                      fontFamily: 'var(--font-sans)',
-                      fontSize: '1.125rem',
-                    }}
-                    aria-current={isActive(link.path) ? "page" : undefined}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
+            </nav>
           </div>
         </>
       )}
-
-      {/* Slide-in Animation */}
-      <style>{`
-        @keyframes slideInRight {
-          from {
-            transform: translateX(100%);
-          }
-          to {
-            transform: translateX(0);
-          }
-        }
-      `}</style>
     </>
   );
 }

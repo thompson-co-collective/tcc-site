@@ -9,18 +9,23 @@ import { FloatingCTA } from "./components/FloatingCTA";
 import { PageViewTracker } from "./components/PageViewTracker";
 import { RouteMetaManager } from "./components/RouteMetaManager";
 import HomePage from "./pages/HomePage";
+import { persistClickIds } from "./lib/leadCapture";
 
 // Lazy load pages for better performance
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const PartnerPage = lazy(() => import("./pages/PartnerPage"));
 const CapabilitiesPage = lazy(() => import("./pages/CapabilitiesPage"));
+const EmployerBrandPage = lazy(() => import("./pages/EmployerBrandPage"));
+const RecruitmentMarketingPage = lazy(() => import("./pages/RecruitmentMarketingPage"));
+const FractionalPage = lazy(() => import("./pages/FractionalPage"));
+const TechnologyAnalyticsPage = lazy(() => import("./pages/TechnologyAnalyticsPage"));
 const OurApproachPage = lazy(() => import("./pages/OurApproachPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const InsightsPage = lazy(() => import("./pages/InsightsPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const TermsPage = lazy(() => import("./pages/TermsPage"));
 const SitemapPage = lazy(() => import("./pages/SitemapPage"));
-const TalentAudit = lazy(() => import("./pages/TalentAudit"));
+const BaselinePage = lazy(() => import("./pages/BaselinePage"));
 const AttractionDiagnosticPage = lazy(() => import("./pages/AttractionDiagnosticPage"));
 const WhatIsRecruitmentMarketing = lazy(() => import("./pages/insights/WhatIsRecruitmentMarketing"));
 const RecruitmentMarketingStrategy = lazy(() => import("./pages/insights/RecruitmentMarketingStrategy"));
@@ -31,13 +36,40 @@ const TheHiddenCostOfBadHiring = lazy(() => import("./pages/insights/TheHiddenCo
 const OptimizingForAISearch = lazy(() => import("./pages/insights/OptimizingForAISearch"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
-// Scroll to top on route change
+// Keep Google Ads click ids (gclid, campaign_id, ad_id) from the landing URL for later form submits.
+function ClickIdPersistence() {
+  useEffect(() => {
+    persistClickIds();
+  }, []);
+  return null;
+}
+
+// Scroll to top on route change; when the URL has a #section, scroll to it once the
+// (lazy-loaded) page has rendered it, leaving room for the fixed header.
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const id = decodeURIComponent(hash.slice(1));
+    let tries = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const seek = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: "auto" });
+      } else if (tries++ < 40) {
+        timer = setTimeout(seek, 50);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    };
+    seek();
+    return () => clearTimeout(timer);
+  }, [pathname, hash]);
 
   return null;
 }
@@ -45,7 +77,7 @@ function ScrollToTop() {
 // Preserve campaign parameters and anchors on legacy client-side navigation.
 function LegacyScorecardRedirect() {
   const { search, hash } = useLocation();
-  return <Navigate to={{ pathname: "/scorecard", search, hash }} replace />;
+  return <Navigate to={{ pathname: "/talent-attraction-baseline", search, hash }} replace />;
 }
 
 // Skip link component
@@ -75,6 +107,7 @@ export function AppContent() {
       <div className="min-h-screen bg-white">
         <SkipLink />
         <ScrollToTop />
+        <ClickIdPersistence />
         <RouteMetaManager />
         <PageViewTracker />
 
@@ -85,9 +118,15 @@ export function AppContent() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/capabilities" element={<CapabilitiesPage />} />
+            <Route path="/employer-brand" element={<EmployerBrandPage />} />
+            <Route path="/recruitment-marketing" element={<RecruitmentMarketingPage />} />
+            <Route path="/fractional" element={<FractionalPage />} />
+            <Route path="/technology-analytics" element={<TechnologyAnalyticsPage />} />
             <Route path="/our-approach" element={<OurApproachPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/scorecard" element={<TalentAudit />} />
+            <Route path="/talent-attraction-baseline" element={<BaselinePage />} />
+            <Route path="/scorecard" element={<LegacyScorecardRedirect />} />
+            <Route path="/baseline" element={<LegacyScorecardRedirect />} />
 
             {/* Client-side fallbacks; Cloudflare issues 301s for direct requests. */}
             <Route path="/audit" element={<LegacyScorecardRedirect />} />

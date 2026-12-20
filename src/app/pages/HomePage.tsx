@@ -39,7 +39,7 @@ export default function HomePage() {
     },
     {
       question: "What do you need from us to get started with employer brand or recruitment marketing work?",
-      answer: "Not much to begin a conversation. We will want to understand your current hiring challenges, where you believe the gaps are, and what success looks like for your leadership. If you have existing brand assets, recruitment marketing campaign data, EVP documentation, or prior diagnostic work — bring it. If you do not have any of that yet, the Talent Attraction Scorecard is a free, structured self-assessment that provides a directional baseline in about two minutes. The first conversation is a diagnosis — we will tell you honestly what we see, where we think the highest-impact opportunities are, and whether Thompson & Co Collective is the right fit to address them."
+      answer: "Not much to begin a conversation. We will want to understand your current hiring challenges, where you believe the gaps are, and what success looks like for your leadership. If you have existing brand assets, recruitment marketing campaign data, EVP documentation, or prior diagnostic work — bring it. If you do not have any of that yet, the Talent Attraction Baseline is a free, structured self-assessment that gives you an Alignment Profile across five dimensions and a first 30 days. The first conversation is a diagnosis — we will tell you honestly what we see, where we think the highest-impact opportunities are, and whether Thompson & Co Collective is the right fit to address them."
     }
   ];
 
@@ -138,7 +138,7 @@ export default function HomePage() {
               variant="light"
               className="tcc-home-hero__ctas"
               cta1Label="Schedule a conversation"
-              cta2Label="Take the 2-minute scorecard"
+              cta2Label="Get your baseline"
             />
           </div>
         </div>
@@ -334,7 +334,7 @@ export default function HomePage() {
                   fontFamily: 'var(--font-sans)',
                 }}
               >
-                57% of job seekers abandon applications because of complex processes and lack of transparency. If your spend is increasing but qualified applies aren't following — the bottleneck isn't your media strategy. It's what happens after the click. Governance gaps, tracking blind spots, and apply friction are quietly absorbing budget that should be driving hires.
+                If your spend is increasing but qualified applies aren't following — the bottleneck isn't your media strategy. It's what happens after the click. Governance gaps, tracking blind spots, and apply friction are quietly absorbing budget that should be driving hires.
               </p>
 
               {/* CTA Link with Tooltip */}

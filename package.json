@@ -4,11 +4,12 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "build": "npm run build:client && npm run build:ssr && node scripts/prerender.mjs && node scripts/verify-seo-build.mjs",
+    "build": "node scripts/test-baseline-methodology.mjs && npm run build:client && npm run build:ssr && node scripts/prerender.mjs && node scripts/verify-seo-build.mjs",
     "build:client": "vite build",
     "build:ssr": "vite build --ssr src/entry-server.tsx --outDir .seo-ssr",
     "verify:seo": "node scripts/verify-seo-build.mjs",
-    "dev": "vite"
+    "dev": "vite",
+    "test:methodology": "node scripts/test-baseline-methodology.mjs"
   },
   "dependencies": {
     "@popperjs/core": "2.11.8",

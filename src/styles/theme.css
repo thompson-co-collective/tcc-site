@@ -207,3 +207,120 @@
     font-family: var(--font-sans);
   }
 }
+
+/* ------------------------------------------------------------------
+   Global navigation tokens (header, dropdowns, mobile menu, footer).
+   Source values: TCC brand tokens (tcc-brand-system/tokens/tcc-color-variables.json)
+   plus the approved header/footer midnight blue. See docs/global-navigation.md.
+   ------------------------------------------------------------------ */
+:root {
+  --tcc-nav-bg: #0D2A36;              /* approved header/footer midnight blue */
+  --tcc-nav-panel: #0A1E2A;           /* Brand/Core/Navy */
+  --tcc-nav-border: rgba(232, 236, 240, 0.12);
+  --tcc-nav-text: #E8ECF0;            /* Light Gray — 12.6:1 on nav bg */
+  --tcc-nav-text-strong: #FFFFFF;
+  --tcc-nav-text-muted: #B8C4CC;      /* Border/Strong — 8.4:1 on nav bg */
+  --tcc-nav-accent: #117C92;          /* Brand/Core/Accent Teal */
+  --tcc-nav-accent-hover: #0E5A6A;
+  --tcc-nav-accent-light: #89D2DD;    /* teal for text on dark — 8.8:1 */
+  --tcc-nav-hover-bg: rgba(17, 124, 146, 0.16);
+  --tcc-nav-focus: #89D2DD;
+  --tcc-nav-radius: 4px;
+  --tcc-nav-max-width: 80rem;         /* matches Tailwind max-w-7xl */
+}
+
+/* Global navigation component styles — use the tokens above; no per-page overrides. */
+.tcc-nav-bar { background: var(--tcc-nav-bg); border-bottom: 1px solid var(--tcc-nav-border); }
+.tcc-nav-link {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  padding: 0.5rem 0; border-bottom: 2px solid transparent;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 500; letter-spacing: 0.005em;
+  color: var(--tcc-nav-text); transition: color 150ms ease, border-color 150ms ease;
+}
+.tcc-nav-link:hover, .tcc-nav-link[aria-expanded="true"] { color: var(--tcc-nav-text-strong); }
+.tcc-nav-link[data-active="true"] { color: var(--tcc-nav-text-strong); border-bottom-color: var(--tcc-nav-accent); }
+.tcc-nav-link:focus-visible, .tcc-nav-cta:focus-visible, .tcc-nav-item:focus-visible, .tcc-nav-overview:focus-visible,
+.tcc-footer-link:focus-visible, .tcc-footer-icon:focus-visible, .tcc-nav-logo:focus-visible {
+  outline: 2px solid var(--tcc-nav-focus); outline-offset: 3px; border-radius: 2px;
+}
+.tcc-nav-cta {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 1.125rem;
+  background: var(--tcc-nav-accent); color: var(--tcc-nav-text-strong); border-radius: var(--tcc-nav-radius);
+  font-family: var(--font-sans); font-size: 14px; font-weight: 600; letter-spacing: 0.01em;
+  transition: background-color 150ms ease;
+}
+.tcc-nav-cta:hover { background: var(--tcc-nav-accent-hover); }
+.tcc-nav-panel {
+  min-width: 320px; padding: 0.625rem 0; background: var(--tcc-nav-panel);
+  border: 1px solid var(--tcc-nav-border); border-radius: var(--tcc-nav-radius);
+  box-shadow: 0 12px 28px rgba(1, 3, 8, 0.32);
+}
+.tcc-nav-item {
+  display: block; padding: 0.75rem 1.5rem; white-space: nowrap; border-left: 2px solid transparent;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 400; color: var(--tcc-nav-text);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.tcc-nav-item:hover, .tcc-nav-item:focus-visible { background: var(--tcc-nav-hover-bg); color: var(--tcc-nav-text-strong); }
+.tcc-nav-item[aria-current="page"] { border-left-color: var(--tcc-nav-accent-light); color: var(--tcc-nav-text-strong); font-weight: 500; }
+.tcc-nav-overview {
+  display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.625rem 0;
+  font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--tcc-nav-accent-light);
+}
+.tcc-nav-overview:hover { color: var(--tcc-nav-text-strong); }
+.tcc-nav-divider { margin: 0.375rem 1.5rem 0; padding-top: 0.25rem; border-top: 1px solid var(--tcc-nav-border); }
+.tcc-footer { background: var(--tcc-nav-bg); color: var(--tcc-nav-text); }
+.tcc-footer-heading {
+  margin-bottom: 1rem; font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--tcc-nav-accent-light);
+}
+.tcc-footer-link { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; color: var(--tcc-nav-text); transition: color 150ms ease; }
+.tcc-footer-link:hover { color: var(--tcc-nav-accent-light); }
+.tcc-footer-muted { font-family: var(--font-sans); font-size: 13px; color: var(--tcc-nav-text-muted); }
+.tcc-footer-icon { display: inline-flex; width: 20px; height: 20px; color: var(--tcc-nav-text-muted); transition: color 150ms ease; }
+.tcc-footer-icon:hover { color: var(--tcc-nav-accent-light); }
+.tcc-footer-icon svg { width: 20px; height: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .tcc-nav-link, .tcc-nav-cta, .tcc-nav-item, .tcc-footer-link, .tcc-footer-icon { transition: none; }
+}
+.tcc-footer-utility {
+  font-family: var(--font-sans); font-size: 13px; font-weight: 400; color: var(--tcc-nav-text-muted);
+  background: none; border: 0; padding: 0; cursor: pointer; transition: color 150ms ease;
+}
+.tcc-footer-utility:hover { color: var(--tcc-nav-accent-light); }
+.tcc-footer-utility:focus-visible { outline: 2px solid var(--tcc-nav-focus); outline-offset: 3px; border-radius: 2px; }
+
+/* ==========================================================================
+   Talent Attraction Baseline (/talent-attraction-baseline)
+   Uses the production tokens above; no new colors.
+   ========================================================================== */
+.tcc-baseline-radio {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  accent-color: #117C92;
+}
+.tcc-baseline-option:hover { border-color: #117C92 !important; }
+.tcc-baseline-option:has(.tcc-baseline-radio:focus-visible) {
+  outline: 2px solid #117C92;
+  outline-offset: 2px;
+}
+.tcc-baseline button:focus-visible,
+.tcc-baseline a:focus-visible,
+.tcc-baseline select:focus-visible,
+.tcc-baseline input:focus-visible {
+  outline: 2px solid #89D2DD;
+  outline-offset: 2px;
+}
+.tcc-baseline section[style*="#FFFFFF"] button:focus-visible,
+.tcc-baseline .bg-white button:focus-visible,
+.tcc-baseline .bg-white a:focus-visible {
+  outline-color: #117C92;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tcc-baseline *,
+  .tcc-baseline *::before,
+  .tcc-baseline *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

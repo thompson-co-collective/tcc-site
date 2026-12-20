@@ -1,5 +1,23 @@
+import type React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+
+type PrimaryLinkProps = React.ComponentProps<"a"> & { to: string; isHash: boolean };
+
+function PrimaryLink({ to, isHash, children, ...rest }: PrimaryLinkProps) {
+  if (isHash) {
+    return (
+      <a href={to} {...rest}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link to={to} {...(rest as Omit<PrimaryLinkProps, "to" | "isHash">)}>
+      {children}
+    </Link>
+  );
+}
 
 interface CtaPairProps {
   /** "light" = white primary button (for dark backgrounds); "dark" = teal primary button (for light backgrounds) */
@@ -10,12 +28,16 @@ interface CtaPairProps {
   cta2Label?: string;
   cta1To?: string;
   cta2To?: string;
+  /** Where the pair sits, for analytics (e.g. "hero", "page_end"). */
+  location?: string;
 }
 
 /**
  * Standard dual-CTA — used in every hero and bottom-of-page section.
- * CTA 1: "Schedule a clarity call →"  →  /contact
- * CTA 2: Label can be tailored by page; destination defaults to /scorecard.
+ * CTA 1: "Schedule a clarity call →"  →  /contact, or "#book" on pages with the booking module.
+ * CTA 2: Label can be tailored by page; destination defaults to /talent-attraction-baseline.
+ * data-cta-label values are fixed (schedule_clarity_call, get_your_baseline) so GTM triggers keep working;
+ * data-cta-destination reports the real destination.
  * CTAs use the sans-serif UI font so display typography stays reserved for headings.
  */
 export function CtaPair({
@@ -23,19 +45,22 @@ export function CtaPair({
   className = "",
   layout = "row",
   cta1Label = "Schedule a clarity call",
-  cta2Label = "Get your scorecard",
+  cta2Label = "Get your baseline",
   cta1To = "/contact",
-  cta2To = "/scorecard",
+  cta2To = "/talent-attraction-baseline",
+  location,
 }: CtaPairProps) {
   const isLight = variant === "light";
+  const isHash = cta1To.startsWith("#");
 
   return (
     <div
       className={`flex ${layout === "row" ? "flex-col sm:flex-row" : "flex-col"} gap-4 ${className}`}
     >
-      {/* CTA 1 — Primary */}
-      <Link
+      {/* CTA 1 — Primary (in-page anchor uses a plain link so the hash scroll works) */}
+      <PrimaryLink
         to={cta1To}
+        isHash={isHash}
         className="inline-flex items-center justify-center px-8 py-4 rounded transition-colors group"
         style={{
           minHeight: "56px",
@@ -53,14 +78,15 @@ export function CtaPair({
               }),
         }}
         data-cta-label="schedule_clarity_call"
-        data-cta-destination="/contact"
+        data-cta-destination={cta1To}
         data-cta-type="primary"
+        data-cta-location={location}
       >
         <span className="relative z-10 flex items-center gap-2">
           {cta1Label}
           <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
         </span>
-      </Link>
+      </PrimaryLink>
 
       {/* CTA 2 — Ghost */}
       <Link
@@ -85,8 +111,9 @@ export function CtaPair({
           transition: "all 0.2s ease",
         }}
         data-cta-label="get_your_baseline"
-        data-cta-destination="/scorecard"
+        data-cta-destination={cta2To}
         data-cta-type="secondary"
+        data-cta-location={location}
       >
         <span className="flex items-center gap-1">
           {cta2Label}
