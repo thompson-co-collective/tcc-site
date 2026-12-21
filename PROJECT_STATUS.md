@@ -63,7 +63,7 @@ MVP marketing website for Thompson & Co Collective with form-first conversion st
 - [x] Inline validation with error states
 - [x] Success state with next steps
 - [x] Success state links to Capabilities + Blog
-- [x] Calendly secondary option (text link below form)
+- [x] Direct email option (text link below form)
 - [x] "What happens next" 3-step explanation
 - [x] Privacy reassurance line
 - [x] Analytics event tracking placeholders
@@ -211,7 +211,7 @@ MVP marketing website for Thompson & Co Collective with form-first conversion st
 
 ### Conversion Goals
 - **Primary:** Form submissions on Contact page
-- **Secondary:** Calendly bookings (tracked separately)
+- **Secondary:** Direct email
 - **Tertiary:** Content engagement (blog, capabilities page views)
 
 ### Technical Goals
@@ -407,7 +407,7 @@ Primary CTA:
 - [ ] Google Analytics tracking code added
 - [ ] GTM container ID configured
 - [ ] HubSpot form endpoint configured
-- [ ] Calendly URL updated
+- [ ] Connect links verified
 - [ ] Environment variables set (if any)
 - [ ] 404 page created
 - [ ] Sitemap.xml generated
@@ -427,7 +427,7 @@ Primary CTA:
 ### Current Limitations
 1. Blog functionality is placeholder-only (needs CMS or static markdown solution)
 2. Form submission currently simulated (needs HubSpot integration)
-3. Calendly link is placeholder URL
+3. Check form delivery and email links before release
 4. Images use placeholders (need real assets)
 5. Testimonials are placeholder content
 

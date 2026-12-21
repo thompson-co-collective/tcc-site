@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BookingModule } from "../components/BookingModule";
+import { ServiceInquiry } from "../components/ServiceInquiry";
 import {
   Body,
   Eyebrow,
@@ -22,10 +22,11 @@ const DESCRIPTION =
 
 export default function EmployerBrandPage() {
   useHashScroll();
-  useJsonLd(serviceSchema("/employer-brand", "Employer Brand & EVP Consulting", DESCRIPTION, "Employer brand consulting"));
+  const structured = useJsonLd(serviceSchema("/employer-brand", "Employer Brand & EVP Consulting", DESCRIPTION, "Employer brand consulting"));
 
   return (
     <main id="main-content">
+      {structured}
       <ServiceHero
         breadcrumb="Employer Brand & Candidate Experience"
         eyebrow="Employer Brand"
@@ -129,7 +130,7 @@ export default function EmployerBrandPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <div>
             <Eyebrow>Questions</Eyebrow>
-            <H2>Before you book.</H2>
+            <H2>Before we talk.</H2>
             <HowWeWorkLine />
           </div>
           <div className="lg:col-span-2">
@@ -145,11 +146,11 @@ export default function EmployerBrandPage() {
                 },
                 {
                   q: "How long does EVP work take?",
-                  a: "It depends on how much research already exists and how many audiences you hire for. We scope it after the diagnostic or the clarity call, with milestones stated up front.",
+                  a: "It depends on how much research already exists and how many audiences you hire for. We scope it after the diagnostic or our first conversation, with milestones stated up front.",
                 },
                 {
                   q: "What does the first step cost?",
-                  a: "The clarity call is free. The Attraction Diagnostic is a fixed-scope paid engagement, priced once we understand your role families and access.",
+                  a: "The first conversation is free. The Attraction Diagnostic is a fixed-scope paid engagement, priced once we understand your role families and access.",
                 },
               ]}
             />
@@ -167,9 +168,9 @@ export default function EmployerBrandPage() {
         </div>
       </Section>
 
-      <BookingModule
+      <ServiceInquiry
         servicePage="/employer-brand"
-        intro="Tell us what you're promising candidates and where you suspect it doesn't hold. We'll use the call to decide whether a diagnostic, EVP work or nothing at all is the right next step."
+        intro="Tell us what you're promising candidates and where you suspect it doesn't hold. We’ll use that context to decide whether a diagnostic, EVP work or nothing at all is the right next step."
       />
     </main>
   );

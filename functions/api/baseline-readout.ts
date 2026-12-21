@@ -1,3 +1,4 @@
+import { companyBands } from "../../src/app/lib/crm.js";
 /**
  * POST /api/baseline-readout
  *
@@ -5,9 +6,8 @@
  * The result is recomputed here from the raw answers with the same engine and versioned
  * methodology files the page uses, so the emailed Readout can't drift from (or be altered by) the client.
  *
- * Pipeline (unchanged from the Scorecard): HubSpot form f6b76910 via the Forms API, then Resend.
- * HubSpot fields: the Scorecard's audit_score and audit_maturity_band, plus tcc_* qualification and attribution.
- * If HubSpot rejects a field, the submission retries with fewer fields, down to email only.
+ * Versioned percentage fields never write into historical scores.
+ * Only retry explicit validation failures and preserve marketing consent.
  */
 import { evaluate, MethodologyError, type BaselineResult } from "../../src/app/lib/baseline/engine";
 import {
@@ -170,7 +170,7 @@ ${phaseHtml}
 <div style="background:#EAF4F6;padding:24px;margin:36px 0 0">
 <div style="font-family:Georgia,serif;font-size:19px;color:${ink};margin:0 0 8px">Your answers show where you stand. Evidence shows why.</div>
 <p style="${p}">${esc(COPY.self_report_distinction)}</p>
-<p style="margin:16px 0 0"><a href="${SITE}/contact" style="display:inline-block;background:#117C92;color:#FFFFFF;text-decoration:none;padding:12px 20px;font-size:15px;font-weight:bold">Book a 20-minute clarity call</a></p>
+<p style="margin:16px 0 0"><a href="${SITE}/contact" style="display:inline-block;background:#117C92;color:#FFFFFF;text-decoration:none;padding:12px 20px;font-size:15px;font-weight:bold">Connect</a></p>
 </div>
 
 <h2 style="${h2}">Your answers</h2>
@@ -194,7 +194,7 @@ ${answersHtml}
     ...r.phases.flatMap((ph) => [`${ph.label}: ${phaseTitle(ph)}`, ...ph.moves.map((m) => `- ${m.text}`)]),
     "",
     COPY.self_report_distinction,
-    `Book a 20-minute clarity call: ${SITE}/contact`,
+    `Connect: ${SITE}/contact`,
     "",
     "You requested this Readout at thompsoncollective.co/talent-attraction-baseline. It isn't a marketing subscription.",
   ].join("\n");
@@ -214,8 +214,8 @@ async function submitHubSpot(fieldSets: { name: string; value: string }[][], con
         submittedAt: String(Date.now()),
         fields: fields.filter((f) => f.value !== "").map((f) => ({ objectTypeId: "0-1", ...f })),
         context,
-        // Consent travels with the first (fullest) attempt only, so a form without GDPR options still saves the lead.
-        ...(legal && fieldSets.indexOf(fields) === 0 ? { legalConsentOptions: legal } : {}),
+        // Keep consent intact on a mapping retry.
+        ...(legal ? { legalConsentOptions: legal } : {}),
       }),
     });
     if (res.ok) return { ok: true, level: fieldSets.indexOf(fields) };
@@ -224,7 +224,7 @@ async function submitHubSpot(fieldSets: { name: string; value: string }[][], con
     try {
       const data = (await res.json()) as { errors?: { errorType?: string; message?: string }[] };
       console.warn("HubSpot rejected Baseline fields, retrying with fewer", {
-        errors: (data.errors || []).map((e) => ({ errorType: e.errorType || null, message: String(e.message || "").slice(0, 160) })),
+        errors: (data.errors || []).map((e) => ({ errorType: e.errorType || null })),
       });
     } catch {
       /* ignore */
@@ -241,7 +241,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       return json({ error: "Unsupported request format." }, 415);
     }
     const body = (await request.json()) as Record<string, unknown>;
-    if (clean(body.website)) return json({ ok: true }); // honeypot
+    if (clean(body.website)) return json({ ok: false }); // honeypot
 
     const email = clean(body.email, 254).toLowerCase();
     const role = clean(body.role, 60);
@@ -263,28 +263,20 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       throw err;
     }
 
-    const attribution = (body.attribution || {}) as { gclid?: string; campaign_id?: string; ad_id?: string; utms?: Record<string, string> };
+    const optional = body.optionalTracking === true;
+    const attribution = (optional && body.attribution || {}) as { gclid?: string; campaign_id?: string; ad_id?: string; utms?: Record<string, string> };
     const utms = attribution.utms || {};
     const context: Record<string, string> = { pageName: "Talent Attraction Baseline – Thompson & Co Collective", pageUri: PAGE_URL };
     const hutk = getCookie(request, "hubspotutk");
     const ip = request.headers.get("CF-Connecting-IP") || "";
-    if (hutk) context.hutk = hutk;
-    if (ip) context.ipAddress = ip;
+    if (optional && hutk) context.hutk = hutk;
+    if (optional && ip) context.ipAddress = ip;
 
-    // Existing HubSpot fields from the Scorecard, so reporting and workflows keep working.
-    // audit_score now holds the Alignment Score (0–100%). audit_maturity_band keeps its internal values,
-    // mapped by stage position: nascent = Fragmented, developing = Forming, aligned = Aligned, optimized = Compounding.
-    const BAND_TO_AUDIT: Record<string, string> = { fragmented: "nascent", forming: "developing", aligned: "aligned", compounding: "optimized" };
-    const base = [{ name: "email", value: email }];
-    const audit = [
-      ...base,
-      { name: "audit_score", value: String(pct(result.score_pct)) },
-      { name: "audit_maturity_band", value: result.band_shown ? BAND_TO_AUDIT[result.band_shown] : "" },
-    ];
+    if (!/^[a-zA-Z0-9_-]{1,80}$/.test(assessmentId)) return json({error:"Please reopen your profile before requesting the Readout."},400);
     const existing = [
-      ...audit,
+      { name: "email", value: email },
       { name: "tcc_role", value: role },
-      { name: "tcc_company_size", value: size },
+      { name: "tcc_company_size", value: companyBands.get(size)! },
       { name: "tcc_google_click_id", value: clean(attribution.gclid) },
       { name: "tcc_campaign_id", value: clean(attribution.campaign_id) },
       { name: "tcc_ad_id", value: clean(attribution.ad_id) },
@@ -294,18 +286,24 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     ];
     // Permission to contact: only an explicit, unticked-by-default checkbox records consent.
     const consented = body.contact_consent === true;
-    const withConsent = consented ? [...existing, { name: "hs_legal_basis", value: "Freely given consent from contact" }] : existing;
-
-    const hs = await submitHubSpot([withConsent, existing, audit, base], context, consented ? consentOptions(env) : null);
+    const current = [
+      ...existing,
+      {name: "tcc_baseline_score_pct", value: String(pct(result.score_pct))},
+      {name: "tcc_baseline_version", value: String(result.methodology_version)},
+      {name: "tcc_baseline_assessment_id", value: assessmentId},
+      {name: "tcc_baseline_band", value: result.band_shown || "not_classified"},
+    ];
+    const hs = await submitHubSpot([current, existing], context, consented ? consentOptions(env) : null);
     if (!hs.ok) {
       console.error("HubSpot Baseline submission failed", { status: hs.status });
       return json({ error: "Your Readout request could not be saved." }, 502);
     }
-    console.log("HubSpot Baseline submission accepted", { fieldLevel: ["consent", "tcc", "audit", "email_only"][hs.level ?? 0], consented });
+    const mappingStatus = hs.level === 0 ? "full" : "qualification_only";
+    if (hs.level) console.error("Baseline mapping incomplete", {mappingStatus});
 
     if (!env.RESEND_API_KEY) {
       console.error("Readout delivery unavailable: RESEND_API_KEY missing");
-      return json({ error: "Your request was saved, but your Readout could not be sent." }, 503);
+      return json({ saved: true, mappingStatus, error: "Your request was saved, but your Readout could not be sent." }, 503);
     }
     const content = readoutEmail(result);
     const mail = await fetch("https://api.resend.com/emails", {
@@ -322,9 +320,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     });
     if (!mail.ok) {
       console.error("Readout email failed", { status: mail.status });
-      return json({ error: "Your request was saved, but your Readout could not be sent." }, 502);
+      return json({ saved: true, mappingStatus, error: "Your request was saved, but your Readout could not be sent." }, 502);
     }
-    return json({ ok: true, emailSent: true });
+    return json({ ok: true, emailSent: true, mappingStatus });
   } catch (error) {
     console.error("Baseline Readout handler failed", { message: error instanceof Error ? error.message : "unknown" });
     return json({ error: "Your Readout could not be sent." }, 500);

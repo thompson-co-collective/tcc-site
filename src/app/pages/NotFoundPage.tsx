@@ -1,3 +1,4 @@
+import { ConnectLink } from "../components/SiteDialogs";
 import { Link } from "react-router-dom";
 
 export default function NotFoundPage() {
@@ -18,9 +19,11 @@ export default function NotFoundPage() {
           <Link to="/capabilities" className="px-6 py-3 rounded border border-gray-300 text-[#0A1220]">
             Capabilities
           </Link>
-          <Link to="/contact" className="px-6 py-3 rounded border border-gray-300 text-[#0A1220]">
-            Contact
-          </Link>
+          <Link to="/insights" className="px-6 py-3 rounded border border-gray-300">Insights</Link>
+          <Link to="/talent-attraction-baseline" className="px-6 py-3 rounded border border-gray-300">Talent Attraction Baseline</Link>
+          <ConnectLink placement="not_found" className="px-6 py-3 rounded border border-gray-300 text-[#0A1220]">
+            Connect
+          </ConnectLink>
         </div>
       </section>
     </main>

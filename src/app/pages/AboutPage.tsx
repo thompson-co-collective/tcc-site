@@ -1,54 +1,22 @@
+import { founderBio, founder } from "../lib/founder";
+import { trackEvent } from "../lib/analytics";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { CtaPair } from "../components/CtaPair";
-import ampersandWhite from "../../assets/ampersand-white.png";
+const ampersandWhite = "/assets/home-v2/ampersand-white.webp";
 
 export default function AboutPage() {
   useEffect(() => {
-    const structuredData = {
-      "@context": "https://schema.org",
-      "@type": "AboutPage",
-      "name": "About Thompson & Co Collective",
-      "description": "Thompson & Co Collective is a boutique collective of senior practitioners - assembled around your problem, embedded in the work, and accountable to outcomes long after strategy ships.",
-      "url": "https://thompsoncollective.co/about",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Thompson & Co Collective",
-        "url": "https://thompsoncollective.co",
-        "founder": {
-          "@type": "Person",
-          "name": "Candice Thompson",
-          "jobTitle": "Founder & Principal Consultant",
-          "description": "Nearly two decades of enterprise recruitment marketing and employer brand leadership, including $15M+ in annual media oversight at Fortune 50 and Fortune 500 organizations."
-        },
-        "knowsAbout": [
-          "Employer brand strategy",
-          "Recruitment marketing governance",
-          "Candidate experience design",
-          "Employee value proposition development",
-          "Talent attraction analytics",
-          "AI visibility for employer brand"
-        ]
-      }
-    };
-
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.text = JSON.stringify(structuredData);
-    document.head.appendChild(script);
-
     const startTime = Date.now();
     return () => {
-      document.head.removeChild(script);
+
       const timeOnPage = Math.floor((Date.now() - startTime) / 1000);
-      if (typeof window !== "undefined" && (window as any).gtag) {
-        (window as any).gtag("event", "time_on_page", {
+      trackEvent("time_on_page", {
           event_category: "engagement",
           event_label: `${timeOnPage}s`,
           page_name: "about",
         });
-      }
     };
   }, []);
 
@@ -115,7 +83,7 @@ export default function AboutPage() {
                 fontWeight: 700,
                 letterSpacing: "0.16em",
                 textTransform: "uppercase",
-                color: "#117C92",
+                color: "#8CDEED",
               }}
             >
               ABOUT
@@ -141,7 +109,7 @@ export default function AboutPage() {
               fontFamily: "var(--font-serif)",
             }}
           >
-            Built different.<br />On purpose.
+            Built different. <br />On purpose.
           </h1>
 
           {/* Subhead */}
@@ -207,7 +175,7 @@ export default function AboutPage() {
                 fontWeight: 700,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "#117C92",
+                color: "#0E5A6A",
               }}
             >
               WHAT WE ACTUALLY DO
@@ -229,7 +197,7 @@ export default function AboutPage() {
                 fontSize: "0.9375rem",
                 lineHeight: 1.7,
                 fontFamily: "var(--font-sans)",
-                color: "#6B7280",
+                color: "#4B5563",
               }}
             >
               No framing. Just facts.
@@ -284,7 +252,7 @@ export default function AboutPage() {
                       fontWeight: 700,
                       letterSpacing: "0.14em",
                       textTransform: "uppercase",
-                      color: "#117C92",
+                      color: "#0E5A6A",
                       margin: 0,
                     }}
                   >
@@ -328,7 +296,7 @@ export default function AboutPage() {
                   fontWeight: 700,
                   letterSpacing: "0.14em",
                   textTransform: "uppercase",
-                  color: "#117C92",
+                  color: "#0E5A6A",
                 }}
               >
                 THE CONTEXT
@@ -346,38 +314,7 @@ export default function AboutPage() {
                 The gap is structural now.
               </h2>
 
-              {/* Pull stat */}
-              <div
-                className="mt-10 pt-8"
-                style={{
-                  borderTop: "1px solid #E5E7EB",
-                }}
-              >
-                <p
-                  style={{
-                    fontSize: "clamp(2.5rem, 5vw, 3.5rem)",
-                    fontFamily: "var(--font-serif)",
-                    fontWeight: 600,
-                    color: "#117C92",
-                    lineHeight: 1,
-                    letterSpacing: "-0.03em",
-                  }}
-                >
-                  3×
-                </p>
-                <p
-                  className="mt-2"
-                  style={{
-                    fontSize: "0.875rem",
-                    lineHeight: 1.6,
-                    fontFamily: "var(--font-sans)",
-                    color: "#6B7280",
-                    maxWidth: "220px",
-                  }}
-                >
-                  More channels for a candidate to encounter your brand — before a recruiter enters the conversation.
-                </p>
-              </div>
+              <p className="mt-6 text-lg text-[#0E5A6A]">What does a candidate learn about the job before speaking with a recruiter?</p>
             </div>
 
             {/* Right: body copy col */}
@@ -507,7 +444,7 @@ export default function AboutPage() {
                   fontWeight: 700,
                   letterSpacing: "0.14em",
                   textTransform: "uppercase",
-                  color: "#117C92",
+                  color: "#0E5A6A",
                 }}
               >
                 OUR PURPOSE
@@ -612,7 +549,7 @@ export default function AboutPage() {
                   fontWeight: 700,
                   letterSpacing: "0.14em",
                   textTransform: "uppercase",
-                  color: "#117C92",
+                  color: "#8CDEED",
                 }}
               >
                 OUR PHILOSOPHY
@@ -749,7 +686,7 @@ export default function AboutPage() {
                 fontWeight: 700,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "#117C92",
+                color: "#0E5A6A",
               }}
             >
               HOW WE'RE STRUCTURED
@@ -772,7 +709,7 @@ export default function AboutPage() {
                 fontSize: "1.0625rem",
                 lineHeight: 1.7,
                 fontFamily: "var(--font-sans)",
-                color: "#6B7280",
+                color: "#4B5563",
                 maxWidth: "600px",
               }}
             >
@@ -848,7 +785,7 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-center gap-2 pt-6 border-t border-gray-100">
             <Link
               to="/capabilities"
-              className="inline-flex items-center gap-1 text-[#0E5A6A] hover:text-[#117C92] transition-colors"
+              className="inline-flex items-center gap-1 text-[#0E5A6A] hover:text-[#0E5A6A] transition-colors"
               style={{ fontFamily: "var(--font-serif)", fontSize: "0.9375rem", textDecoration: "none" }}
             >
               See our capabilities
@@ -857,7 +794,7 @@ export default function AboutPage() {
             <span style={{ color: "#D1D5DB", margin: "0 4px" }}>·</span>
             <Link
               to="/our-approach"
-              className="inline-flex items-center gap-1 text-[#0E5A6A] hover:text-[#117C92] transition-colors"
+              className="inline-flex items-center gap-1 text-[#0E5A6A] hover:text-[#0E5A6A] transition-colors"
               style={{ fontFamily: "var(--font-serif)", fontSize: "0.9375rem", textDecoration: "none" }}
             >
               Read the full methodology
@@ -869,7 +806,7 @@ export default function AboutPage() {
 
       {/* ─── SECTION 7 — LEADERSHIP / CANDICE ───────────────────────────── */}
       <section
-        aria-label="About our founder, Candice Thompson"
+        id="founder" aria-label="About our founder, Candice Thompson"
         className="py-24 md:py-32"
         style={{ background: "#F4F6F7" }}
       >
@@ -885,7 +822,7 @@ export default function AboutPage() {
                   fontWeight: 700,
                   letterSpacing: "0.14em",
                   textTransform: "uppercase",
-                  color: "#117C92",
+                  color: "#0E5A6A",
                 }}
               >
                 FOUNDED BY
@@ -905,12 +842,12 @@ export default function AboutPage() {
                 Leadership, not a personality brand.
               </h2>
 
+              <img src={founder.portrait} alt="Candice Thompson, founder of Thompson & Co Collective" width="720" height="896" loading="lazy" className="w-52 max-w-full mb-6 rounded" />
               <div className="space-y-5">
                 {[
-                  "Candice Thompson has worked every side of this industry — inside enterprise organizations as an embedded leader, on the agency side driving strategy and media governance for Fortune 50 clients, and as a vendor partner navigating the complex ecosystem of platforms, technology, and competing priorities that define modern talent acquisition.",
-                  "That breadth is deliberate. Understanding how decisions look from the client seat, the agency seat, and the vendor seat is what makes the work at Thompson & Co different. There are no blind spots about where accountability lives — or where it tends to disappear.",
-                  "She built Thompson & Co Collective because the firm she needed didn't exist. One where the standard isn't negotiated down. Where senior strategy means senior involvement — not a senior name on a junior team's work. Where accountability doesn't end at the strategy deck.",
-                  "The collective model exists because the problem demanded it. Not every engagement needs the same bench. But every engagement needs the right one — assembled around the actual problem, embedded in the work, and honest about what it finds.",
+                  founderBio,
+                  "She led the work to connect recruitment media spend to hires, coordinating requirements, sequencing and validation across the agency and two client organizations. The team rebuilt roughly 70,000 rows of requisition-level reporting across 25 fields.",
+                  "Candice founded Thompson & Co Collective so hiring teams could work directly with the senior practitioners responsible for their decisions, from the first review through implementation and handoff.",
                 ].map((para, i) => (
                   <p
                     key={i}
@@ -950,7 +887,7 @@ export default function AboutPage() {
                     fontWeight: 700,
                     letterSpacing: "0.14em",
                     textTransform: "uppercase",
-                    color: "#117C92",
+                    color: "#0E5A6A",
                   }}
                 >
                   WHERE THE WORK HAS LIVED
@@ -974,7 +911,7 @@ export default function AboutPage() {
                     >
                       <span
                         style={{
-                          color: "#117C92",
+                          color: "#0E5A6A",
                           flexShrink: 0,
                           fontFamily: "var(--font-sans)",
                           fontSize: "0.875rem",
@@ -1034,7 +971,7 @@ export default function AboutPage() {
                 fontWeight: 700,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "#117C92",
+                color: "#0E5A6A",
               }}
             >
               HOW WE SHOW UP

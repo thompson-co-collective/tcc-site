@@ -1,43 +1,9 @@
-import { useEffect } from "react";
+
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { CtaPair } from "../../components/CtaPair";
+
 
 export default function OptimizingForAISearch() {
-  useEffect(() => {
-    // Add Article Schema
-    const articleSchema = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Optimizing for AI Search: Answer Engine Optimization",
-      "description": "Google's AI answers are changing how candidates find employers. Here's how to optimize your employer brand content for AI search engines and featured snippets.",
-      "author": {
-        "@type": "Person",
-        "name": "Candice Thompson"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Thompson & Co Collective",
-        "url": "https://thompsoncollective.co"
-      },
-      "datePublished": "2024-04-02",
-      "url": "https://thompsoncollective.co/insights/ai-search-optimization"
-    };
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(articleSchema);
-    script.id = 'article-schema';
-    document.head.appendChild(script);
-
-    return () => {
-      const existingScript = document.getElementById('article-schema');
-      if (existingScript) {
-        document.head.removeChild(existingScript);
-      }
-    };
-  }, []);
-
   return (
     <main id="main-content" className="pt-24 pb-20">
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -69,7 +35,7 @@ export default function OptimizingForAISearch() {
             Google's AI answers are changing how candidates find employers. Here's how to optimize your employer brand content for AI search engines and featured snippets.
           </p>
           <div className="mt-6 text-sm text-gray-500">
-            By Candice Thompson • April 2, 2024
+            By Candice Thompson
           </div>
         </header>
 
@@ -195,7 +161,7 @@ export default function OptimizingForAISearch() {
 
         {/* CTA */}
         <div className="mt-16">
-          <CtaPair />
+          <p className="mt-10 mb-6"><a className="underline text-[#0E5A6A] font-semibold" href="/technology-analytics">Explore recruitment technology and analytics →</a></p>
         </div>
       </article>
     </main>

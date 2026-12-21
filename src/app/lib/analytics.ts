@@ -10,12 +10,5 @@ declare global {
 export function trackEvent(eventName: string, params?: EventParams) {
   if (typeof window === "undefined") return;
 
-  if (typeof window.gtag === "function") {
-    window.gtag("event", eventName, params);
-    return;
-  }
-
-  if (Array.isArray(window.dataLayer)) {
-    window.dataLayer.push({ event: eventName, ...params });
-  }
+  (window.dataLayer ||= []).push({ event: eventName, ...params });
 }

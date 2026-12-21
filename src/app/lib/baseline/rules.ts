@@ -46,6 +46,7 @@ export function explanationText(r: BaselineResult): string | null {
     return fill(E.unverified, { Score: score, N: r.not_sure_count });
   }
   if (first.type === "unverified") return fill(E.unverified, { Score: score, N: first.count });
+  if (!("question" in first)) return null;
   return fill(E[`gate_${first.cause}`], { Score: score, "gate capability": question(first.question).gate_capability || "" });
 }
 

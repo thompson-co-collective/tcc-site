@@ -42,7 +42,7 @@
 | Route | Component | CMS Models | Key Events | API Endpoints |
 |-------|-----------|------------|------------|---------------|
 | `/` | HomePage | `globalCta`, `faqItem` | `page_view`, `cta_primary_click`, `market_reality_cta_click`, `faq_question_opened` | None |
-| `/audit` | TalentAudit | None (locked in code) | `audit_started`, `audit_question_answered`, `audit_completed`, `audit_email_captured`, `calendly_clicked` | `/api/audit-email` |
+| `/audit` | TalentAudit | None (locked in code) | `audit_started`, `audit_question_answered`, `audit_completed`, `audit_email_captured` | `/api/audit-email` |
 | `/capabilities` | CapabilitiesPage | None (MVP locked) | `page_view`, `time_on_page`, `early_cta_click`, `crosslink_clicked`, `cta_primary_click` | None |
 | `/our-approach` | OurApproachPage | None (MVP locked) | `page_view`, `time_on_page`, `early_cta_click`, `cta_primary_click` | None |
 | `/contact` | ContactPage | None | `page_view`, `contact_form_started`, `contact_form_submitted` | `/api/contact` |
@@ -280,7 +280,7 @@ html {
           }
         }
       ],
-      "defaultValue": "Schedule a clarity call"
+      "defaultValue": "Connect"
     },
     {
       "id": "primaryCtaUrl",
@@ -550,8 +550,6 @@ For portability to other headless CMS platforms (Sanity, Strapi, etc.):
 | `audit_question_answered` | N/A (new) | Engagement | `question_index`, `answer_value` | /audit question interaction | Track audit progress |
 | `audit_completed` | `talent_maturity_audit_submitted` | Conversion | `audit_score`, `maturity_band`, `page_path` | /audit results screen | Track audit completion |
 | `audit_email_captured` | `audit_email_capture` | Conversion | `audit_score`, `maturity_band`, `page_path` | /audit email form submission | Track email capture |
-| `calendly_clicked` | `calendly_click` | Conversion | `cta_location`, `page_path`, `audit_score?`, `maturity_band?` | Calendly CTAs | Track calendar booking intent |
-| `calendly_scheduled` | N/A (Phase 2) | Conversion | `event_type`, `page_path` | Calendly confirmation webhook | Track confirmed bookings |
 | `contact_form_started` | N/A (new) | Conversion | `page_path` | /contact form first input focus | Track form engagement |
 | `contact_form_submitted` | N/A (console.log only) | Conversion | `page_path`, `form_fields`, `utm_*` | /contact form successful submission | Track contact form conversions |
 | `footer_link_clicked` | N/A (new) | Navigation | `link_text`, `destination_url` | GlobalFooter links | Track footer navigation |
@@ -922,7 +920,7 @@ Your Next Steps:
 [3 actionable priorities from results page]
 
 Want to discuss your results?
-[CTA Button: Schedule a 30-minute clarity call]
+[CTA Button: Connect]
 
 — Thompson & Co Collective
 ```
@@ -1174,7 +1172,7 @@ Want to discuss your results?
 
 1. **Landing Stage:** Hero + executive framing
 2. **Questions Stage:** 13 questions with segmented controls (0/1/2 scoring)
-3. **Results Stage:** Score + band + meaning + 3 priorities + optional email capture + Calendly CTA
+3. **Results Stage:** Score + band + meaning + 3 priorities + optional email capture + Connect CTA
 
 #### localStorage Keys
 
@@ -1198,7 +1196,6 @@ Want to discuss your results?
 | `audit_question_answered` | User selects an answer | `question_index`, `answer_value` |
 | `audit_completed` | User submits all 13 answers | `audit_score`, `maturity_band`, `page_path` |
 | `audit_email_captured` | User submits email on results page | `audit_score`, `maturity_band`, `email` |
-| `calendly_clicked` | User clicks Calendly CTA on results | `page_path`, `audit_score`, `maturity_band` |
 
 #### Interactions & Behavior
 
@@ -1652,7 +1649,7 @@ Once MVP proves stable and content editing needs emerge, expand CMS coverage:
 - [ ] Results priorities match band
 - [ ] Email form validates correctly
 - [ ] Email submission sends to HubSpot
-- [ ] Calendly link functional
+- [ ] Connect dialog and form link functional
 - [ ] All audit events tracked
 
 #### ContactPage (`/contact`)

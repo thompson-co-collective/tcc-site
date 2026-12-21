@@ -1,3 +1,5 @@
+import { optionalTracking } from "../lib/leadCapture";
+import { ConnectLink } from "../components/SiteDialogs";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Lock, RotateCcw } from "lucide-react";
@@ -78,6 +80,14 @@ function clear() {
     /* ignore */
   }
 }
+function markOnce(action:string,id:string) {
+  const key = "tcc_baseline_last_" + action;
+  try {
+    if (localStorage.getItem(key) === id) return false;
+    localStorage.setItem(key, id);
+  } catch { /* A ref still guards one page lifecycle. */ }
+  return true;
+}
 function newId() {
   try {
     return crypto.randomUUID();
@@ -101,7 +111,7 @@ export default function BaselinePage() {
   const [saved, setSaved] = useState<Saved | null>(null);
   const startedRef = useRef(false);
 
-  useJsonLd([
+  const structured = useJsonLd([
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -110,7 +120,7 @@ export default function BaselinePage() {
       description: DESCRIPTION,
       isPartOf: { "@type": "WebSite", name: "Thompson & Co Collective", url: SITE_URL },
       about: ["Talent attraction", "Employer brand", "Recruitment marketing", "Candidate experience"],
-      publisher: { "@type": "ProfessionalService", name: "Thompson & Co Collective", url: SITE_URL },
+      publisher: { "@id": SITE_URL + "/#organization", "@type": "ProfessionalService", name: "Thompson & Co Collective", url: SITE_URL },
     },
   ]);
 
@@ -179,6 +189,7 @@ export default function BaselinePage() {
   useEffect(() => {
     if (!result || trackedRef.current === assessmentId) return;
     trackedRef.current = assessmentId;
+    if (!assessmentId || !markOnce("completed", assessmentId)) return;
     const d = result.dimensions;
     trackEvent("audit_completed", {
       assessment_id: assessmentId,
@@ -200,6 +211,7 @@ export default function BaselinePage() {
 
   return (
     <main id="main-content" className="tcc-baseline">
+      {structured}
       {stage === "intro" && <Intro onStart={() => begin()} saved={saved} onResume={() => saved && begin(saved)} />}
       {stage === "assessment" && (
         <Assessment
@@ -245,19 +257,16 @@ function StartButton({ onClick, location, children = "Get your baseline", light 
   );
 }
 
-function ClarityLink({ light = true, location }: { light?: boolean; location: string }) {
+function BaselineConnect({ light = true, location }: { light?: boolean; location: string }) {
   return (
-    <Link
-      to="/contact"
-      data-cta-label="schedule_clarity_call"
-      data-cta-destination="/contact"
+    <ConnectLink placement={location}
       data-cta-type="secondary"
-      onClick={() => trackEvent("cta_click", { cta_label: "schedule_clarity_call", cta_location: location, page: PAGE })}
+      onClick={() => trackEvent("cta_click", { cta_label: "lets_connect", cta_location: location, page: PAGE })}
       className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-md border transition-colors whitespace-nowrap"
       style={{ ...sans, fontSize: "1rem", fontWeight: 600, borderColor: light ? "rgba(255,255,255,0.45)" : TEAL, color: light ? "#FFFFFF" : TEAL }}
     >
-      Book a 20-minute clarity call
-    </Link>
+      Connect
+    </ConnectLink>
   );
 }
 
@@ -287,7 +296,7 @@ function Intro({ onStart, saved, onResume }: { onStart: () => void; saved: Saved
             )}
             <div className="flex flex-col sm:flex-row gap-4" id="start">
               <StartButton onClick={onStart} location="hero" />
-              <ClarityLink location="hero" />
+              <BaselineConnect location="hero" />
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-white/70" style={{ ...sans, fontSize: "0.875rem" }}>
               {["15 questions, five dimensions", "Your profile on screen, no email needed", "Answers stay in your browser"].map((t) => (
@@ -389,7 +398,7 @@ function Intro({ onStart, saved, onResume }: { onStart: () => void; saved: Saved
               {[
                 ["Alignment Profile", "Free, on screen", "Your score, stage, dimension profile, patterns and first 30 days."],
                 ["Alignment Readout", "Free, by email", "All three phases of the 90-day plan, with why each move matters and what good looks like."],
-                ["Clarity call", "20 minutes", "Where to intervene first, with a senior practitioner."],
+                ["First conversation", "Free", "Where to intervene first, with a senior practitioner."],
                 ["Attraction Diagnostic", "Paid, 2–3 weeks", "What is actually happening, tested against evidence, and what needs to change."],
               ].map(([name, cost, text], i) => (
                 <li key={name} className="bg-white p-5 flex gap-4">
@@ -419,7 +428,7 @@ function Intro({ onStart, saved, onResume }: { onStart: () => void; saved: Saved
           </Body>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <StartButton onClick={onStart} location="page_end" />
-            <ClarityLink location="page_end" />
+            <BaselineConnect location="page_end" />
           </div>
           <p className="mt-8 text-white/60" style={{ ...sans, fontSize: "0.8125rem" }}>
             Methodology v{METHODOLOGY_VERSION}. No benchmarks against other employers are shown until there is enough data to support them.
@@ -789,7 +798,7 @@ function Results({ result, assessmentId, onRestart, onEdit }: { result: Baseline
             <H2>Your answers show where you stand. Evidence shows why.</H2>
             <Body className="mb-8">{COPY.self_report_distinction}</Body>
             <div className="flex flex-col sm:flex-row gap-4">
-              <ClarityLink light={false} location="results" />
+              <BaselineConnect light={false} location="results" />
               <Link
                 to="/attraction-diagnostic"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-md"
@@ -853,7 +862,7 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (status === "sending") return;
+    if (website || status === "sending") return;
     setStatus("sending");
     setError("");
     try {
@@ -861,7 +870,7 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
       const res = await fetch("/api/baseline-readout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify({ optionalTracking: optionalTracking(),
           email,
           role,
           company_size: size,
@@ -874,9 +883,9 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error((data && data.error) || `status ${res.status}`);
-      setStatus("sent");
-      trackEvent("audit_email_captured", {
+      if ((data.saved || (res.ok && data.ok)) && markOnce("identified", assessmentId)) trackEvent("audit_email_captured", {
+        mapping_status: data.mappingStatus,
+        delivery: data.emailSent ? "sent" : "pending",
         assessment_id: assessmentId,
         methodology_version: result.methodology_version,
         alignment_score: pct(result.score_pct),
@@ -885,10 +894,12 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
         contact_consent: consent ? "yes" : "no",
         page: PAGE,
       });
+      if (!res.ok || !data.emailSent) throw new Error(data.error || "Readout delivery failed");
+      setStatus("sent");
     } catch (err) {
       setStatus("error");
-      setError("We couldn't send your Readout just now. Please try again, or book a clarity call and we'll walk you through it.");
-      trackEvent("audit_email_capture_failed", { page: PAGE, reason: err instanceof Error ? err.message.slice(0, 80) : "unknown" });
+      setError("We couldn't send your Readout just now. Please try again, or contact us and we'll walk you through it.");
+      trackEvent("audit_email_capture_failed", { page: PAGE, reason: "request_failed" });
     }
   };
 

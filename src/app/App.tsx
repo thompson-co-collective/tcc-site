@@ -4,8 +4,6 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "r
 import { HelmetProvider } from "react-helmet-async";
 import { GlobalHeader } from "./components/GlobalHeader";
 import { GlobalFooter } from "./components/GlobalFooter";
-import { ExitIntentPopup } from "./components/ExitIntentPopup";
-import { FloatingCTA } from "./components/FloatingCTA";
 import { PageViewTracker } from "./components/PageViewTracker";
 import { RouteMetaManager } from "./components/RouteMetaManager";
 import HomePage from "./pages/HomePage";
@@ -54,12 +52,16 @@ function ScrollToTop() {
       window.scrollTo(0, 0);
       return;
     }
-    const id = decodeURIComponent(hash.slice(1));
+    let id = hash === "#book" ? "inquiry" : hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { return; }
     let tries = 0;
     let timer: ReturnType<typeof setTimeout>;
     const seek = () => {
       const el = document.getElementById(id);
       if (el) {
+        const focus = el.querySelector<HTMLElement>("h1, h2") || el;
+        if (!focus.hasAttribute("tabindex")) focus.tabIndex = -1;
+        focus.focus({ preventScroll: true });
         window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: "auto" });
       } else if (tries++ < 40) {
         timer = setTimeout(seek, 50);
@@ -102,18 +104,20 @@ function PageLoader() {
 }
 
 export function AppContent() {
-  // The homepage uses the site header and footer; it keeps its own conversion controls instead of the popup and floating button.
   const isHome = useLocation().pathname === "/";
   return (
     <HelmetProvider>
-      <div className="min-h-screen bg-white">
+      <div id="top" className="min-h-screen bg-white">
         <SkipLink />
         <ScrollToTop />
         <ClickIdPersistence />
         <RouteMetaManager />
         <PageViewTracker />
 
-        <GlobalHeader />
+        <>
+          <div className={`tcc-home site-header${isHome ? " site-header-home" : ""}`}>
+            <GlobalHeader />
+          </div>
 
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -127,6 +131,7 @@ export function AppContent() {
             <Route path="/our-approach" element={<OurApproachPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/talent-attraction-baseline" element={<BaselinePage />} />
+            <Route path="/talent-attraction-scorecard" element={<LegacyScorecardRedirect />} />
             <Route path="/scorecard" element={<LegacyScorecardRedirect />} />
             <Route path="/baseline" element={<LegacyScorecardRedirect />} />
 
@@ -174,13 +179,10 @@ export function AppContent() {
           </Routes>
         </Suspense>
 
-        <GlobalFooter />
-        {!isHome && (
-          <>
-            <ExitIntentPopup />
-            <FloatingCTA />
-          </>
-        )}
+          <div className="tcc-home site-footer"><GlobalFooter /></div>
+        </>
+
+
       </div>
     </HelmetProvider>
   );

@@ -48,7 +48,7 @@ export default function TermsPage() {
               fontWeight: 600,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              color: '#117C92',
+              color: '#0E5A6A',
             }}
           >
             Terms of Use
@@ -122,7 +122,7 @@ export default function TermsPage() {
               These terms are written to be clear and direct. If anything here is unclear, email us at{' '}
               <a 
                 href="mailto:hello@thompsoncollective.co"
-                className="text-[#117C92] hover:underline"
+                className="text-[#0E5A6A] underline"
               >
                 hello@thompsoncollective.co
               </a>{' '}
@@ -159,8 +159,31 @@ export default function TermsPage() {
         </div>
       </section>
 
+      <nav aria-label="Terms sections" className="max-w-4xl mx-auto px-6 py-8 text-[#0E5A6A]">
+        <h2 className="text-xl mb-6">Jump to a section</h2>
+        <ul className="grid sm:grid-cols-2 gap-4">
+          <li><a className="underline" href="#term-1">1. Who We Are</a></li>
+          <li><a className="underline" href="#term-2">2. Acceptance of Terms</a></li>
+          <li><a className="underline" href="#term-3">3. Permitted Use</a></li>
+          <li><a className="underline" href="#term-4">4. Intellectual Property</a></li>
+          <li><a className="underline" href="#term-5">5. The Talent Attraction Baseline — Important Limitations</a></li>
+          <li><a className="underline" href="#term-6">6. Site Content — Informational Purpose Only</a></li>
+          <li><a className="underline" href="#term-7">7. Third-Party Links and Resources</a></li>
+          <li><a className="underline" href="#term-8">8. Disclaimer of Warranties</a></li>
+          <li><a className="underline" href="#term-9">9. Limitation of Liability</a></li>
+          <li><a className="underline" href="#term-10">10. Indemnification</a></li>
+          <li><a className="underline" href="#term-11">11. Privacy</a></li>
+          <li><a className="underline" href="#term-12">12. Governing Law and Dispute Resolution</a></li>
+          <li><a className="underline" href="#term-13">13. California Users</a></li>
+          <li><a className="underline" href="#term-14">14. Termination of Access</a></li>
+          <li><a className="underline" href="#term-15">15. Severability</a></li>
+          <li><a className="underline" href="#term-16">16. Entire Agreement</a></li>
+          <li><a className="underline" href="#term-17">17. Changes to These Terms</a></li>
+          <li><a className="underline" href="#term-18">18. Contact</a></li>
+        </ul>
+      </nav>
       {/* Section 1: Who We Are */}
-      <section className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
+      <section id="term-1" className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -170,7 +193,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 1
@@ -204,10 +227,10 @@ export default function TermsPage() {
                 fontSize: '0.9375rem',
                 lineHeight: 1.6,
                 fontFamily: 'var(--font-sans)',
-                color: '#6B7280',
+                color: '#4B5563',
               }}
             >
-              <p><strong>Contact:</strong> <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">hello@thompsoncollective.co</a></p>
+              <p><strong>Contact:</strong> <a href="mailto:hello@thompsoncollective.co" className="text-[#0E5A6A] underline">hello@thompsoncollective.co</a></p>
               <p><strong>Website:</strong> thompsoncollective.co</p>
             </div>
           </div>
@@ -215,7 +238,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 2: Acceptance of Terms */}
-      <section className="py-12 md:py-16 bg-white">
+      <section id="term-2" className="py-12 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -225,7 +248,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 2
@@ -269,7 +292,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 3: Permitted Use */}
-      <section className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
+      <section id="term-3" className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -279,7 +302,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 3
@@ -365,7 +388,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 4: Intellectual Property */}
-      <section className="py-12 md:py-16 bg-white">
+      <section id="term-4" className="py-12 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -375,7 +398,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 4
@@ -468,7 +491,7 @@ export default function TermsPage() {
               }}
             >
               To request permission to use Site content, email{' '}
-              <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+              <a href="mailto:hello@thompsoncollective.co" className="text-[#0E5A6A] underline">
                 hello@thompsoncollective.co
               </a>{' '}
               with a description of your intended use.
@@ -478,7 +501,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 5: The Talent Attraction Baseline — Important Limitations */}
-      <section className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
+      <section id="term-5" className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -488,7 +511,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 5
@@ -585,7 +608,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 6: Site Content — Informational Purpose Only */}
-      <section className="py-12 md:py-16 bg-white">
+      <section id="term-6" className="py-12 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -595,7 +618,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 6
@@ -649,7 +672,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 7: Third-Party Links and Resources */}
-      <section className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
+      <section id="term-7" className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -659,7 +682,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 7
@@ -713,7 +736,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 8: Disclaimer of Warranties */}
-      <section className="py-12 md:py-16 bg-white">
+      <section id="term-8" className="py-12 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -723,7 +746,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 8
@@ -796,7 +819,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 9: Limitation of Liability */}
-      <section className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
+      <section id="term-9" className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -806,7 +829,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 9
@@ -879,7 +902,7 @@ export default function TermsPage() {
                 fontSize: '1rem',
                 lineHeight: 1.7,
                 fontFamily: 'var(--font-sans)',
-                color: '#6B7280',
+                color: '#4B5563',
               }}
             >
               Some jurisdictions do not allow the exclusion or limitation of certain warranties or liabilities. In such jurisdictions, our liability is limited to the maximum extent permitted by law.
@@ -889,7 +912,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 10: Indemnification */}
-      <section className="py-12 md:py-16 bg-white">
+      <section id="term-10" className="py-12 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -899,7 +922,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 10
@@ -949,7 +972,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 11: Privacy */}
-      <section className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
+      <section id="term-11" className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -959,7 +982,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 11
@@ -986,7 +1009,7 @@ export default function TermsPage() {
             }}
           >
             Your use of the Site is also governed by our Privacy Policy, available at{' '}
-            <Link to="/privacy" className="text-[#117C92] hover:underline">
+            <Link to="/privacy" className="text-[#0E5A6A] underline">
               thompsoncollective.co/privacy
             </Link>. The Privacy Policy is incorporated into these Terms by reference. By using the Site, you consent to the data practices described in the Privacy Policy.
           </p>
@@ -994,7 +1017,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 12: Governing Law and Dispute Resolution */}
-      <section className="py-12 md:py-16 bg-white">
+      <section id="term-12" className="py-12 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -1004,7 +1027,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 12
@@ -1042,7 +1065,7 @@ export default function TermsPage() {
               }}
             >
               Any dispute arising from or relating to these Terms or your use of the Site shall first be addressed through good-faith direct communication with Thompson & Co Collective at{' '}
-              <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+              <a href="mailto:hello@thompsoncollective.co" className="text-[#0E5A6A] underline">
                 hello@thompsoncollective.co
               </a>. We will work to resolve disputes informally before either party pursues formal legal action.
             </p>
@@ -1061,7 +1084,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 13: California Users */}
-      <section className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
+      <section id="term-13" className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -1071,7 +1094,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 13
@@ -1109,7 +1132,7 @@ export default function TermsPage() {
               }}
             >
               Under California Civil Code Section 1789.3, California users are entitled to the following consumer rights notice: the Site is provided by Thompson & Co Collective, Lake Norman, North Carolina. If you have a complaint regarding the Site or wish to request further information, contact us at{' '}
-              <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+              <a href="mailto:hello@thompsoncollective.co" className="text-[#0E5A6A] underline">
                 hello@thompsoncollective.co
               </a>. You may also contact the Complaint Assistance Unit of the Division of Consumer Services of the California Department of Consumer Affairs.
             </p>
@@ -1118,7 +1141,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 14: Termination of Access */}
-      <section className="py-12 md:py-16 bg-white">
+      <section id="term-14" className="py-12 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -1128,7 +1151,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 14
@@ -1172,7 +1195,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 15: Severability */}
-      <section className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
+      <section id="term-15" className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -1182,7 +1205,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 15
@@ -1214,7 +1237,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 16: Entire Agreement */}
-      <section className="py-12 md:py-16 bg-white">
+      <section id="term-16" className="py-12 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -1224,7 +1247,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 16
@@ -1268,7 +1291,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 17: Changes to These Terms */}
-      <section className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
+      <section id="term-17" className="py-12 md:py-16" style={{ backgroundColor: '#F7F9FA' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -1278,7 +1301,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 17
@@ -1322,7 +1345,7 @@ export default function TermsPage() {
       </section>
 
       {/* Section 18: Contact */}
-      <section className="py-12 md:py-16 bg-white">
+      <section id="term-18" className="py-12 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <span 
@@ -1332,7 +1355,7 @@ export default function TermsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 18
@@ -1366,12 +1389,12 @@ export default function TermsPage() {
                 fontSize: '1rem',
                 lineHeight: 1.7,
                 fontFamily: 'var(--font-sans)',
-                color: '#6B7280',
+                color: '#4B5563',
               }}
             >
               <p><strong>Thompson & Co Collective</strong></p>
               <p>Lake Norman, North Carolina</p>
-              <p><a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">hello@thompsoncollective.co</a></p>
+              <p><a href="mailto:hello@thompsoncollective.co" className="text-[#0E5A6A] underline">hello@thompsoncollective.co</a></p>
               <p>thompsoncollective.co</p>
             </div>
           </div>

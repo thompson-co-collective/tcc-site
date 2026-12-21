@@ -266,6 +266,7 @@ export default function WhatIsRecruitmentMarketing() {
 <p>For a starting assessment, <a href="/talent-attraction-baseline">get your Talent Attraction Baseline</a>. You can also explore Thompson &amp; Co Collective&#39;s <a href="/capabilities">recruitment marketing and employer brand services</a>.</p>
 
         </div>
+      <p className="mt-10 mb-6"><a className="underline text-[#0E5A6A] font-semibold" href="/recruitment-marketing">Explore recruitment marketing services →</a></p>
       </article>
     </main>
   );

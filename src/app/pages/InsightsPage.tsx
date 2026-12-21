@@ -42,15 +42,15 @@ export default function InsightsPage() {
     },
     {
       category: "TALENT STRATEGY",
-      headline: "Most Companies Are at Stage One. They Don't Know It.",
-      description: "After running the Talent Attraction Scorecard across dozens of organizations, a pattern is clear: the gap between where leadership thinks they are and where the evidence puts them is almost always wider than expected.",
+      headline: "Where Talent Attraction Plans and Practice Diverge",
+      description: "Compare what leadership believes is in place with the decisions, evidence and follow-through a hiring team can show.",
       link: "/insights/talent-maturity-gap",
       comingSoon: false,
     },
     {
       category: "TALENT STRATEGY",
       headline: "The Hidden Cost of Bad Hiring Decisions",
-      description: "Bad hires don't just cost money in salary and training. They cost time, momentum, and opportunity. Here's the full calculus of hiring mistakes and how to avoid them.",
+      description: "Estimate the cost of reopening a role using your own recruiting, coverage and training expenses.",
       link: "/insights/hidden-cost-bad-hiring",
       comingSoon: false,
     },
@@ -104,7 +104,7 @@ export default function InsightsPage() {
               fontWeight: 600,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              color: '#117C92',
+              color: '#0E5A6A',
             }}
           >
             THE COLLECTIVE POV
@@ -151,7 +151,7 @@ export default function InsightsPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: 'rgba(14,90,106,0.7)',
+                color: '#0E5A6A',
               }}
             >
               LATEST
@@ -197,7 +197,7 @@ export default function InsightsPage() {
                         fontWeight: 600,
                         letterSpacing: '0.1em',
                         textTransform: 'uppercase',
-                        color: '#117C92',
+                        color: '#0E5A6A',
                       }}
                     >
                       Coming Soon
@@ -214,7 +214,7 @@ export default function InsightsPage() {
                       fontWeight: 600,
                       letterSpacing: '0.08em',
                       textTransform: 'uppercase',
-                      color: '#117C92',
+                      color: '#0E5A6A',
                     }}
                   >
                     {card.category}
@@ -242,7 +242,7 @@ export default function InsightsPage() {
                       fontSize: '0.9375rem',
                       lineHeight: 1.6,
                       fontFamily: 'var(--font-sans)',
-                      color: '#6B7280',
+                      color: '#4B5563',
                     }}
                   >
                     {card.description}
@@ -265,14 +265,14 @@ export default function InsightsPage() {
                   ) : (
                     <Link 
                       to={card.link}
-                      className="inline-flex items-center text-[#117C92] hover:text-[#0E5A6A] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#117C92] rounded"
+                      className="inline-flex items-center text-[#0E5A6A] hover:text-[#0E5A6A] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E5A6A] rounded"
                       style={{
                         fontFamily: 'var(--font-sans)',
                         fontSize: '0.9375rem',
                         fontWeight: 600,
                       }}
                     >
-                      Read more
+                      Read {card.headline}
                       <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform duration-150" size={16} />
                     </Link>
                   )}
@@ -300,7 +300,7 @@ export default function InsightsPage() {
               fontWeight: 600,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              color: '#117C92',
+              color: '#0E5A6A',
             }}
           >
             READY TO MOVE FORWARD?

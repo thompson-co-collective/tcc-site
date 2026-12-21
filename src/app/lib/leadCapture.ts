@@ -1,13 +1,11 @@
 /**
- * Shared lead-capture configuration for the booking module.
+ * Shared lead-capture configuration for the service inquiry form.
  *
  * Values here must match functions/api/contact.js and the HubSpot property options
  * (tcc_company_size, tcc_role, tcc_project_timeline, tcc_service_interest, tcc_service_page).
  * The Talent Attraction Baseline uses the same role and company-size values.
  *
- * Calendar eligibility is deliberately separate from sales qualification:
- * every employer sees the calendar; qualification is reviewed by a person in HubSpot
- * (tcc_lead_qualification) and is never decided by this file.
+ * Sales qualification remains a manual HubSpot review.
  */
 
 export type Option = { value: string; label: string };
@@ -37,9 +35,9 @@ export const TIMELINE_OPTIONS: Option[] = [
 ];
 
 export const SERVICE_INTEREST_OPTIONS: Option[] = [
-  { value: "employer-brand", label: "Employer Brand & EVP" },
-  { value: "talent-attraction", label: "Talent Attraction & Recruitment Marketing" },
-  { value: "technology-analytics", label: "Technology & Analytics" },
+  { value: "employer-brand", label: "Employer Brand & Candidate Experience" },
+  { value: "talent-attraction", label: "Recruitment Marketing & Talent Attraction" },
+  { value: "technology-analytics", label: "Recruitment Technology & Analytics" },
   { value: "fractional-interim-project", label: "Fractional / Interim Support" },
   { value: "other-not-sure", label: "Not Sure Yet" },
 ];
@@ -49,25 +47,19 @@ export type ServicePage =
   | "/employer-brand"
   | "/recruitment-marketing"
   | "/technology-analytics"
-  | "/fractional";
+  | "/fractional" | "/contact" | "/partner" | "/attraction-diagnostic";
 
 /** The service interest a page implies, so service pages don't ask for it. */
 export const PAGE_SERVICE_INTEREST: Record<ServicePage, string | null> = {
   "/capabilities": null,
+  "/contact": null,
+  "/partner": null,
+  "/attraction-diagnostic": null,
   "/employer-brand": "employer-brand",
   "/recruitment-marketing": "talent-attraction",
   "/technology-analytics": "technology-analytics",
   "/fractional": "fractional-interim-project",
 };
-
-export const CALENDLY_URL = "https://calendly.com/thompsonco/20min";
-
-export type CalendarRoute = "calendar" | "partner";
-
-/** Who sees the calendar after submitting. Only agencies and consultants are routed elsewhere. */
-export function calendarRoute(role: string): CalendarRoute {
-  return role === "agency-consultant" ? "partner" : "calendar";
-}
 
 /** Click identifiers from the Google Ads final URL taxonomy, persisted on landing. */
 const CLICK_PARAMS = ["gclid", "campaign_id", "ad_id"] as const;
@@ -86,9 +78,14 @@ function readStoredClickIds(): Partial<Record<ClickParam, string>> {
   }
 }
 
+export function optionalTracking() {
+  try { return typeof window !== "undefined" && localStorage.getItem("tcc_optional") === "yes"; }
+  catch { return false; }
+}
+
 /** Persist gclid, campaign_id and ad_id on landing so they survive navigation to the form. */
 export function persistClickIds() {
-  if (typeof window === "undefined") return;
+  if (!optionalTracking()) return;
   try {
     const params = new URLSearchParams(window.location.search);
     const stored = readStoredClickIds();
@@ -116,7 +113,7 @@ export function persistClickIds() {
 /** Click ids (URL first, then session) plus UTMs persisted by the site-wide utm_persisted tag. */
 export function readAttribution(): Attribution {
   const empty: Attribution = { gclid: "", campaign_id: "", ad_id: "", utms: {} };
-  if (typeof window === "undefined") return empty;
+  if (!optionalTracking()) return empty;
   try {
     const params = new URLSearchParams(window.location.search);
     const stored = readStoredClickIds();
@@ -133,15 +130,4 @@ export function readAttribution(): Attribution {
   } catch {
     return empty;
   }
-}
-
-export function calendlyEmbedUrl(name: string, email: string) {
-  const params = new URLSearchParams({
-    embed_domain: typeof window !== "undefined" ? window.location.hostname : "thompsoncollective.co",
-    embed_type: "Inline",
-    hide_gdpr_banner: "1",
-    name,
-    email,
-  });
-  return `${CALENDLY_URL}?${params.toString()}`;
 }

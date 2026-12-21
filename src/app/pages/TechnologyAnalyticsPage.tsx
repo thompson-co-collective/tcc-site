@@ -1,5 +1,6 @@
+import { WorkExhibit } from "../components/WorkExhibit";
 import { Link } from "react-router-dom";
-import { BookingModule } from "../components/BookingModule";
+import { ServiceInquiry } from "../components/ServiceInquiry";
 import {
   Body,
   Eyebrow,
@@ -32,7 +33,7 @@ const CHAIN = [
 
 export default function TechnologyAnalyticsPage() {
   useHashScroll();
-  useJsonLd(
+  const structured = useJsonLd(
     serviceSchema(
       "/technology-analytics",
       "Talent Acquisition Technology & Analytics Consulting",
@@ -43,9 +44,10 @@ export default function TechnologyAnalyticsPage() {
 
   return (
     <main id="main-content">
+      {structured}
       <ServiceHero
         breadcrumb="Recruitment Technology & Analytics"
-        eyebrow="Technology | Analytics"
+        eyebrow="Technology & Analytics"
         title={
           <>
             Talent acquisition technology and analytics, connected to hiring outcomes.
@@ -185,12 +187,14 @@ export default function TechnologyAnalyticsPage() {
           ]}
         />
       </Section>
+      <WorkExhibit type="attribution" />
+
 
       <Section>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <div>
             <Eyebrow>Questions</Eyebrow>
-            <H2>Before you book.</H2>
+            <H2>Before we talk.</H2>
             <HowWeWorkLine />
           </div>
           <div className="lg:col-span-2">
@@ -210,7 +214,7 @@ export default function TechnologyAnalyticsPage() {
                 },
                 {
                   q: "What does the first step cost?",
-                  a: "The clarity call is free. The Attraction Diagnostic is a fixed-scope paid engagement, priced once we understand your systems, data access and priority roles.",
+                  a: "The first conversation is free. The Attraction Diagnostic is a fixed-scope paid engagement, priced once we understand your systems, data access and priority roles.",
                 },
               ]}
             />
@@ -228,9 +232,9 @@ export default function TechnologyAnalyticsPage() {
         </div>
       </Section>
 
-      <BookingModule
+      <ServiceInquiry
         servicePage="/technology-analytics"
-        intro="Tell us which systems you run and what you can't currently answer about your hiring. We'll use the call to find where the measurement trail breaks first."
+        intro="Tell us which systems you run and what you can't currently answer about your hiring. We’ll use that context to find where the measurement trail breaks first."
       />
     </main>
   );

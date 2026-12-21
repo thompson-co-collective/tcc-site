@@ -14,3 +14,6 @@
 /insights/recruitment-marketing-strategy-job-ad-spend/ /insights/recruitment-marketing-performance-beyond-cost-per-application 301
 /sitemap.xml /sitemap.xml 200
 /robots.txt /robots.txt 200
+
+/talent-attraction-scorecard /talent-attraction-baseline 301
+/talent-attraction-scorecard/ /talent-attraction-baseline 301

@@ -1,6 +1,7 @@
+import { ConnectLink } from "../components/SiteDialogs";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { BookingModule } from "../components/BookingModule";
+import { ServiceInquiry } from "../components/ServiceInquiry";
 import {
   Body,
   Eyebrow,
@@ -34,7 +35,7 @@ const SERVICE_AREAS = [
   },
   {
     id: "technology-analytics-card",
-    name: "Technology | Analytics",
+    name: "Technology & Analytics",
     covers: "Attribution, intelligence and performance measurement",
     text: "What you can prove: tracking and reporting that connect investment to hiring outcomes.",
     to: "/technology-analytics",
@@ -43,7 +44,7 @@ const SERVICE_AREAS = [
 ];
 
 const SYSTEM = [
-  { name: "Service areas", text: "Employer Brand, Talent Attraction, Technology | Analytics" },
+  { name: "Service areas", text: "Employer Brand, Talent Attraction, Technology & Analytics" },
   { name: "Connecting capabilities", text: "Recruitment marketing and media" },
   { name: "Signals", text: "Candidate behavior and funnel performance" },
   { name: "Evidence", text: "What the signals show, measured against a baseline" },
@@ -52,7 +53,7 @@ const SYSTEM = [
 
 const ENTRY_POINTS = [
   { name: "Talent Attraction Baseline", cost: "Free · 15 questions", text: "An Alignment Profile across five dimensions, with your first 30 days.", to: "/talent-attraction-baseline", cta: "Get your baseline" },
-  { name: "Clarity call", cost: "Free · 20 minutes", text: "A conversation with a senior practitioner about the problem and the right next step.", to: "#book", cta: "Book a call" },
+  { name: "First conversation", cost: "Free", text: "A conversation with a senior practitioner about the problem and the right next step.", to: "/contact", cta: "Connect" },
   { name: "Attraction Diagnostic", cost: "Paid · 2–3 weeks", text: "An evidence review of your promise, channels and candidate journey, with a prioritized plan.", to: "/attraction-diagnostic", cta: "About the diagnostic" },
   { name: "Scoped engagement", cost: "Project · Interim · Fractional", text: "Strategy and execution, scoped to the problem and staffed with senior practitioners.", to: "/fractional", cta: "Engagement models" },
 ];
@@ -60,10 +61,8 @@ const ENTRY_POINTS = [
 function EntryLink({ to, children }: { to: string; children: string }) {
   const className = "inline-flex items-center gap-1 underline text-[#0E5A6A] hover:text-[#117C92]";
   const style = { fontFamily: "var(--font-sans)", fontSize: "0.9375rem", fontWeight: 500 };
-  return to.startsWith("#") ? (
-    <a href={to} className={className} style={style} data-cta-label="schedule_clarity_call" data-cta-destination={to} data-cta-type="primary" data-cta-location="entry_points">
-      {children}
-    </a>
+  return to === "/contact" ? (
+    <ConnectLink placement="entry_points" className={className} style={style}>{children}</ConnectLink>
   ) : (
     <Link to={to} className={className} style={style}>
       {children}
@@ -126,6 +125,9 @@ export default function CapabilitiesPage() {
 
       {/* How the system connects */}
       <Section tone="dark">
+        <div className="mb-9 max-w-3xl text-white">
+          <p className="text-lg">Fractional and interim leadership are ways to work across all three disciplines. If the brief is clear, we can scope it directly. The free Baseline and paid Diagnostic are optional.</p>
+        </div>
         <Eyebrow light>How it connects</Eyebrow>
         <H2 light className="max-w-3xl">From services to decisions you can defend.</H2>
         <Body light className="max-w-3xl mb-12">
@@ -147,11 +149,11 @@ export default function CapabilitiesPage() {
         </ol>
       </Section>
 
-      {/* Technology | Analytics */}
+      {/* Technology & Analytics */}
       <Section id="technology-analytics">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           <div>
-            <Eyebrow>Technology | Analytics</Eyebrow>
+            <Eyebrow>Technology & Analytics</Eyebrow>
             <H2>The evidence layer under the other two.</H2>
             <Body>
               Employer brand and recruitment marketing decisions are only as good as the data behind them. We set up the
@@ -237,7 +239,18 @@ export default function CapabilitiesPage() {
         </div>
       </Section>
 
-      <BookingModule servicePage="/capabilities" />
+      <Section tone="surface">
+        <H2>How we can work together</H2>
+        <div className="grid md:grid-cols-2 gap-8 mt-8">
+          {[
+            ["Defined project", "You need a media review, a campaign strategy or a career site assessment. We agree on scope, delivery dates and who takes over."],
+            ["Fractional leadership", "You need recurring ownership. We lead strategy, investment decisions, vendor governance and reporting on an agreed schedule."],
+            ["Interim leadership", "A vacancy or transition needs day-to-day coverage. We keep work moving and document decisions for the incoming lead."],
+            ["Strategic advisory", "You want independent judgment on a technology purchase, proposed investment or change to your operating model."]
+          ].map(([title,copy])=><div className="border-t border-[#117C92] pt-4" key={title}><h3 className="text-xl mb-3" style={{fontFamily:"var(--font-serif)"}}>{title}</h3><p>{copy}</p></div>)}
+        </div>
+      </Section>
+      <ServiceInquiry servicePage="/capabilities" />
     </main>
   );
 }

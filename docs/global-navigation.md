@@ -1,75 +1,13 @@
-# Global navigation: header, dropdowns, mobile menu, footer
+# Navigation, inquiries and release checks
 
-Status: review proof, December 18, 2026. Not deployed.
+The integration branch is for review only. Main and the original preview are separate rollback points.
 
-Sources: TCC Global Navigation Developer Brief (approved hierarchy) and the navigation
-refinement brief (dark dropdowns, ampersands, "The Collective", footer lockup, Cookie Preferences).
-
-## Single source of truth
-`src/app/lib/navigation.ts` holds every header, mobile and footer label and destination.
-Change labels there only; the header, mobile drawer and footer all read from it.
-
-| Group | Label | Destination |
-| --- | --- | --- |
-| Services | Employer Brand & Candidate Experience | /employer-brand |
-| Services | Recruitment Marketing & Talent Attraction | /recruitment-marketing |
-| Services | Recruitment Technology & Analytics | /technology-analytics |
-| Services | Fractional & Interim Leadership | /fractional |
-| Services | All Services | /capabilities |
-| The Collective | About the Collective | /about |
-| The Collective | Our Approach | /our-approach |
-| The Collective | Meet the Founder | /about#founder (anchor to add) |
-| The Collective | Join the Collective | /about#join-the-collective (section to add) |
-| Direct | Insights | /insights |
-| CTA | Book a Clarity Call | /contact |
-
-The parent menu is labeled "The Collective", so its overview link reads "About the Collective"
-to avoid two identical labels. The footer uses the same wording.
-
-## Tokens added (`src/styles/theme.css`)
-| Token | Value | Source |
-| --- | --- | --- |
-| --tcc-nav-bg | #0D2A36 | Approved header/footer midnight blue (unchanged) |
-| --tcc-nav-panel | #0A1E2A | Brand/Core/Navy |
-| --tcc-nav-border | rgba(232,236,240,0.12) | Light Gray at 12% |
-| --tcc-nav-text | #E8ECF0 | Light Gray |
-| --tcc-nav-text-strong | #FFFFFF | Brand/Core/White |
-| --tcc-nav-text-muted | #B8C4CC | Border/Strong |
-| --tcc-nav-accent | #117C92 | Brand/Core/Accent Teal |
-| --tcc-nav-accent-hover | #0E5A6A | Live-site deep teal |
-| --tcc-nav-accent-light | #89D2DD | Live-site teal for text on dark |
-| --tcc-nav-hover-bg | rgba(17,124,146,0.16) | Accent Teal at 16% |
-| --tcc-nav-focus | #89D2DD | Focus ring |
-| --tcc-nav-radius | 4px | Minimal rounding |
-
-## Component classes (`src/styles/theme.css`)
-`.tcc-nav-bar`, `.tcc-nav-link` (data-active and aria-expanded states), `.tcc-nav-cta`, `.tcc-nav-panel`,
-`.tcc-nav-item` (aria-current state), `.tcc-nav-overview`, `.tcc-nav-divider`, `.tcc-footer`,
-`.tcc-footer-heading`, `.tcc-footer-link`, `.tcc-footer-muted`, `.tcc-footer-icon`, `.tcc-footer-utility`.
-All transitions are disabled under prefers-reduced-motion.
-
-## Contrast (WCAG 2.2 AA)
-| Pair | Ratio |
-| --- | --- |
-| Nav text #E8ECF0 on #0D2A36 | 12.6:1 |
-| Menu text #E8ECF0 on panel #0A1E2A | 14.4:1 |
-| Teal text #89D2DD on #0D2A36 | 8.8:1 |
-| Muted text #B8C4CC on #0D2A36 | 8.4:1 |
-| CTA white on #117C92 | 4.9:1 |
-| Active underline / CTA edge #117C92 on #0D2A36 (non-text) | 3.1:1 |
-Previous footer values that failed: social icons #0D7377 (2.7:1), legal links #888888 (4.2:1).
-axe-core (WCAG 2.0–2.2 A/AA rules) found no violations in the header, open menus, mobile menu or footer.
-
-## Other shared-component changes
-- Header background is now solid #0D2A36 on every page and scroll position, including /scorecard (previously transparent there).
-- Logo: `public/brand/tcc-signature-horizontal-white-teal.svg` (approved dark-background variant, white ampersand)
-  replaces the teal-ampersand header variant for legibility; teal ampersand on #0D2A36 was 3.9:1.
-- Footer brand text replaced with the same lockup; social icons standardized to 20 px Lucide line icons.
-- Cookie Preferences reopens the HubSpot consent banner with `_hsp.push(['showBanner'])`.
-- Breadcrumbs read "Services" and use the menu labels; the hub eyebrow reads "Services".
-- Tracking: header CTA keeps `data-cta-label="lets_connect"`; the gtag event adds `cta_text: book_a_clarity_call`.
-  Every nav link carries `data-nav-location` (header, mobile_menu, footer).
-
-## Type and logo sizes (updated Dec 21, 2026)
-
-Reduced at Candice's request. Header: nav links 13px, Book a Clarity Call 13px in a 36px-tall button, dropdown items 13.5px, "All Services" 13px, logo 16 / 18 / 20px tall (mobile / sm / lg). Mobile menu: groups 1rem, links 0.9375rem, logo 16px. Footer: headings 10px, links 13px, tagline 14px, location and utility links 12px, logo 16px. Colors and contrast unchanged.
+- GlobalHeader and GlobalFooter use ordinary navigable links. The shared SiteLink and ConnectLink exports in SiteDialogs.tsx retain historical analytics keys. There are no preview dialogs.
+- Connect leads to /contact in the global navigation and on the homepage. Contextual Connect actions target #inquiry. #book remains a compatibility alias. The two special routes use “Discuss the Diagnostic” and “Discuss a client brief”.
+- The homepage and footer provide agency entry points. Keep practitioner recruitment out of the sales funnel. Restore practitioner links only with their own intake and verified vacancy status.
+- /baseline is the short CTA address. Preserve /talent-attraction-baseline as canonical and test all old redirects with campaign query strings on Cloudflare.
+- The shared inquiry form posts to /api/contact. The partner and Diagnostic source travel in context.pageUri and message. Campaign, ad and size use portal values. A mapping_status other than full needs investigation. A delivery error after saved=true means HubSpot has already accepted the Readout.
+- Set up tcc_baseline_score_pct (number, 0–100), tcc_baseline_band, tcc_baseline_version and tcc_baseline_assessment_id (text) on the approved target and include them in the Readout form. Do not repurpose historical score or maturity band fields. Do not backfill ambiguous records. Test both consent states and real form membership before sign-off.
+- Optional tags require a saved choice. The production container remains disabled on non-production hosts. Check for any conflicting external banner or injected tags. Validate the GTM workspace against a test destination before rollout. Never use a production conversion for QA.
+- npm ci and npm run build run the methodology, mocked provider contracts and static checks. Test deployed redirects, 404 responses, form delivery, accessibility and CRM fields independently. Verify reporting counts once per accepted request. The preview code still uses real provider endpoints when configured. Use intercepted requests or a dedicated test account for trials.
+- A contact page view, CTA click and anonymous assessment are separate from an accepted inquiry. Review qualified opportunities and revenue in CRM. Keep bidding click-focused and require separate authorization before resuming campaigns.

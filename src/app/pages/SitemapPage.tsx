@@ -1,3 +1,5 @@
+import { ROUTE_SEO, INDEXABLE_ROUTES } from "../seo/routeSeo";
+import { ConnectLink } from "../components/SiteDialogs";
 import { Link } from 'react-router-dom';
 import { ExternalLink, CheckCircle } from 'lucide-react';
 
@@ -35,19 +37,19 @@ export default function SitemapPage() {
       children: [
         {
           path: '/employer-brand',
-          title: 'Employer Brand & EVP Consulting',
+          title: 'Employer Brand & Candidate Experience',
           description: 'EVP, positioning, messaging and candidate experience, grounded in evidence',
           status: 'live',
         },
         {
           path: '/recruitment-marketing',
-          title: 'Recruitment Marketing Consulting',
+          title: 'Recruitment Marketing & Talent Attraction',
           description: 'Campaigns, media governance and measurement built around hiring outcomes',
           status: 'live',
         },
         {
           path: '/technology-analytics',
-          title: 'Technology | Analytics Consulting',
+          title: 'Recruitment Technology & Analytics',
           description: 'Attribution, intelligence and performance measurement',
           status: 'live',
         },
@@ -82,6 +84,9 @@ export default function SitemapPage() {
     {
       path: '/insights',
       title: 'Insights',
+      children: INDEXABLE_ROUTES.filter(path=>path.startsWith("/insights/")).map(path=>({
+        path, title: ROUTE_SEO[path].title.split(" | ")[0], description: ROUTE_SEO[path].description, status: "live" as const,
+      })),
       description: 'Perspectives and thinking on talent attraction and employer brand',
       status: 'live',
     },
@@ -93,13 +98,13 @@ export default function SitemapPage() {
     },
     {
       path: '/contact',
-      title: 'Contact',
+      title: 'Connect',
       description: 'Get in touch with our team',
       status: 'live',
     },
     {
       path: '/partner',
-      title: 'Partner Program',
+      title: 'Agency Partners',
       description: 'Collaboration opportunities for agencies and consultants',
       status: 'live',
     },
@@ -134,7 +139,7 @@ export default function SitemapPage() {
           className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs"
           style={{
             backgroundColor: 'rgba(17, 124, 146, 0.1)',
-            color: '#117C92',
+            color: '#0E5A6A',
             fontFamily: 'var(--font-sans)',
             fontWeight: 600,
           }}
@@ -161,7 +166,6 @@ export default function SitemapPage() {
 
   const PageItem = ({ page, isChild = false }: { page: PageInfo; isChild?: boolean }) => {
     const isExternal = page.path.startsWith('http');
-    const isAnchor = page.path.includes('#');
 
     return (
       <div
@@ -182,7 +186,7 @@ export default function SitemapPage() {
                   className="inline-flex items-center gap-2 group/link"
                 >
                   <span
-                    className="group-hover/link:text-[#117C92] transition-colors"
+                    className="group-hover/link:text-[#0E5A6A] transition-colors"
                     style={{
                       fontFamily: 'var(--font-serif)',
                       fontSize: isChild ? '1rem' : '1.125rem',
@@ -194,7 +198,7 @@ export default function SitemapPage() {
                   </span>
                   <ExternalLink
                     size={16}
-                    className="text-gray-400 group-hover/link:text-[#117C92] transition-colors"
+                    className="text-gray-400 group-hover/link:text-[#0E5A6A] transition-colors"
                   />
                 </a>
               ) : (
@@ -208,7 +212,7 @@ export default function SitemapPage() {
                     color: '#0A1220',
                   }}
                 >
-                  <span className="group-hover/link:text-[#117C92] transition-colors">
+                  <span className="group-hover/link:text-[#0E5A6A] transition-colors">
                     {page.title}
                   </span>
                 </Link>
@@ -242,7 +246,7 @@ export default function SitemapPage() {
                 style={{
                   fontFamily: 'var(--font-mono, monospace)',
                   fontSize: '0.75rem',
-                  color: '#AAAAAA',
+                  color: '#0E5A6A',
                 }}
               >
                 {page.path}
@@ -291,84 +295,7 @@ export default function SitemapPage() {
           </p>
         </div>
 
-        {/* Stats Bar */}
-        <div
-          className="mb-12 p-6 rounded-lg"
-          style={{
-            background: 'linear-gradient(135deg, rgba(17, 124, 146, 0.05), rgba(14, 90, 106, 0.05))',
-            borderLeft: '4px solid #117C92',
-          }}
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: '2rem',
-                  fontWeight: 600,
-                  color: '#117C92',
-                }}
-              >
-                {sitemap.filter((p) => p.status === 'live').length}
-              </div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.875rem',
-                  color: '#666666',
-                  marginTop: '0.25rem',
-                }}
-              >
-                Live Pages
-              </div>
-            </div>
-            <div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: '2rem',
-                  fontWeight: 600,
-                  color: '#888888',
-                }}
-              >
-                {sitemap.filter((p) => p.status === 'coming-soon').length}
-              </div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.875rem',
-                  color: '#666666',
-                  marginTop: '0.25rem',
-                }}
-              >
-                Coming Soon
-              </div>
-            </div>
-            <div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: '2rem',
-                  fontWeight: 600,
-                  color: '#0A1220',
-                }}
-              >
-                {sitemap.reduce((acc, p) => acc + 1 + (p.children?.length || 0), 0)}
-              </div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.875rem',
-                  color: '#666666',
-                  marginTop: '0.25rem',
-                }}
-              >
-                Total Sections
-              </div>
-            </div>
-          </div>
-        </div>
-
+        <p className="mb-10 text-[#0E5A6A]">{INDEXABLE_ROUTES.length} public pages including {INDEXABLE_ROUTES.filter(path=>path.startsWith("/insights/")).length} articles</p>
         {/* Main Navigation Pages */}
         <section className="mb-12">
           <h2
@@ -423,8 +350,7 @@ export default function SitemapPage() {
           >
             Have questions or need assistance navigating our site?
           </p>
-          <Link
-            to="/contact"
+          <ConnectLink placement="sitemap"
             className="inline-block px-8 py-3 rounded text-white transition-all hover:shadow-2xl hover:scale-105"
             style={{
               background: 'linear-gradient(135deg, #117C92, #0E5A6A)',
@@ -434,8 +360,8 @@ export default function SitemapPage() {
               fontSize: '1.0625rem',
             }}
           >
-            Get in Touch
-          </Link>
+            Connect
+          </ConnectLink>
         </div>
       </div>
     </main>

@@ -78,6 +78,7 @@ export default function RecruitmentMarketingStrategy() {
           <p className="mb-3"><Link className={sourceLink} to="/insights/what-is-recruitment-marketing">What Is Recruitment Marketing? Strategy, Examples, and Metrics</Link></p>
           <Link className={sourceLink} to="/insights/job-board-strategy">The Quiet Collapse of the Job Board Strategy</Link>
         </aside>
+      <p className="mt-10 mb-6"><a className="underline text-[#0E5A6A] font-semibold" href="/recruitment-marketing">Explore recruitment marketing and media governance →</a></p>
       </article>
     </main>
   );

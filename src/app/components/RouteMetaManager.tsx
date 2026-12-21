@@ -1,3 +1,5 @@
+import { founder, founderBio } from "../lib/founder";
+import { SITE_URL } from "../seo/routeSeo";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import {
@@ -68,5 +70,27 @@ export function RouteMetaManager() {
     setOrCreateNameMeta("twitter:image:alt", socialImage.alt);
   }, [pathname]);
 
-  return null;
+  const path = normalizePath(pathname);
+  const {seo, isMapped} = resolveRouteSeo(path);
+  if (!isMapped || path === "/" || seo.robots?.includes("noindex")) return null;
+  const url = canonicalUrl(path);
+  const org = {"@id": SITE_URL + "/#organization"};
+  const article = path.startsWith("/insights/");
+  const name = seo.title.split(" | ")[0];
+  const pageType = path === "/about" ? "AboutPage" : path === "/contact" ? "ContactPage" :
+    ["/insights", "/capabilities"].includes(path) ? "CollectionPage" : "WebPage";
+  const graph:object[] = [
+    {...org, "@type":"Organization", name:"Thompson & Co Collective", url:SITE_URL,
+      ...(path === "/about" ? { founder:{"@type":"Person",name:founder.name,description:founderBio,jobTitle:founder.title} } : {})}
+  ];
+  if (path !== "/talent-attraction-baseline") graph.push({"@type":pageType,"@id":url+"#webpage",url,name,description:seo.description,publisher:org});
+  if (article && !["/insights/what-is-recruitment-marketing","/insights/recruitment-marketing-performance-beyond-cost-per-application","/insights/job-board-strategy"].includes(path)) graph.push({
+    "@type":"Article",headline:name,description:seo.description,mainEntityOfPage:url,author:{"@type":"Person",name:founder.name},publisher:org
+  });
+  if (["/partner","/attraction-diagnostic"].includes(path)) graph.push({"@type":"Service",name,url,description:seo.description,provider:org});
+  if (!["/insights/what-is-recruitment-marketing","/insights/recruitment-marketing-performance-beyond-cost-per-application","/employer-brand","/technology-analytics","/fractional","/recruitment-marketing"].includes(path)){
+    const crumbs = [["Home", SITE_URL + "/"], ...(article ? [["Insights",SITE_URL+"/insights"]] : []), [name,url]];
+    graph.push({"@type":"BreadcrumbList",itemListElement:crumbs.map(([name,item],i)=>({"@type":"ListItem",position:i+1,name,item}))});
+  }
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":graph}).replace(/</g, "\\u003c")}} />;
 }

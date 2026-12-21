@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { CtaPair } from "../../components/CtaPair";
+
 import { canonicalUrl, ROUTE_SEO, SITE_URL } from "../../seo/routeSeo";
 
 const path = "/insights/job-board-strategy";
 const headline = "The Quiet Collapse of the Job Board Strategy";
-const publishedDate = "2024-04-02";
+
 const url = canonicalUrl(path);
 const articleJsonLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -14,7 +14,7 @@ const articleJsonLd = JSON.stringify({
   description: ROUTE_SEO[path].description,
   author: { "@type": "Person", name: "Candice Thompson" },
   publisher: { "@type": "Organization", name: "Thompson & Co Collective", url: SITE_URL },
-  datePublished: publishedDate,
+
   dateModified: "2026-11-05",
   mainEntityOfPage: { "@type": "WebPage", "@id": url },
   url,
@@ -36,7 +36,7 @@ export default function TheQuietCollapseOfJobBoardStrategy() {
             {headline}
           </h1>
           <p className="text-lg text-gray-600 leading-relaxed">Organizations continue to invest heavily in job distribution, yet many recruiting teams are finding that more visibility does not automatically translate into more qualified applicants. The challenge isn't that job boards have stopped working. It's that the conditions that made them so effective have changed.</p>
-          <p className="mt-6 text-sm text-gray-600">By Candice Thompson · <time dateTime={publishedDate}>April 2, 2024</time></p>
+          <p className="mt-6 text-sm text-gray-600">By Candice Thompson</p>
         </header>
 
         <div className="max-w-[72ch] space-y-5 text-base sm:text-lg leading-relaxed text-[#263241]">
@@ -167,7 +167,7 @@ export default function TheQuietCollapseOfJobBoardStrategy() {
         </div>
 
         <div className="mt-16">
-          <CtaPair />
+          <p className="mt-10 mb-6"><a className="underline text-[#0E5A6A] font-semibold" href="/recruitment-marketing">Review your recruitment media mix →</a></p>
         </div>
       </article>
     </main>

@@ -1,3 +1,5 @@
+import { trackEvent } from "../lib/analytics";
+import { ConnectLink } from "../components/SiteDialogs";
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -11,12 +13,10 @@ export default function OurApproachPage() {
     const startTime = Date.now();
     return () => {
       const timeOnPage = Math.floor((Date.now() - startTime) / 1000);
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        (window as any).gtag('event', 'time_on_page', {
+      trackEvent('time_on_page', {
           'event_category': 'engagement',
           'event_label': `${timeOnPage}s`
         });
-      }
     };
   }, []);
 
@@ -83,7 +83,7 @@ export default function OurApproachPage() {
               fontWeight: 600,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              color: '#117C92',
+              color: '#8CDEED',
             }}
           >
             Our Approach
@@ -136,7 +136,7 @@ export default function OurApproachPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               How We Work
@@ -329,7 +329,7 @@ export default function OurApproachPage() {
                 lineHeight: 1.6,
                 fontFamily: 'var(--font-serif)',
                 fontStyle: 'italic',
-                color: '#6B7280',
+                color: '#4B5563',
               }}
             >
               Senior assembled. Work accountable.
@@ -356,7 +356,7 @@ export default function OurApproachPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Proof Standard
@@ -444,7 +444,7 @@ export default function OurApproachPage() {
                         style={{
                           fontFamily: 'var(--font-sans)',
                           fontSize: '0.9375rem',
-                          color: '#6B7280',
+                          color: '#4B5563',
                           lineHeight: 1.5,
                         }}
                       >
@@ -561,7 +561,7 @@ export default function OurApproachPage() {
                         style={{
                           fontFamily: 'var(--font-sans)',
                           fontSize: '0.9375rem',
-                          color: '#6B7280',
+                          color: '#4B5563',
                         }}
                       >
                         {desc}
@@ -575,7 +575,7 @@ export default function OurApproachPage() {
                   fontFamily: 'var(--font-sans)',
                   fontSize: '0.8125rem',
                   fontStyle: 'italic',
-                  color: '#9CA3AF',
+                  color: '#4B5563',
                   lineHeight: 1.5,
                 }}
               >
@@ -630,7 +630,7 @@ export default function OurApproachPage() {
                     {i < arr.length - 1 && (
                       <span
                         style={{
-                          color: '#117C92',
+                          color: '#0E5A6A',
                           fontSize: '0.75rem',
                           margin: '0 4px',
                           flexShrink: 0,
@@ -674,7 +674,7 @@ export default function OurApproachPage() {
                 <div key={headline} className="flex items-start gap-3">
                   <span
                     style={{
-                      color: '#117C92',
+                      color: '#0E5A6A',
                       fontSize: '0.5rem',
                       marginTop: '7px',
                       flexShrink: 0,
@@ -730,7 +730,7 @@ export default function OurApproachPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#8CDEED',
               }}
             >
               AI & Visibility
@@ -798,12 +798,10 @@ export default function OurApproachPage() {
                   color: 'white',
                 }}
                 onClick={() => {
-                  if (typeof window !== 'undefined' && (window as any).gtag) {
-                    (window as any).gtag('event', 'cta_primary_clicked', {
-                      'event_category': 'conversion',
+                  trackEvent('cta_primary_clicked', {
+                      'event_category': 'engagement',
                       'event_label': 'View Capabilities - AI & Visibility'
                     });
-                  }
                 }}
                 aria-label="View Capabilities - see our services"
               >
@@ -841,19 +839,19 @@ export default function OurApproachPage() {
               }}
             >
               <span>SEO</span>
-              <span style={{ color: '#117C92', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
+              <span style={{ color: '#0E5A6A', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
               <span>Generative Engine Optimization (GEO)</span>
-              <span style={{ color: '#117C92', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
+              <span style={{ color: '#0E5A6A', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
               <span>Answer Engine Optimization (AEO)</span>
-              <span style={{ color: '#117C92', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
+              <span style={{ color: '#0E5A6A', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
               <span>Narrative Governance</span>
-              <span style={{ color: '#117C92', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
+              <span style={{ color: '#0E5A6A', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
               <span>Content Architecture</span>
-              <span style={{ color: '#117C92', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
+              <span style={{ color: '#0E5A6A', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
               <span>Careers Page Optimization</span>
-              <span style={{ color: '#117C92', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
+              <span style={{ color: '#0E5A6A', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
               <span>Job Ad Structuring</span>
-              <span style={{ color: '#117C92', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
+              <span style={{ color: '#0E5A6A', fontSize: '0.5rem', margin: '0 4px' }}>◆</span>
               <span>Review Platform Strategy</span>
             </div>
           </div>
@@ -880,7 +878,7 @@ export default function OurApproachPage() {
                   fontWeight: 600,
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
-                  color: '#117C92',
+                  color: '#8CDEED',
                 }}
               >
                 Diagnostic Entry Point
@@ -915,8 +913,7 @@ export default function OurApproachPage() {
 
               {/* Primary CTA */}
               <div className="mb-6">
-                <Link
-                  to="/contact"
+                <ConnectLink placement="approach"
                   className="inline-flex items-center justify-center px-8 py-4 rounded transition-all hover:scale-105 hover:shadow-lg"
                   style={{
                     minHeight: '56px',
@@ -927,17 +924,15 @@ export default function OurApproachPage() {
                     color: '#0A1220',
                   }}
                   onClick={() => {
-                    if (typeof window !== 'undefined' && (window as any).gtag) {
-                      (window as any).gtag('event', 'cta_primary_clicked', {
-                        'event_category': 'conversion',
-                        'event_label': 'Schedule a clarity call'
+                    trackEvent('cta_primary_clicked', {
+                        'event_category': 'engagement',
+                        'event_label': 'Connect'
                       });
-                    }
                   }}
-                  aria-label="Schedule a clarity call - contact Thompson and Co Collective"
+                  aria-label="Connect"
                 >
-                  <span>Schedule a clarity call →</span>
-                </Link>
+                  <span>Connect →</span>
+                </ConnectLink>
               </div>
 
               {/* Baseline callout block */}
@@ -956,7 +951,7 @@ export default function OurApproachPage() {
                     fontWeight: 600,
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
-                    color: '#117C92',
+                    color: '#8CDEED',
                   }}
                 >
                   Talent Attraction Baseline
@@ -974,20 +969,18 @@ export default function OurApproachPage() {
                 </p>
                 <Link 
                   to="/talent-attraction-baseline"
-                  className="text-[#117C92] hover:underline"
+                  className="text-[#8CDEED] hover:underline"
                   style={{
                     fontSize: '0.9375rem',
                     fontWeight: 600,
                     fontFamily: 'var(--font-serif)',
                   }}
                   onClick={() => {
-                    if (typeof window !== 'undefined' && (window as any).gtag) {
-                      (window as any).gtag('event', 'cta_secondary_clicked', {
-                        'event_category': 'conversion',
+                    trackEvent('cta_secondary_clicked', {
+                        'event_category': 'engagement',
                         'event_label': 'Get your baseline',
                         'cta_location': 'our-approach-page'
                       });
-                    }
                   }}
                 >
                   Get your baseline →
@@ -1021,35 +1014,35 @@ export default function OurApproachPage() {
                   }}
                 >
                   <li className="flex items-start">
-                    <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
+                    <span style={{ color: '#0E5A6A', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
                     <span>Narrative & Messaging Consistency</span>
                   </li>
                   <li className="flex items-start">
-                    <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
+                    <span style={{ color: '#0E5A6A', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
                     <span>Channel Performance Assessment</span>
                   </li>
                   <li className="flex items-start">
-                    <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
+                    <span style={{ color: '#0E5A6A', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
                     <span>Candidate Experience Audit</span>
                   </li>
                   <li className="flex items-start">
-                    <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
+                    <span style={{ color: '#0E5A6A', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
                     <span>Careers Page & Job Ad Review</span>
                   </li>
                   <li className="flex items-start">
-                    <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
+                    <span style={{ color: '#0E5A6A', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
                     <span>Competitive Positioning</span>
                   </li>
                   <li className="flex items-start">
-                    <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
+                    <span style={{ color: '#0E5A6A', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
                     <span>Metrics Baseline</span>
                   </li>
                   <li className="flex items-start">
-                    <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
+                    <span style={{ color: '#0E5A6A', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
                     <span>AI Visibility Assessment</span>
                   </li>
                   <li className="flex items-start">
-                    <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
+                    <span style={{ color: '#0E5A6A', fontSize: '0.5rem', marginRight: '8px', marginTop: '6px' }}>◆</span>
                     <span>Claim Evidence Mapping</span>
                   </li>
                 </ul>
@@ -1079,15 +1072,15 @@ export default function OurApproachPage() {
                   }}
                 >
                   <li className="flex items-start">
-                    <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
+                    <span style={{ color: '#0E5A6A', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
                     <span>You're ready to invest in strategy but want the work grounded in your reality before scope is defined.</span>
                   </li>
                   <li className="flex items-start">
-                    <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
+                    <span style={{ color: '#0E5A6A', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
                     <span>You suspect your employer brand has gaps but don't have a clear picture of where.</span>
                   </li>
                   <li className="flex items-start">
-                    <span style={{ color: '#117C92', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
+                    <span style={{ color: '#0E5A6A', fontSize: '0.5rem', marginRight: '10px', marginTop: '8px' }}>◆</span>
                     <span>You've been running campaigns without a consistent baseline to measure against.</span>
                   </li>
                 </ul>
@@ -1114,7 +1107,7 @@ export default function OurApproachPage() {
               fontWeight: 600,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              color: '#117C92',
+              color: '#8CDEED',
             }}
           >
             Let's Connect

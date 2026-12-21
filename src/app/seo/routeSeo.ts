@@ -45,10 +45,10 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
   "/about": {
     title: "About | Thompson & Co Collective",
     description:
-      "Meet Thompson & Co Collective and learn how we help organizations strengthen employer brand, recruitment marketing, and candidate experience.",
+      "Meet founder Candice Thompson and the senior practitioners who lead recruitment media, employer brand and source-to-hire measurement for hiring teams.",
   },
   "/capabilities": {
-    title: "Employer Brand & Recruitment Marketing Consulting | Thompson & Co Collective",
+    title: "Talent Attraction Services | Thompson & Co Collective",
     description:
       "Employer brand, talent attraction and analytics consulting, built as one system. Explore service areas, engagement models and ways to start.",
   },
@@ -63,12 +63,12 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
       "Recruitment marketing consulting built around hiring outcomes: media strategy, vendor governance and measurement to hires, not just applies.",
   },
   "/technology-analytics": {
-    title: "Talent Acquisition Technology & Analytics Consulting | Thompson & Co Collective",
+    title: "Recruitment Technology & Analytics | Thompson & Co Collective",
     description:
       "Recruitment analytics and talent acquisition technology consulting: source-to-hire measurement, tech stack reviews and AI search visibility, connected to hiring outcomes.",
   },
   "/fractional": {
-    title: "Fractional & Interim Employer Brand Leadership | Thompson & Co Collective",
+    title: "Fractional & Interim Talent Marketing | Thompson & Co Collective",
     description:
       "Fractional, interim and project-based employer brand and recruitment marketing leadership. Senior ownership embedded in your team without a permanent hire.",
   },
@@ -85,7 +85,7 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
   "/attraction-diagnostic": {
     title: "Attraction Diagnostic | Thompson & Co Collective",
     description:
-      "Assess your talent attraction system and identify high-impact opportunities across narrative, channels, and candidate experience.",
+      "A paid two-to-three-week review of your employer claims, channels and candidate journey. See what to fix first and where to invest.",
   },
   "/insights": {
     title: "Insights | The Collective POV | Thompson & Co Collective",
@@ -115,7 +115,7 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
     ogType: "article",
   },
   "/insights/talent-maturity-gap": {
-    title: "Most Companies Are at Stage One. They Don't Know It. | Thompson & Co Collective",
+    title: "Where Talent Attraction Plans and Practice Diverge | Thompson & Co Collective",
     description:
       "What the talent maturity gap reveals and how organizations can close structural gaps in employer brand and hiring performance.",
     ogType: "article",
@@ -135,7 +135,7 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
   "/partner": {
     title: "Fractional Recruitment Marketing for Agency Partners | Thompson & Co Collective",
     description:
-      "Embedded fractional recruitment marketing support for agency and consulting partners.",
+      "Add recruitment marketing expertise to your agency team through behind-the-scenes delivery, integrated support or a named senior specialist.",
   },
   "/privacy": {
     title: "Privacy Policy | Thompson & Co Collective",

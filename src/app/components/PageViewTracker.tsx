@@ -14,7 +14,7 @@ export function PageViewTracker() {
     } catch (error) {
       console.error("page_view tracking failed", error);
     }
-  }, [location]);
+  }, [location.pathname, location.search]);
 
   return null;
 }

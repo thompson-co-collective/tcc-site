@@ -1,5 +1,5 @@
+import { ConnectLink } from "../components/SiteDialogs";
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 
 export default function PrivacyPage() {
   useEffect(() => {
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
               fontWeight: 600,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              color: '#117C92',
+              color: '#0E5A6A',
             }}
           >
             Privacy Policy
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
               We've written this policy to be readable — not to bury the important parts. If you have questions about anything here, email us directly at{' '}
               <a 
                 href="mailto:hello@thompsoncollective.co"
-                className="text-[#117C92] hover:underline"
+                className="text-[#0E5A6A] underline"
               >
                 hello@thompsoncollective.co
               </a>.
@@ -159,7 +159,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 1
@@ -193,11 +193,11 @@ export default function PrivacyPage() {
                 fontSize: '0.9375rem',
                 lineHeight: 1.6,
                 fontFamily: 'var(--font-sans)',
-                color: '#6B7280',
+                color: '#4B5563',
               }}
             >
               <p><strong>Mailing address:</strong> Lake Norman, NC</p>
-              <p><strong>Contact:</strong> <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">hello@thompsoncollective.co</a></p>
+              <p><strong>Contact:</strong> <a href="mailto:hello@thompsoncollective.co" className="text-[#0E5A6A] underline">hello@thompsoncollective.co</a></p>
             </div>
           </div>
         </div>
@@ -214,7 +214,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 2
@@ -259,20 +259,16 @@ export default function PrivacyPage() {
               </h3>
               <ul className="space-y-3" style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Contact form submissions</strong> — your name, email address, company name, and any message you choose to send. We use this to respond to your inquiry.</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Talent Attraction Baseline responses</strong> — your answers to the 15-question self-assessment. Your answers and on-screen results stay in your browser unless you request your Alignment Readout. If you do, we receive your work email, role, company size, answers and results, and use them to send your Readout and, if you opt in, relevant resources.</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Newsletter and blog subscriptions</strong> — your email address. We use this to send you content you've asked for. You can unsubscribe at any time.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                  <span><strong>Calendly bookings</strong> — your name, email, and scheduling information when you book a meeting through our Calendly link. Calendly's own privacy policy also applies to this data.</span>
                 </li>
               </ul>
             </div>
@@ -292,15 +288,15 @@ export default function PrivacyPage() {
               </h3>
               <ul className="space-y-3" style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Usage data</strong> — pages visited, time on page, referring URL, browser type, and device type. Collected via Google Analytics.</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Interaction data</strong> — how you move through and engage with the site. Collected via Google Analytics and Meta Pixel.</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Cookies</strong> — small text files placed on your device that help us understand how visitors use the site. See Section 5 for full cookie details.</span>
                 </li>
               </ul>
@@ -338,7 +334,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 3
@@ -369,31 +365,27 @@ export default function PrivacyPage() {
             </p>
             <ul className="space-y-2" style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>To respond to your inquiries and service requests</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>To deliver your Talent Attraction Baseline Readout and any follow-up resources you've requested</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>To send newsletters or blog content you've subscribed to</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                <span>To schedule meetings you've initiated through Calendly</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>To understand how visitors use our site so we can improve it</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>To measure the performance of our content and outreach</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>To fulfill legal obligations if required</span>
               </li>
             </ul>
@@ -429,7 +421,7 @@ export default function PrivacyPage() {
                 </p>
                 <p>
                   <strong style={{ color: '#0A1220' }}>Withdrawing consent.</strong> Every marketing email includes an unsubscribe link. You can also email{' '}
-                  <a href="mailto:hello@thompsoncollective.co" style={{ color: '#117C92', textDecoration: 'underline' }}>hello@thompsoncollective.co</a>
+                  <a href="mailto:hello@thompsoncollective.co" style={{ color: '#0E5A6A', textDecoration: 'underline' }}>hello@thompsoncollective.co</a>
                   {' '}at any time, and we'll stop. Withdrawing consent doesn't affect anything we sent before you withdrew it.
                 </p>
               </div>
@@ -449,7 +441,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 4
@@ -494,7 +486,7 @@ export default function PrivacyPage() {
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
                 We use Google Analytics to understand site traffic and visitor behavior. Google may receive usage data including IP address (anonymized where possible), pages visited, and device information. Google's privacy policy governs their use of this data. You can opt out of Google Analytics tracking at{' '}
-                <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">
+                <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-[#0E5A6A] underline">
                   tools.google.com/dlpage/gaoptout
                 </a>.
               </p>
@@ -533,24 +525,6 @@ export default function PrivacyPage() {
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
                 We use HubSpot as our CRM and email marketing platform. Information submitted through our contact form, newsletter signup, and Talent Attraction Baseline Readout requests may be stored in HubSpot. HubSpot's privacy policy governs their handling of this data.
-              </p>
-            </div>
-
-            {/* Calendly */}
-            <div>
-              <h3 
-                className="mb-2"
-                style={{
-                  fontSize: '1.125rem',
-                  fontWeight: 600,
-                  fontFamily: 'var(--font-sans)',
-                  color: '#0A1220',
-                }}
-              >
-                Calendly
-              </h3>
-              <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
-                When you book a meeting through our Calendly link, your scheduling information is processed by Calendly. Calendly's privacy policy governs their handling of this data.
               </p>
             </div>
 
@@ -630,7 +604,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 5
@@ -728,8 +702,8 @@ export default function PrivacyPage() {
                 Managing cookies
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
-                You can control cookies through your browser settings. Most browsers allow you to block or delete cookies. Note that blocking essential cookies may affect site functionality. You can also opt out of Google Analytics tracking at{' '}
-                <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">
+                Use Cookie preferences in the footer to allow or withdraw optional analytics and advertising. Saving refreshes the page. We store that choice in your browser. The Baseline keeps your answers locally so you can resume. If you request a Readout, we send the answers for scoring and use HubSpot and Resend to manage and deliver your request. Marketing email permission is separate. You can also control cookies through your browser settings. Most browsers allow you to block or delete cookies. Note that blocking essential cookies may affect site functionality. You can also opt out of Google Analytics tracking at{' '}
+                <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-[#0E5A6A] underline">
                   tools.google.com/dlpage/gaoptout
                 </a>{' '}
                 and manage Meta cookie preferences through your Facebook settings.
@@ -750,7 +724,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 6
@@ -781,23 +755,23 @@ export default function PrivacyPage() {
             </p>
             <ul className="space-y-2" style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span><strong>Contact form submissions and direct correspondence</strong> — retained for the duration of our business relationship plus 3 years.</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span><strong>Talent Attraction Baseline Readout requests</strong> — retained for 12 months unless you request deletion sooner. Answers you don't submit stay in your browser until you clear them.</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span><strong>Newsletter and blog subscriptions</strong> — retained until you unsubscribe.</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span><strong>Analytics data</strong> — governed by Google Analytics and Meta retention settings, typically 14–26 months.</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span><strong>CRM records in HubSpot</strong> — retained for the duration of our business relationship plus 3 years.</span>
               </li>
             </ul>
@@ -816,7 +790,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 7
@@ -847,16 +821,16 @@ export default function PrivacyPage() {
             </p>
             <ul className="space-y-2" style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>Secure HTTPS connection across the entire site</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>Access controls limiting who within our team can view collected data</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
-                <span>Use of reputable, security-certified third-party platforms (Google, HubSpot, Meta, Calendly)</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
+                <span>Use of reputable, security-certified third-party platforms (Google, HubSpot, Meta)</span>
               </li>
             </ul>
             <p 
@@ -869,7 +843,7 @@ export default function PrivacyPage() {
               }}
             >
               No method of transmission over the internet is completely secure. While we work to protect your information, we cannot guarantee absolute security. If you believe your information has been compromised, contact us immediately at{' '}
-              <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+              <a href="mailto:hello@thompsoncollective.co" className="text-[#0E5A6A] underline">
                 hello@thompsoncollective.co
               </a>.
             </p>
@@ -888,7 +862,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 8
@@ -919,23 +893,23 @@ export default function PrivacyPage() {
             </p>
             <ul className="space-y-2" style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>Request access to the personal information we hold about you</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>Request correction of inaccurate information</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>Request deletion of your information, subject to legal retention requirements</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>Withdraw consent for email communications at any time by unsubscribing</span>
               </li>
               <li className="flex items-start">
-                <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                 <span>Ask questions about how your data is used</span>
               </li>
             </ul>
@@ -949,7 +923,7 @@ export default function PrivacyPage() {
               }}
             >
               To exercise any of these rights, email us at{' '}
-              <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+              <a href="mailto:hello@thompsoncollective.co" className="text-[#0E5A6A] underline">
                 hello@thompsoncollective.co
               </a>. We will respond within 30 days.
             </p>
@@ -968,7 +942,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 9
@@ -1013,19 +987,19 @@ export default function PrivacyPage() {
               </h3>
               <ul className="space-y-3" style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Right to know</strong> — you may request disclosure of the categories and specific pieces of personal information we have collected about you in the past 12 months, the sources of that information, the business purpose for collecting it, and the categories of third parties with whom we share it.</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Right to delete</strong> — you may request deletion of personal information we have collected about you, subject to certain exceptions (such as information needed to complete a transaction or comply with a legal obligation).</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Right to opt out of sale</strong> — we do not sell personal information. This right is satisfied by our existing practice.</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Right to non-discrimination</strong> — we will not discriminate against you for exercising any of your CCPA rights. Exercising your rights will not affect the quality of service you receive from us.</span>
                 </li>
               </ul>
@@ -1046,7 +1020,7 @@ export default function PrivacyPage() {
               </h3>
               <p style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
                 Email{' '}
-                <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+                <a href="mailto:hello@thompsoncollective.co" className="text-[#0E5A6A] underline">
                   hello@thompsoncollective.co
                 </a>{' '}
                 with the subject line 'California Privacy Request' and describe your request. We will verify your identity before processing and respond within 45 days. If we need additional time (up to 90 days total), we will notify you in writing.
@@ -1092,19 +1066,19 @@ export default function PrivacyPage() {
               </p>
               <ul className="space-y-2" style={{ fontSize: '0.9375rem', lineHeight: 1.7, fontFamily: 'var(--font-sans)', color: '#374151' }}>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Identifiers</strong> — name, email address, IP address</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Commercial information</strong> — service inquiries and engagement history</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Internet or other electronic network activity</strong> — usage data, pages visited, interaction data</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="mr-2" style={{ color: '#117C92', fontWeight: 600 }}>—</span>
+                  <span className="mr-2" style={{ color: '#0E5A6A', fontWeight: 600 }}>—</span>
                   <span><strong>Geolocation data</strong> — approximate location derived from IP address</span>
                 </li>
               </ul>
@@ -1130,7 +1104,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 10
@@ -1172,7 +1146,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 11
@@ -1199,7 +1173,7 @@ export default function PrivacyPage() {
             }}
           >
             Our site is not directed to children under the age of 18. We do not knowingly collect personal information from anyone under 18. If you believe we have inadvertently collected information from a minor, contact us immediately at{' '}
-            <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+            <a href="mailto:hello@thompsoncollective.co" className="text-[#0E5A6A] underline">
               hello@thompsoncollective.co
             </a>{' '}
             and we will delete it promptly.
@@ -1218,7 +1192,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 12
@@ -1272,7 +1246,7 @@ export default function PrivacyPage() {
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: '#117C92',
+                color: '#0E5A6A',
               }}
             >
               Section 13
@@ -1312,12 +1286,12 @@ export default function PrivacyPage() {
               <p><strong>Thompson & Co Collective</strong></p>
               <p>Lake Norman, North Carolina</p>
               <p>
-                <a href="mailto:hello@thompsoncollective.co" className="text-[#117C92] hover:underline">
+                <a href="mailto:hello@thompsoncollective.co" className="text-[#0E5A6A] underline">
                   hello@thompsoncollective.co
                 </a>
               </p>
               <p>
-                <a href="https://thompsoncollective.co" target="_blank" rel="noopener noreferrer" className="text-[#117C92] hover:underline">
+                <a href="https://thompsoncollective.co" target="_blank" rel="noopener noreferrer" className="text-[#0E5A6A] underline">
                   thompsoncollective.co
                 </a>
               </p>
@@ -1345,8 +1319,7 @@ export default function PrivacyPage() {
           >
             Questions about how we handle your information? We're here to help.
           </p>
-          <Link
-            to="/contact"
+          <ConnectLink placement="privacy"
             className="inline-flex items-center justify-center px-8 py-4 bg-white rounded transition-all hover:scale-105 hover:shadow-2xl"
             style={{ 
               minHeight: '56px',
@@ -1355,10 +1328,10 @@ export default function PrivacyPage() {
               fontFamily: 'var(--font-serif)',
               color: '#0A1220',
             }}
-            aria-label="Contact Us"
+            aria-label="Connect"
           >
-            <span>Contact Us</span>
-          </Link>
+            <span>Connect</span>
+          </ConnectLink>
         </div>
       </section>
     </main>

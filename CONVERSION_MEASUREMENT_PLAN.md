@@ -4,7 +4,7 @@
 
 **Form-First Strategy**
 - Primary action: Contact form submission on `/contact` page
-- Secondary action: Calendly booking (text link below form)
+- Secondary action: Direct email (text link below form)
 - All site CTAs route to `/contact` page
 
 ---
@@ -22,7 +22,7 @@ CTA Click ("Contact", "Start Here", etc.)
 Contact Page (/contact)
     ↓
 ┌─────────────┬─────────────┐
-│ Form Fill   │ Calendly    │
+│ Form Fill   │ Email       │
 │ (Primary)   │ (Secondary) │
 └─────────────┴─────────────┘
     ↓
@@ -97,13 +97,9 @@ contact_form_error
   - error_fields: array (e.g., ["email", "company"])
 ```
 
-#### Calendly Events
-```
-calendly_click
-- Triggered: Click on Calendly link
-- Properties:
-  - link_location: string ("contact_page_secondary")
-```
+#### Connect
+
+Use the lets_connect label for intent. Count a form submission only after a successful response.
 
 #### Blog Events
 ```
@@ -255,8 +251,8 @@ All events pushed to dataLayer will automatically be sent to GA4 if GTM is confi
    - Submission rate (submissions / visitors)
    - Dropdown selection distribution ("What do you need help with?")
 
-2. **Calendly Bookings** (Secondary Goal)
-   - Total clicks on Calendly link
+2. **Connect Intent** (Secondary Goal)
+   - Total clicks on Connect
    - Click-through rate from Contact page
 
 3. **CTA Performance**
@@ -307,7 +303,7 @@ All events pushed to dataLayer will automatically be sent to GA4 if GTM is confi
 ### A/B Testing Opportunities
 1. **CTA Copy**
    - "Start Here" vs "Contact Us" vs "Get Started"
-   - "Book a Clarity Call" vs "Schedule a Call"
+   - Connect placement and click-through rate
 
 2. **CTA Placement**
    - Hero only vs Hero + Mid-page + Bottom
@@ -357,7 +353,7 @@ All events pushed to dataLayer will automatically be sent to GA4 if GTM is confi
 ### Follow-Up Sequence
 1. **Day 1-2:** Personalized response
    - Address their specific need ("What do you need help with?")
-   - Offer clarity call
+   - Offer Connect
    - No pitch, just assessment
 
 2. **Day 3-5:** If no response
@@ -539,7 +535,7 @@ if (typeof window !== "undefined" && (window as any).fbq) {
 - [ ] HubSpot hidden fields (UTM tracking)
 - [ ] LinkedIn Insight Tag
 - [ ] Meta Pixel
-- [ ] Calendly event tracking
+- [ ] Connect click tracking
 
 ### Phase 5: Optimization (Ongoing)
 - [ ] Establish baseline metrics (30 days)

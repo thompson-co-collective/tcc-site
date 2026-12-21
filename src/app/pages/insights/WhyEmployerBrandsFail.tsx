@@ -1,43 +1,9 @@
-import { useEffect } from "react";
+
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { CtaPair } from "../../components/CtaPair";
+
 
 export default function WhyEmployerBrandsFail() {
-  useEffect(() => {
-    // Add Article Schema
-    const articleSchema = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Why Most Employer Brands Fail Before They Launch",
-      "description": "The problem usually isn't the creative. It's that the narrative was never pressure-tested against what candidates actually experience. Here's where the gap starts — and how to close it before launch day.",
-      "author": {
-        "@type": "Person",
-        "name": "Candice Thompson"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Thompson & Co Collective",
-        "url": "https://thompsoncollective.co"
-      },
-      "datePublished": "2024-04-02",
-      "url": "https://thompsoncollective.co/insights/why-employer-brands-fail"
-    };
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(articleSchema);
-    script.id = 'article-schema';
-    document.head.appendChild(script);
-
-    return () => {
-      const existingScript = document.getElementById('article-schema');
-      if (existingScript) {
-        document.head.removeChild(existingScript);
-      }
-    };
-  }, []);
-
   return (
     <main id="main-content" className="pt-24 pb-20">
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -69,7 +35,7 @@ export default function WhyEmployerBrandsFail() {
             The problem usually isn't the creative. It's that the narrative was never pressure-tested against what candidates actually experience. Here's where the gap starts — and how to close it before launch day.
           </p>
           <div className="mt-6 text-sm text-gray-500">
-            By Candice Thompson • April 2, 2024
+            By Candice Thompson
           </div>
         </header>
 
@@ -145,7 +111,7 @@ export default function WhyEmployerBrandsFail() {
           <h2>The Outcome</h2>
           
           <p>
-            When your employer brand narrative is grounded in reality, the campaign doesn't just look good — it drives results. Candidates who encounter a consistent experience from first impression to offer acceptance are 3x more likely to accept your offer.
+            Compare what candidates hear in interviews with what they encounter after joining. Review offer declines and early departures by role before attributing any change to the campaign.
           </p>
           
           <p>
@@ -155,7 +121,7 @@ export default function WhyEmployerBrandsFail() {
 
         {/* CTA */}
         <div className="mt-16">
-          <CtaPair />
+          <p className="mt-10 mb-6"><a className="underline text-[#0E5A6A] font-semibold" href="/employer-brand">Test your employer promise against candidate experience →</a></p>
         </div>
       </article>
     </main>

@@ -1,3 +1,6 @@
+import { ServiceInquiry } from "../components/ServiceInquiry";
+import { trackEvent } from "../lib/analytics";
+import { ConnectLink } from "../components/SiteDialogs";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, ChevronUp } from "lucide-react";
@@ -10,13 +13,11 @@ export default function AttractionDiagnosticPage() {
     const startTime = Date.now();
     return () => {
       const timeOnPage = Math.floor((Date.now() - startTime) / 1000);
-      if (typeof window !== "undefined" && (window as any).gtag) {
-        (window as any).gtag("event", "time_on_page", {
+      trackEvent("time_on_page", {
           event_category: "engagement",
           page: "/attraction-diagnostic",
           event_label: `${timeOnPage}s`,
         });
-      }
     };
   }, []);
 
@@ -36,14 +37,12 @@ export default function AttractionDiagnosticPage() {
   }, [location]);
 
   const trackCta = (label: string, destination: string) => {
-    if (typeof window !== "undefined" && (window as any).gtag) {
-      (window as any).gtag("event", "cta_primary_clicked", {
-        event_category: "conversion",
+    trackEvent(destination === "#inquiry" ? "cta_primary_clicked" : "cta_secondary_clicked", {
+        event_category: "engagement",
         event_label: label,
-        cta_destination: destination,
+        cta_destination: destination, cta_location:"diagnostic", cta_label: destination === "#inquiry" ? "lets_connect" : "get_your_baseline",
         page: "/attraction-diagnostic",
       });
-    }
   };
 
   const deliverables = [
@@ -169,14 +168,14 @@ export default function AttractionDiagnosticPage() {
         "Not as part of the diagnostic. The diagnostic tells us whether your EVP is defensible, where the gaps are, and what claims need better proof or tighter scope. EVP development is a separate engagement — and one that's significantly more effective when it follows a diagnostic rather than preceding it.",
     },
     {
-      question: "What should we do before the call?",
+      question: "What should we bring to our first conversation?",
       answer:
-        "Nothing required. If you've completed the Talent Attraction Baseline, bring your Alignment Profile. If you have existing EVP documentation, channel data, or recent candidate feedback, have it on hand. But the clarity call is a conversation — we'll tell you what we need once we understand your situation.",
+        "Nothing required. If you've completed the Talent Attraction Baseline, bring your Alignment Profile. If you have existing EVP documentation, channel data, or recent candidate feedback, have it on hand. We’ll let you know what else would help once we understand your situation.",
     },
     {
       question: "How is this priced?",
       answer:
-        "Scoped based on complexity, access, and role families. Pricing is confirmed after the clarity call, once we understand what we're actually looking at. We don't publish fixed rates because scope variability is real — but we're direct about numbers once we have enough context to be accurate.",
+        "Scoped based on complexity, access, and role families. Pricing is confirmed after our first conversation, once we understand what we're actually looking at. We don't publish fixed rates because scope variability is real — but we're direct about numbers once we have enough context to be accurate.",
     },
   ];
 
@@ -186,7 +185,7 @@ export default function AttractionDiagnosticPage() {
     fontWeight: 600,
     letterSpacing: "0.1em",
     textTransform: "uppercase" as const,
-    color: "#117C92",
+    color: "#0E5A6A",
   };
 
   const sharedH2Style = {
@@ -240,7 +239,7 @@ export default function AttractionDiagnosticPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left — 7 cols */}
             <div className="lg:col-span-7">
-              <div className="mb-4" style={{ ...sharedLabelStyle, color: "#117C92" }}>
+              <div className="mb-4" style={{ ...sharedLabelStyle, color: "#8CDEED" }}>
                 Diagnostic Entry Point
               </div>
               <h1
@@ -282,8 +281,7 @@ export default function AttractionDiagnosticPage() {
               </p>
               {/* CTA Row */}
               <div className="flex flex-wrap gap-4">
-                <Link
-                  to="/contact"
+                <ConnectLink placement="diagnostic"
                   className="inline-flex items-center px-6 py-3 rounded text-white transition-all hover:shadow-2xl hover:scale-105 relative group overflow-hidden"
                   style={{
                     background: "linear-gradient(135deg, #117C92, #0E5A6A)",
@@ -293,12 +291,12 @@ export default function AttractionDiagnosticPage() {
                     fontSize: "1.0625rem",
                     minHeight: "48px",
                   }}
-                  onClick={() => trackCta("Schedule a clarity call", "/contact")}
-                  aria-label="Schedule a clarity call"
+                  onClick={() => trackCta("Discuss the Diagnostic", "#inquiry")}
+
                 >
-                  <span className="relative z-10">Schedule a clarity call →</span>
+                  <span className="relative z-10">Discuss the Diagnostic →</span>
                   <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
-                </Link>
+                </ConnectLink>
                 <Link
                   to="/talent-attraction-baseline"
                   className="inline-flex items-center px-6 py-3 rounded transition-all hover:bg-white/10"
@@ -311,7 +309,7 @@ export default function AttractionDiagnosticPage() {
                     minHeight: "48px",
                   }}
                   onClick={() => trackCta("Get your baseline", "/talent-attraction-baseline")}
-                  aria-label="Get your Talent Attraction Baseline"
+
                 >
                   Get your baseline →
                 </Link>
@@ -335,7 +333,7 @@ export default function AttractionDiagnosticPage() {
                     fontWeight: 600,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",
-                    color: "#117C92",
+                    color: "#8CDEED",
                   }}
                 >
                   What this gives you
@@ -349,7 +347,7 @@ export default function AttractionDiagnosticPage() {
                   <div key={i} className="flex items-start gap-3 mb-4 last:mb-0">
                     <span
                       style={{
-                        color: "#117C92",
+                        color: "#8CDEED",
                         fontSize: "0.5rem",
                         marginTop: "7px",
                         flexShrink: 0,
@@ -394,7 +392,7 @@ export default function AttractionDiagnosticPage() {
                   <div key={i} className="flex items-start gap-3">
                     <span
                       style={{
-                        color: "#117C92",
+                        color: "#0E5A6A",
                         fontSize: "0.5rem",
                         marginTop: "7px",
                         flexShrink: 0,
@@ -462,7 +460,7 @@ export default function AttractionDiagnosticPage() {
                     fontFamily: "var(--font-sans)",
                     fontSize: "0.875rem",
                     lineHeight: 1.55,
-                    color: "#6B7280",
+                    color: "#4B5563",
                   }}
                 >
                   {d.body}
@@ -498,7 +496,7 @@ export default function AttractionDiagnosticPage() {
               <div key={i} className="flex items-start gap-3 mb-3 last:mb-0">
                 <span
                   style={{
-                    color: "#117C92",
+                    color: "#0E5A6A",
                     fontSize: "0.5rem",
                     marginTop: "7px",
                     flexShrink: 0,
@@ -536,7 +534,7 @@ export default function AttractionDiagnosticPage() {
                   fontFamily: "var(--font-sans)",
                   fontSize: "0.875rem",
                   lineHeight: 1.6,
-                  color: "#9CA3AF",
+                  color: "#4B5563",
                   fontStyle: "italic",
                 }}
               >
@@ -577,7 +575,7 @@ export default function AttractionDiagnosticPage() {
                             fontWeight: 600,
                             letterSpacing: "0.08em",
                             textTransform: "uppercase",
-                            color: "#117C92",
+                            color: "#0E5A6A",
                           }}
                         >
                           {step.week}
@@ -598,7 +596,7 @@ export default function AttractionDiagnosticPage() {
                             fontFamily: "var(--font-sans)",
                             fontSize: "0.9375rem",
                             lineHeight: 1.6,
-                            color: "#6B7280",
+                            color: "#4B5563",
                           }}
                         >
                           {step.body}
@@ -632,7 +630,7 @@ export default function AttractionDiagnosticPage() {
                   <div key={i} className="flex items-start gap-3">
                     <span
                       style={{
-                        color: "#117C92",
+                        color: "#0E5A6A",
                         fontSize: "0.5rem",
                         marginTop: "7px",
                         flexShrink: 0,
@@ -687,7 +685,7 @@ export default function AttractionDiagnosticPage() {
                   <div key={i} className="flex items-start gap-3">
                     <span
                       style={{
-                        color: "#117C92",
+                        color: "#0E5A6A",
                         fontSize: "0.5rem",
                         marginTop: "7px",
                         flexShrink: 0,
@@ -731,7 +729,7 @@ export default function AttractionDiagnosticPage() {
                   <div key={i} className="flex items-start gap-3">
                     <span
                       style={{
-                        color: "#9CA3AF",
+                        color: "#4B5563",
                         fontSize: "0.5rem",
                         marginTop: "7px",
                         flexShrink: 0,
@@ -744,7 +742,7 @@ export default function AttractionDiagnosticPage() {
                         fontFamily: "var(--font-sans)",
                         fontSize: "0.9375rem",
                         lineHeight: 1.6,
-                        color: "#6B7280",
+                        color: "#4B5563",
                       }}
                     >
                       {item}
@@ -766,7 +764,7 @@ export default function AttractionDiagnosticPage() {
           <div className="max-w-3xl mb-14">
             <div
               className="mb-4"
-              style={{ ...sharedLabelStyle, color: "#117C92" }}
+              style={{ ...sharedLabelStyle, color: "#8CDEED" }}
             >
               What happens next
             </div>
@@ -854,7 +852,7 @@ export default function AttractionDiagnosticPage() {
                   >
                     {faq.question}
                   </span>
-                  <span className="flex-shrink-0 mt-0.5 text-[#117C92]">
+                  <span className="flex-shrink-0 mt-0.5 text-[#0E5A6A]">
                     {openFaq === i ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
                   </span>
                 </button>
@@ -865,7 +863,7 @@ export default function AttractionDiagnosticPage() {
                         fontFamily: "var(--font-sans)",
                         fontSize: "0.9375rem",
                         lineHeight: 1.7,
-                        color: "#6B7280",
+                        color: "#4B5563",
                       }}
                     >
                       {faq.answer}
@@ -887,7 +885,7 @@ export default function AttractionDiagnosticPage() {
         }}
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="mb-4" style={{ ...sharedLabelStyle, color: "#117C92" }}>
+          <div className="mb-4" style={{ ...sharedLabelStyle, color: "#8CDEED" }}>
             Ready to begin
           </div>
           <h2
@@ -915,8 +913,7 @@ export default function AttractionDiagnosticPage() {
             We'll show you what's working, what's breaking, and what to fix first.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              to="/contact"
+            <ConnectLink placement="diagnostic"
               className="inline-flex items-center px-8 py-3 rounded text-white transition-all hover:shadow-2xl hover:scale-105 relative group overflow-hidden"
               style={{
                 background: "linear-gradient(135deg, #117C92, #0E5A6A)",
@@ -926,12 +923,12 @@ export default function AttractionDiagnosticPage() {
                 fontSize: "1.0625rem",
                 minHeight: "48px",
               }}
-              onClick={() => trackCta("Schedule a clarity call", "/contact")}
-              aria-label="Schedule a clarity call"
+              onClick={() => trackCta("Discuss the Diagnostic", "#inquiry")}
+
             >
-              <span className="relative z-10">Schedule a clarity call →</span>
+              <span className="relative z-10">Discuss the Diagnostic →</span>
               <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
-            </Link>
+            </ConnectLink>
             <Link
               to="/talent-attraction-baseline"
               className="inline-flex items-center px-8 py-3 rounded transition-all hover:bg-white/10"
@@ -944,13 +941,14 @@ export default function AttractionDiagnosticPage() {
                 minHeight: "48px",
               }}
               onClick={() => trackCta("Get your baseline", "/talent-attraction-baseline")}
-              aria-label="Get your Talent Attraction Baseline"
+
             >
               Get your baseline →
             </Link>
           </div>
         </div>
       </section>
+    <ServiceInquiry servicePage="/attraction-diagnostic" intro="Tell us which roles or markets are under pressure. We’ll confirm what evidence is available and scope a paid review. You can start here without completing the Baseline." />
     </main>
   );
 }

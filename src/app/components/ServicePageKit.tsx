@@ -16,7 +16,7 @@ linear-gradient(135deg, #010308 0%, #02050b 18%, #040912 42%, #08131d 68%, #0d2a
 
 export const DARK_BAND = "linear-gradient(135deg, #0A1220, #0E5A6A)";
 
-/** Scrolls to a hash target (e.g. #book) after route render, offset for the fixed header. */
+/** Scrolls to a hash target (e.g. #inquiry) after route render, offset for the fixed header. */
 export function useHashScroll() {
   const location = useLocation();
   useEffect(() => {
@@ -33,19 +33,9 @@ export function useHashScroll() {
   }, [location]);
 }
 
-/** Injects JSON-LD for the lifetime of the page, matching the pattern used on other pages. */
+/** Render the identical graph during pre-rendering and client navigation. */
 export function useJsonLd(schemas: object[]) {
-  useEffect(() => {
-    const nodes = schemas.map((schema) => {
-      const script = document.createElement("script");
-      script.type = "application/ld+json";
-      script.text = JSON.stringify(schema);
-      document.head.appendChild(script);
-      return script;
-    });
-    return () => nodes.forEach((node) => node.remove());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schemas).replace(/</g, "\\u003c")}} />;
 }
 
 export function serviceSchema(path: string, name: string, description: string, serviceType: string) {
@@ -63,6 +53,7 @@ export function serviceSchema(path: string, name: string, description: string, s
         audienceType: "CHROs, talent acquisition and employer brand leaders",
       },
       provider: {
+        "@id": SITE_URL + "/#organization",
         "@type": "ProfessionalService",
         name: "Thompson & Co Collective",
         url: SITE_URL,
@@ -171,8 +162,6 @@ export function ServiceHero({ eyebrow, breadcrumb, title, lead, audience }: Serv
         </p>
         <CtaPair
           variant="light"
-          cta1Label="Book a 20-minute clarity call"
-          cta1To="#book"
           location="hero"
         />
         {audience && (
