@@ -37,9 +37,9 @@ export function GlobalFooter() {
               <img
                 src={LOGO_SRC}
                 alt=""
-                className="block h-[20px] w-auto"
-                width={Math.round(20 * LOGO_RATIO)}
-                height={20}
+                className="block h-[16px] w-auto"
+                width={Math.round(16 * LOGO_RATIO)}
+                height={16}
                 loading="lazy"
               />
             </Link>
@@ -47,7 +47,7 @@ export function GlobalFooter() {
               className="mt-5"
               style={{
                 fontFamily: "Georgia, serif",
-                fontSize: "16px",
+                fontSize: "14px",
                 fontStyle: "italic",
                 lineHeight: 1.6,
                 color: "var(--tcc-nav-text)",

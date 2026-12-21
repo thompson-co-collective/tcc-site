@@ -234,7 +234,7 @@
 .tcc-nav-link {
   display: inline-flex; align-items: center; gap: 0.375rem;
   padding: 0.5rem 0; border-bottom: 2px solid transparent;
-  font-family: var(--font-sans); font-size: 15px; font-weight: 500; letter-spacing: 0.005em;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: 0.005em;
   color: var(--tcc-nav-text); transition: color 150ms ease, border-color 150ms ease;
 }
 .tcc-nav-link:hover, .tcc-nav-link[aria-expanded="true"] { color: var(--tcc-nav-text-strong); }
@@ -244,9 +244,9 @@
   outline: 2px solid var(--tcc-nav-focus); outline-offset: 3px; border-radius: 2px;
 }
 .tcc-nav-cta {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 1.125rem;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 1rem;
   background: var(--tcc-nav-accent); color: var(--tcc-nav-text-strong); border-radius: var(--tcc-nav-radius);
-  font-family: var(--font-sans); font-size: 14px; font-weight: 600; letter-spacing: 0.01em;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
   transition: background-color 150ms ease;
 }
 .tcc-nav-cta:hover { background: var(--tcc-nav-accent-hover); }
@@ -257,25 +257,25 @@
 }
 .tcc-nav-item {
   display: block; padding: 0.75rem 1.5rem; white-space: nowrap; border-left: 2px solid transparent;
-  font-family: var(--font-sans); font-size: 15px; font-weight: 400; color: var(--tcc-nav-text);
+  font-family: var(--font-sans); font-size: 13.5px; font-weight: 400; color: var(--tcc-nav-text);
   transition: background-color 150ms ease, color 150ms ease;
 }
 .tcc-nav-item:hover, .tcc-nav-item:focus-visible { background: var(--tcc-nav-hover-bg); color: var(--tcc-nav-text-strong); }
 .tcc-nav-item[aria-current="page"] { border-left-color: var(--tcc-nav-accent-light); color: var(--tcc-nav-text-strong); font-weight: 500; }
 .tcc-nav-overview {
   display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.625rem 0;
-  font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--tcc-nav-accent-light);
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--tcc-nav-accent-light);
 }
 .tcc-nav-overview:hover { color: var(--tcc-nav-text-strong); }
 .tcc-nav-divider { margin: 0.375rem 1.5rem 0; padding-top: 0.25rem; border-top: 1px solid var(--tcc-nav-border); }
 .tcc-footer { background: var(--tcc-nav-bg); color: var(--tcc-nav-text); }
 .tcc-footer-heading {
-  margin-bottom: 1rem; font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+  margin-bottom: 1rem; font-family: var(--font-sans); font-size: 10px; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--tcc-nav-accent-light);
 }
-.tcc-footer-link { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; color: var(--tcc-nav-text); transition: color 150ms ease; }
+.tcc-footer-link { font-family: var(--font-sans); font-size: 13px; line-height: 1.5; color: var(--tcc-nav-text); transition: color 150ms ease; }
 .tcc-footer-link:hover { color: var(--tcc-nav-accent-light); }
-.tcc-footer-muted { font-family: var(--font-sans); font-size: 13px; color: var(--tcc-nav-text-muted); }
+.tcc-footer-muted { font-family: var(--font-sans); font-size: 12px; color: var(--tcc-nav-text-muted); }
 .tcc-footer-icon { display: inline-flex; width: 20px; height: 20px; color: var(--tcc-nav-text-muted); transition: color 150ms ease; }
 .tcc-footer-icon:hover { color: var(--tcc-nav-accent-light); }
 .tcc-footer-icon svg { width: 20px; height: 20px; }
@@ -283,7 +283,7 @@
   .tcc-nav-link, .tcc-nav-cta, .tcc-nav-item, .tcc-footer-link, .tcc-footer-icon { transition: none; }
 }
 .tcc-footer-utility {
-  font-family: var(--font-sans); font-size: 13px; font-weight: 400; color: var(--tcc-nav-text-muted);
+  font-family: var(--font-sans); font-size: 12px; font-weight: 400; color: var(--tcc-nav-text-muted);
   background: none; border: 0; padding: 0; cursor: pointer; transition: color 150ms ease;
 }
 .tcc-footer-utility:hover { color: var(--tcc-nav-accent-light); }

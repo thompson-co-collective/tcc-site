@@ -193,7 +193,7 @@ export function GlobalHeader() {
         <button
           type="button"
           className="w-full flex items-center justify-between py-4 text-left"
-          style={{ fontFamily: "var(--font-sans)", fontSize: "1.125rem", fontWeight: 500, minHeight: "48px", color: "var(--tcc-nav-text-strong)" }}
+          style={{ fontFamily: "var(--font-sans)", fontSize: "1rem", fontWeight: 500, minHeight: "48px", color: "var(--tcc-nav-text-strong)" }}
           aria-expanded={open}
           aria-controls={`mobile-${id}`}
           onClick={() => setMobileGroup(open ? null : id)}
@@ -211,7 +211,7 @@ export function GlobalHeader() {
                   className={`block py-3 pl-4 ${current ? "font-semibold" : "hover:opacity-100"}`}
                   style={{
                     fontFamily: "var(--font-sans)",
-                    fontSize: "1rem",
+                    fontSize: "0.9375rem",
                     color: current ? "var(--tcc-nav-text-strong)" : "var(--tcc-nav-text)",
                     borderLeft: current ? "2px solid var(--tcc-nav-accent-light)" : "2px solid transparent",
                     minHeight: "44px",
@@ -237,9 +237,9 @@ export function GlobalHeader() {
             <img
               src={LOGO_SRC}
               alt=""
-              className="block h-[20px] sm:h-[22px] lg:h-[26px] w-auto"
-              width={Math.round(26 * LOGO_RATIO)}
-              height={26}
+              className="block h-[16px] sm:h-[18px] lg:h-[20px] w-auto"
+              width={Math.round(20 * LOGO_RATIO)}
+              height={20}
             />
           </Link>
 
@@ -302,7 +302,7 @@ export function GlobalHeader() {
             style={{ background: "var(--tcc-nav-bg)" }}
           >
             <div className="flex justify-between px-4 h-16 items-center" style={{ borderBottom: "1px solid var(--tcc-nav-border)" }}>
-              <img src={LOGO_SRC} alt="" aria-hidden="true" className="block h-[18px] w-auto" />
+              <img src={LOGO_SRC} alt="" aria-hidden="true" className="block h-[16px] w-auto" />
               <button
                 type="button"
                 className="p-2 text-white hover:bg-white/10 rounded"
@@ -321,7 +321,7 @@ export function GlobalHeader() {
                   <Link
                     to={INSIGHTS.to}
                     className="block py-4"
-                    style={{ fontFamily: "var(--font-sans)", fontSize: "1.125rem", fontWeight: 500, minHeight: "48px", color: "var(--tcc-nav-text-strong)" }}
+                    style={{ fontFamily: "var(--font-sans)", fontSize: "1rem", fontWeight: 500, minHeight: "48px", color: "var(--tcc-nav-text-strong)" }}
                     aria-current={isCurrent(INSIGHTS, location.pathname, location.hash) ? "page" : undefined}
                     data-nav-location="mobile_menu"
                   >
@@ -332,7 +332,7 @@ export function GlobalHeader() {
               <Link
                 to={PRIMARY_CTA.to}
                 className="tcc-nav-cta mt-6 w-full"
-                style={{ minHeight: "52px", fontSize: "1rem" }}
+                style={{ minHeight: "48px", fontSize: "0.9375rem" }}
                 data-cta-label="lets_connect"
                 data-cta-location="mobile_menu"
                 data-cta-type="primary"
