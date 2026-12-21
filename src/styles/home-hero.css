@@ -492,3 +492,14 @@ main article a:hover{text-decoration:underline}
 }
 .tcc-home .cookie-settings[open] h2 {font-size:1.6rem;color:#fff}
 .tcc-home .cookie-settings[open] p {color:#fff}
+
+/* On small screens show first-visit controls above the content, never over a form. */
+@media(max-width:899px), (max-height:639px){
+  #top:has(.cookie-note.first-visit):not(:has(.tcc-baseline)) {padding-top:112px}
+  #top:has(.cookie-note.first-visit):not(:has(.tcc-baseline)) .cookie-note.first-visit {
+    position:absolute;top:var(--head);left:0;right:0;z-index:10;gap:6px;justify-content:center;padding:8px;
+    font-size:13px;line-height:1.35;text-align:center
+  }
+  .site-footer .cookie-note.first-visit span{width:100%}
+  .site-footer .cookie-note.first-visit button{min-height:44px;padding:6px 9px}
+}

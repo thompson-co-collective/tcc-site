@@ -402,7 +402,7 @@ export default function AboutPage() {
                   }}
                 >
                   Talent acquisition sits at the intersection of brand, technology, and spend. Most
-                  organisations are navigating that intersection without a reliable map — systems
+                  organizations are navigating that intersection without a reliable map — systems
                   that don't connect, media budgets without attribution, candidate experiences that
                   quietly drift from what the brand promises.
                 </p>
@@ -971,7 +971,7 @@ export default function AboutPage() {
                 fontWeight: 700,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "#0E5A6A",
+                color: "#8CDEED",
               }}
             >
               HOW WE SHOW UP
@@ -994,16 +994,16 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
             {[
               {
+                title: "Excellence as the Floor",
+                copy: "We check the evidence behind a recommendation, its purpose and who will own it before it reaches a client.",
+              },
+              {
                 title: "Relentless Curiosity",
-                copy: "The industry is moving — AI, governance, compliance, candidate behaviour. We stay at the pulse of it because our clients need a partner who already knows what's coming, not one catching up after it arrives.",
+                copy: "We question assumptions and investigate the cause of a hiring problem. If the evidence changes, we revisit the recommendation.",
               },
               {
-                title: "The Collective is Real",
-                copy: "We win together and lose together — with each other and with our clients. If we don't have the answer, we have the collective and the drive to find it. That's not a hedge. It's how we're built.",
-              },
-              {
-                title: "Transparency, Even When It's Uncomfortable",
-                copy: "We say what we see. Before scope is defined, during the work, and after it. If something isn't working, you'll hear it from us first — not discover it six months later in the data.",
+                title: "Transparency",
+                copy: "We surface problems early and explain performance, investment choices and trade-offs. We distinguish what we know from what still needs testing.",
               },
             ].map(({ title, copy }) => (
               <div
@@ -1045,12 +1045,12 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl">
             {[
               {
-                title: "Excellence as the Floor",
-                copy: "The standard isn't negotiable. Not because we're precious about it — because our clients are trusting us with work that directly impacts how talent finds, evaluates, and chooses them.",
+                title: "The Collective is Real",
+                copy: "We invite challenge from clients, partners and practitioners, share credit and take responsibility together for the work.",
               },
               {
                 title: "We Keep It Human",
-                copy: "We laugh, often. We work harder because of it. We show up as full people — because that's the only way to build a partnership that actually holds. Good business and good citizenship have never been competing values.",
+                copy: "We consider the people behind each hiring decision. Technology should make it easier for a candidate to understand the job and reach a person when it matters.",
               },
             ].map(({ title, copy }) => (
               <div

@@ -9,7 +9,7 @@ export function GlobalFooter() {
   const [ask,setAsk]=useState(false);
   const [top,setTop]=useState(false);
   useEffect(()=>{
-    const update = () => setTop(window.scrollY < 40 && !location.hash);
+    const update = () => setTop((window.matchMedia("(max-width:899px), (max-height:639px)").matches || (window.scrollY < 40 && !location.hash)) && !document.querySelector(".tcc-baseline"));
     update();
     window.addEventListener("scroll",update,{passive:true});
     return ()=>window.removeEventListener("scroll",update);
@@ -20,7 +20,7 @@ export function GlobalFooter() {
     try { setAsk(!localStorage.getItem("tcc_optional")); } catch { setAsk(true); }
     setOptional(optionalTracking());
   },[]);
-  function openCookiePreferences() {setOptional(optionalTracking()); dialog.current?.showModal();}
+  function openCookiePreferences() {setOptional(ask || optionalTracking()); dialog.current?.showModal();}
   function save(enabled:boolean) {
     try {
       localStorage.setItem("tcc_optional",enabled?"yes":"no");

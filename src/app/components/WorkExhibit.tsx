@@ -6,7 +6,7 @@ const exhibits = {
   },
   attribution: {
     title:"Attribution & measurement", file:"attribution-measurement",
-    caption:"About 70,000 rows across 25 fields were rebuilt to connect spend to requisitions, applications and hires. The team could then report source of hire and cost per hire against media spend.",
+    caption:"The team rebuilt about 70,000 weekly reporting rows across 25 fields to connect spend to requisitions, applications and hires. The team could then report source of hire and cost per hire against media spend.",
     alt:"Six measurement layers connect the ATS, requisition distribution, media, candidate experience, tracking and reporting."
   }
 };
@@ -19,5 +19,6 @@ export function WorkExhibit({type}:{type:keyof typeof exhibits}) {
       <span className="inline-block underline text-[#0E5A6A] mt-4">Open {work.title} at full size (new tab)</span>
     </a>
     <figcaption className="max-w-3xl mt-3 text-[#384655]"><strong>Candice Thompson · Prior agency work at Shaker Recruitment Marketing.</strong> {work.caption}</figcaption>
+    {type === "attribution" && <a href="https://candice.thompsoncollective.co/hr-tech/" className="inline-block underline text-[#0E5A6A] mt-3">Read the source-to-hire case study</a>}
   </figure>;
 }
