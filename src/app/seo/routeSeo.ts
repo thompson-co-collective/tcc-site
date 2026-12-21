@@ -33,7 +33,7 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
   "/": {
     title: "Thompson & Co Collective – Employer Brand & Recruitment Marketing",
     description:
-      "Thompson & Co Collective aligns employer brand, recruitment marketing and candidate experience through evidence-led strategy, media governance and measurement.",
+      "Senior employer brand and recruitment marketing consultants helping talent acquisition teams connect candidate experience, media investment and hiring outcomes.",
     socialImage: {
       url: `${SITE_URL}${HOME_HERO.socialImage}`,
       alt: HOME_HERO.imageDescription,

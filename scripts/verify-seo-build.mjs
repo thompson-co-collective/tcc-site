@@ -67,8 +67,8 @@ if (pictureSrcsets.length !== 2 ||
   failures.push("/: responsive hero picture, matched preloads, decorative alt or image priority missing");
 }
 if (!homeHtml.includes('id="home-hero-title"') ||
-    !homeHtml.includes("Schedule a conversation") ||
-    !homeHtml.includes("Get your baseline")) {
+    !homeHtml.includes("Connect") || !homeHtml.includes('href="/contact"') ||
+    !homeHtml.includes("Start the free Baseline") || !homeHtml.includes('href="/talent-attraction-baseline"')) {
   failures.push("/: homepage headline or CTAs missing from prerendered HTML");
 }
 const heroUrls = new Set(pictureSrcsets.flatMap((srcset) =>
@@ -80,6 +80,18 @@ for (const url of heroUrls) {
   } catch {
     failures.push(`/: missing responsive hero asset ${url}`);
   }
+}
+
+for (const [, path] of homeHtml.matchAll(/<img\b[^>]*?\ssrc="(\/assets\/home-v2\/[^"]+)"/g)) {
+  try {
+    await access(join(outputDirectory, path.slice(1)));
+  } catch {
+    failures.push(`/: missing homepage image ${path}`);
+  }
+}
+if (homeHtml.includes("drive.google.com") || homeHtml.includes("docs.google.com") ||
+    homeHtml.includes("Homepage review only")) {
+  failures.push("/: private review links appeared in the public homepage");
 }
 
 const social = homeHtml.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
@@ -103,13 +115,15 @@ try {
   const graph = JSON.parse(match?.[1] || "{}")["@graph"];
   const faq = graph.find((item) => item["@type"]?.includes("FAQPage"));
   const documentBody = homeHtml.replace(match[0], "");
+  const answers = [...documentBody.matchAll(/<details\b[^>]*>[\s\S]*?<\/summary>([\s\S]*?)<\/details>/g)]
+    .map(([, body]) => body.replace(/<[^>]+>/g, "").trim());
   const encode = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;")
     .replaceAll("'", "&#x27;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
   if (!graph.some((item) => item["@type"] === "Organization") ||
       !graph.some((item) => item["@type"] === "WebSite") ||
       !graph.some((item) => item["@type"] === "ImageObject") ||
-      !faq || faq.mainEntity.length !== 8 ||
-      !faq.mainEntity.every((item) => documentBody.includes(encode(item.acceptedAnswer.text)))) {
+      !faq || faq.mainEntity.length !== 9 || answers.length !== faq.mainEntity.length ||
+      !faq.mainEntity.every((item, i) => answers[i] === encode(item.acceptedAnswer.text))) {
     failures.push("/: prerendered entity graph or visible-on-expansion FAQ answers are incomplete");
   }
 } catch {
@@ -117,7 +131,8 @@ try {
 }
 const innerHtml = await readFile(join(outputDirectory, "about.html"), "utf8");
 if (innerHtml.includes("tcc-home-hero-social-v1.jpg") ||
-    innerHtml.includes('imagesrcset="/assets/tcc-home-hero')) {
+    innerHtml.includes('imagesrcset="/assets/tcc-home-hero') ||
+    innerHtml.includes('imagesrcset="/assets/home-v2/')) {
   failures.push("/about: homepage-specific image metadata/preload leaked into inner route");
 }
 

@@ -1,1678 +1,332 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/ui/accordion";
-import { CtaPair } from "../components/CtaPair";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HOME_HERO } from "../seo/homeHero";
 import { SITE_URL, ROUTE_SEO } from "../seo/routeSeo";
-import logoStacked from "../../assets/logo-stacked.png";
-import ampersandWhite from "../../assets/ampersand-white.png";
+import { HomeHeader, HomeFooter } from "./HomeNavigation";
+import { HomeDialogs, HomeLink } from "./HomeDialogs";
+
+const faqs = [
+  {
+    "question": "What does Thompson & Co Collective do?",
+    "answer": "Thompson & Co Collective is a senior-led talent attraction consultancy. We help talent acquisition and employer brand teams at mid-market and enterprise organizations align employer brand and candidate experience, recruitment marketing and media, and recruitment technology and analytics, through project, interim or fractional engagements."
+  },
+  {
+    "question": "Can you work alongside our team or agency?",
+    "answer": "Yes. We start by agreeing on who owns strategy, creative, media and reporting. We can lead a workstream, advise the people already responsible or provide specialist support directly to your agency."
+  },
+  {
+    "question": "Can we start with a specific project?",
+    "answer": "Yes. If you have a defined brief, we can agree on scope, milestones and a handoff directly. Examples include an EVP refresh, a launch media plan or an audit of source tracking."
+  },
+  {
+    "question": "How do fractional and interim leadership differ?",
+    "answer": "Fractional leadership provides recurring senior support on an agreed schedule. Interim leadership covers day-to-day responsibilities through a vacancy or transition, with a handoff to the incoming lead."
+  },
+  {
+    "question": "Do we need an Attraction Diagnostic?",
+    "answer": "No. If the brief is clear, we can scope the work directly. The free Talent Attraction Baseline gives you a self-assessment. The paid Attraction Diagnostic examines your actual materials, channels and candidate journey when the source of a problem is unclear."
+  },
+  {
+    "question": "How are engagements priced?",
+    "answer": "For a defined project, we agree on deliverables, milestones and a fee. Interim leadership is scoped to the responsibilities and transition period. Fractional support is based on the time and decisions you need someone to own each month."
+  },
+  {
+    "question": "How will we measure progress?",
+    "answer": "We establish a baseline by role, location or audience. A media review might compare cost per qualified applicant, interview progression and starts. For an employer brand launch, we would look first at reach and consideration among the people you need to hire."
+  },
+  {
+    "question": "What stays with our team after launch?",
+    "answer": "We agree on the handoff at the outset. Depending on the work, that can include a library of supported employer claims, channel decision rules or a reporting framework. Each needs a named owner and a date for review."
+  },
+  {
+    "question": "What should I bring to our first conversation?",
+    "answer": "Bring one decision you need to make and what prompted it. A hard-to-fill role, a budget question or a gap in leadership is enough to start. You can leave confidential data out of the first conversation."
+  }
+];
 
 export default function HomePage() {
-  const faqs = [
-    {
-      question: "What does an employer brand consultant do?",
-      answer: "An employer brand consultant builds the strategic foundation that makes talent attraction work — aligning your employee value proposition, recruitment marketing, and candidate experience so every touchpoint tells a consistent, credible story. At Thompson & Co Collective, that means more than recommendations. We build operating systems: EVP architecture, messaging frameworks, channel governance, and proof structures that hold up in search, in AI-assisted candidate research, and in the room with leadership. The work is grounded in a diagnostic audit before any strategy is defined — so every recommendation is based on your current reality, not assumptions."
-    },
-    {
-      question: "What is an employee value proposition and why does it matter for hiring?",
-      answer: "An employee value proposition (EVP) is the structured promise an organization makes to current and prospective employees — the sum of what you offer in exchange for their skills, time, and commitment. A well-developed EVP is the strategic core of employer brand — it defines what makes your organization a distinct place to work and provides the foundation for every piece of candidate-facing content, job ad, and recruitment marketing campaign. When an EVP is vague, unverifiable, or inconsistent across channels, it creates a credibility gap that costs organizations qualified applicants and offer acceptances. We develop EVPs grounded in evidence — so the claims you make are claims you can stand behind."
-    },
-    {
-      question: "Who needs employer brand strategy and recruitment marketing services?",
-      answer: "Any organization where talent attraction directly affects business outcomes — and where current hiring results suggest the existing approach is not working efficiently. Our clients range from growth-stage companies building their first structured employer brand to established enterprises whose narrative has drifted and needs governance. The common signal is the same across all of them: leadership that recognizes the connection between employer brand clarity, recruitment marketing performance, and bottom-line hiring costs — and wants the work to be accountable to measurable outcomes, not just deliverables produced."
-    },
-    {
-      question: "How do you price employer brand and recruitment marketing engagements?",
-      answer: "Most employer brand strategy and recruitment marketing engagements are structured as fixed-fee projects with defined scope, deliverables, and timelines — so you know exactly what you are buying before work begins. Ongoing recruitment marketing optimization, media governance, and advisory support are available on a fractional retainer basis for organizations that want sustained performance after the foundational work is complete. We recommend the right engagement model based on your goals, urgency, and where you are in the talent attraction maturity curve. The first conversation is a diagnosis — not a pitch."
-    },
-    {
-      question: "Do you only work on employer brand, or do you cover the full recruitment marketing ecosystem?",
-      answer: "Employer brand strategy and EVP development are the foundation of our work — but in practice, effective talent attraction requires governing the full ecosystem. Thompson & Co Collective services extend across recruitment marketing campaign strategy and execution, media governance and vendor accountability, candidate experience design, careers page and job ad optimization, ATS tracking and attribution, and employer brand visibility in AI-assisted search through generative engine optimization (GEO) and answer engine optimization (AEO). We work wherever narrative consistency and strategic clarity have a direct impact on application volume, candidate quality, cost-per-hire, and offer acceptance rates."
-    },
-    {
-      question: "What does your employer brand engagement process look like?",
-      answer: "Every engagement follows our four-phase methodology: Discover, Diagnose, Activate, and Measure and Optimize. The process begins with an attraction diagnostic — establishing a baseline across narrative consistency, channel performance, candidate experience gaps, and AI search visibility before any strategy is defined. From that foundation we develop the EVP architecture, messaging framework, and channel strategy together. Activation follows with campaigns, content, and candidate experiences built to the benchmarks established in the strategy phase. Foundational employer brand engagements typically run eight to sixteen weeks. We stay accountable to outcomes after launch — not just to deliverables at completion."
-    },
-    {
-      question: "How do you measure the success of employer brand and recruitment marketing work?",
-      answer: "We measure employer brand and recruitment marketing performance against the specific benchmarks established at the start of each engagement — not against generic industry averages. Key metrics include application volume and quality, conversion rates at each stage of the candidate funnel, cost-per-hire reduction, time-to-fill for priority roles, offer acceptance rates, and employer brand visibility across traditional search and AI-powered candidate research platforms. We report against those benchmarks in clear, leadership-ready summaries and use the data to decide what to optimize next. Success is measurable improvement in hiring outcomes — not a report delivered at project close."
-    },
-    {
-      question: "What do you need from us to get started with employer brand or recruitment marketing work?",
-      answer: "Not much to begin a conversation. We will want to understand your current hiring challenges, where you believe the gaps are, and what success looks like for your leadership. If you have existing brand assets, recruitment marketing campaign data, EVP documentation, or prior diagnostic work — bring it. If you do not have any of that yet, the Talent Attraction Baseline is a free, structured self-assessment that gives you an Alignment Profile across five dimensions and a first 30 days. The first conversation is a diagnosis — we will tell you honestly what we see, where we think the highest-impact opportunities are, and whether Thompson & Co Collective is the right fit to address them."
-    }
-  ];
-
   return (
-    <main id="main-content">
-      {/* Prerendered structured data, derived from the same FAQ answers displayed below. */}
-      <script type="application/ld+json" id="home-structured-data" dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "Organization",
-              "@id": `${SITE_URL}/#organization`,
-              name: "Thompson & Co Collective",
-              url: `${SITE_URL}/`,
-              logo: `${SITE_URL}/logo.png`,
-              description: ROUTE_SEO["/"].description,
-              email: "hello@thompsoncollective.co",
-              sameAs: [
-                "https://linkedin.com/company/thompson-co-collective",
-                "https://instagram.com/thompsoncollective",
-                "https://facebook.com/thompsoncollective",
-                "https://youtube.com/@thompsoncollective",
+    <div className="tcc-home" id="top">
+      <HomeDialogs>
+        <HomeHeader />
+        <main id="main-content" tabIndex={-1}>
+          {/* Prerendered structured data, derived from the same FAQ answers displayed below. */}
+          <script type="application/ld+json" id="home-structured-data" dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": `${SITE_URL}/#organization`,
+                  name: "Thompson & Co Collective",
+                  url: `${SITE_URL}/`,
+                  logo: `${SITE_URL}/logo.png`,
+                  description: ROUTE_SEO["/"].description,
+                  founder: { "@type": "Person", name: "Candice Thompson" },
+                  telephone: "+19804001254",
+                  email: "hello@thompsoncollective.co",
+                  sameAs: [
+                    "https://linkedin.com/company/thompson-co-collective",
+                    "https://instagram.com/thompsoncollective",
+                    "https://facebook.com/thompsoncollective",
+                    "https://youtube.com/@thompsoncollective",
+                  ],
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": `${SITE_URL}/#website`,
+                  name: "Thompson & Co Collective",
+                  url: `${SITE_URL}/`,
+                  publisher: { "@id": `${SITE_URL}/#organization` },
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": `${SITE_URL}/#primaryimage`,
+                  contentUrl: `${SITE_URL}${HOME_HERO.primaryImage}`,
+                  width: HOME_HERO.desktop.width,
+                  height: HOME_HERO.desktop.height,
+                  caption: HOME_HERO.imageDescription,
+                },
+                {
+                  "@type": ["WebPage", "FAQPage"],
+                  "@id": `${SITE_URL}/#webpage`,
+                  url: `${SITE_URL}/`,
+                  name: ROUTE_SEO["/"].title,
+                  description: ROUTE_SEO["/"].description,
+                  isPartOf: { "@id": `${SITE_URL}/#website` },
+                  about: { "@id": `${SITE_URL}/#organization` },
+                  primaryImageOfPage: { "@id": `${SITE_URL}/#primaryimage` },
+                  mainEntity: faqs.map((faq) => ({
+                    "@type": "Question",
+                    name: faq.question,
+                    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                  })),
+                },
               ],
-            },
-            {
-              "@type": "WebSite",
-              "@id": `${SITE_URL}/#website`,
-              name: "Thompson & Co Collective",
-              url: `${SITE_URL}/`,
-              publisher: { "@id": `${SITE_URL}/#organization` },
-            },
-            {
-              "@type": "ImageObject",
-              "@id": `${SITE_URL}/#primaryimage`,
-              contentUrl: `${SITE_URL}${HOME_HERO.primaryImage}`,
-              width: HOME_HERO.desktop.width,
-              height: HOME_HERO.desktop.height,
-              caption: HOME_HERO.imageDescription,
-            },
-            {
-              "@type": ["WebPage", "FAQPage"],
-              "@id": `${SITE_URL}/#webpage`,
-              url: `${SITE_URL}/`,
-              name: ROUTE_SEO["/"].title,
-              description: ROUTE_SEO["/"].description,
-              isPartOf: { "@id": `${SITE_URL}/#website` },
-              about: { "@id": `${SITE_URL}/#organization` },
-              primaryImageOfPage: { "@id": `${SITE_URL}/#primaryimage` },
-              mainEntity: faqs.map((faq) => ({
-                "@type": "Question",
-                name: faq.question,
-                acceptedAnswer: { "@type": "Answer", text: faq.answer },
-              })),
-            },
-          ],
-        }).replace(/</g, "\\u003c"),
-      }} />
-      {/* Hero Section — approved cinematic image; text and CTAs remain live HTML. */}
-      <section id="talent-audit" className="tcc-home-hero" aria-labelledby="home-hero-title">
-        <picture className="tcc-home-hero__picture" aria-hidden="true">
-          <source
-            media={HOME_HERO.mobile.media}
-            srcSet={HOME_HERO.mobile.srcSet}
-            sizes={HOME_HERO.sizes}
-            width={HOME_HERO.mobile.width}
-            height={HOME_HERO.mobile.height}
-            type="image/webp"
-          />
-          <img
-            className="tcc-home-hero__image"
-            src={HOME_HERO.desktop.src}
-            srcSet={HOME_HERO.desktop.srcSet}
-            sizes={HOME_HERO.sizes}
-            width={HOME_HERO.desktop.width}
-            height={HOME_HERO.desktop.height}
-            alt=""
-            loading="eager"
-            decoding="async"
-            {...{ fetchpriority: "high" }}
-          />
-        </picture>
-        <div className="tcc-home-hero__inner">
-          <div className="tcc-home-hero__content">
-            <p className="tcc-home-hero__eyebrow">
-              Employer Brand · Recruitment Marketing · Talent Strategy
-            </p>
-            <h1 id="home-hero-title" className="tcc-home-hero__title">
-              <span className="tcc-home-hero__title-line">Talent. Brand.</span>{" "}
-              <span className="tcc-home-hero__title-line">Experience. <em>Aligned.</em></span>
-            </h1>
-            <p className="tcc-home-hero__copy">
-              We align employer brand, recruitment marketing, and candidate experience so your story is credible, your spend is defensible, and the system holds after launch.
-            </p>
-            <CtaPair
-              variant="light"
-              className="tcc-home-hero__ctas"
-              cta1Label="Schedule a conversation"
-              cta2Label="Get your baseline"
-            />
-          </div>
-        </div>
-      </section>
+            }).replace(/</g, "\\u003c"),
+          }} />
+          <section id="talent-audit" className="hero midnight" aria-labelledby="home-hero-title">
 
-      {/* Market Reality Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div 
-              className="mb-3"
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.8125rem',
-                fontWeight: 600,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: 'rgba(14,90,106,0.7)',
-              }}
-            >
-              Market Reality
-            </div>
-            
-            <h2 
-              className="mb-5"
-              style={{
-                fontSize: 'clamp(2rem, 4vw, 2.75rem)',
-                fontWeight: 600,
-                lineHeight: 1.2,
-                letterSpacing: '-0.02em',
-                fontFamily: 'var(--font-serif)',
-                color: '#0A1220',
-              }}
-            >
-              Three forces reshaping talent attraction
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-            {/* Card 1 - AI */}
-            <div 
-              className="p-10 border border-gray-200 rounded-lg transition-all duration-300 hover:border-[#117C92]/50 hover:-translate-y-0.5 hover:shadow-lg"
-              style={{
-                animationDelay: '0.1s',
-              }}
-            >
-              {/* Circle marker with glyph */}
-              <div 
-                className="mb-4 inline-flex items-center justify-center w-11 h-11 rounded-full"
-                style={{
-                  background: 'linear-gradient(135deg, #117C92, #0E5A6A)',
-                  color: 'white',
-                  fontFamily: 'var(--font-sans)',
-                  fontWeight: 700,
-                  fontSize: '0.75rem',
-                  letterSpacing: '0.02em',
-                }}
-              >
-                AI
-              </div>
-
-              {/* Eyebrow label */}
-              <div 
-                className="mb-5"
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.6875rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: '#117C92',
-                }}
-              >
-                First Impressions
-              </div>
-
-              <h3 
-                className="mb-4"
-                style={{
-                  fontSize: '1.125rem',
-                  fontWeight: 600,
-                  lineHeight: 1.4,
-                  fontFamily: 'var(--font-serif)',
-                  color: '#0A1220',
-                }}
-              >
-                Candidates are forming opinions about your employer brand before they ever reach your careers site.
-              </h3>
-              <p 
-                className="text-gray-600 mb-4"
-                style={{
-                  fontSize: '0.9375rem',
-                  lineHeight: 1.7,
-                  fontFamily: 'var(--font-sans)',
-                }}
-              >
-                AI-powered search is aggregating whatever exists about you — review sites, job posts, social content, news — and serving its own version of your story. If what candidates hear doesn't match what your careers page says, the inconsistency registers before a recruiter enters the conversation.
-              </p>
-              <p 
-                className="text-gray-600"
-                style={{
-                  fontSize: '0.9375rem',
-                  lineHeight: 1.7,
-                  fontFamily: 'var(--font-sans)',
-                  fontStyle: 'italic',
-                }}
-              >
-                The question isn't whether AI is shaping your first impression. It's whether you're governing what it finds.
-              </p>
-
-              {/* CTA Link with Tooltip */}
-              <div className="relative" style={{ marginTop: '16px' }}>
-                <Link 
-                  to="/our-approach#ai-visibility"
-                  className="market-reality-link"
-                  aria-describedby="tooltip-card-1"
-                  onClick={() => {
-                    if (typeof window !== 'undefined' && (window as any).gtag) {
-                      (window as any).gtag('event', 'market_reality_card_clicked', {
-                        card: 'ai_first_impressions',
-                        destination: '/our-approach#ai-visibility'
-                      });
-                    }
-                  }}
-                >
-                  <span className="label-desktop">Govern your AI narrative</span>
-                  <span className="label-mobile">Strengthen AI visibility</span>
-                  <span className="link-arrow" aria-hidden="true">→</span>
-                </Link>
-                <div 
-                  role="tooltip"
-                  id="tooltip-card-1"
-                  className="link-tooltip"
-                >
-                  Control the story before it gets told for you.
-                </div>
-              </div>
-            </div>
-
-            {/* Card 2 - Media */}
-            <div 
-              className="p-10 border border-gray-200 rounded-lg transition-all duration-300 hover:border-[#117C92]/50 hover:-translate-y-0.5 hover:shadow-lg"
-              style={{
-                animationDelay: '0.2s',
-              }}
-            >
-              {/* Circle marker with glyph */}
-              <div 
-                className="mb-4 inline-flex items-center justify-center w-11 h-11 rounded-full"
-                style={{
-                  background: 'linear-gradient(135deg, #117C92, #0E5A6A)',
-                  color: 'white',
-                  fontFamily: 'var(--font-sans)',
-                  fontWeight: 600,
-                  fontSize: '1.25rem',
-                }}
-              >
-                ↗
-              </div>
-
-              {/* Eyebrow label */}
-              <div 
-                className="mb-5"
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.6875rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: '#117C92',
-                }}
-              >
-                Spend & Conversion
-              </div>
-
-              <h3 
-                className="mb-4"
-                style={{
-                  fontSize: '1.125rem',
-                  fontWeight: 600,
-                  lineHeight: 1.4,
-                  fontFamily: 'var(--font-serif)',
-                  color: '#0A1220',
-                }}
-              >
-                Paid media costs are rising. Conversion performance isn't keeping pace.
-              </h3>
-              <p 
-                className="text-gray-600"
-                style={{
-                  fontSize: '0.9375rem',
-                  lineHeight: 1.7,
-                  fontFamily: 'var(--font-sans)',
-                }}
-              >
-                If your spend is increasing but qualified applies aren't following — the bottleneck isn't your media strategy. It's what happens after the click. Governance gaps, tracking blind spots, and apply friction are quietly absorbing budget that should be driving hires.
-              </p>
-
-              {/* CTA Link with Tooltip */}
-              <div className="relative" style={{ marginTop: '16px' }}>
-                <Link 
-                  to="/capabilities#recruitment-marketing"
-                  className="market-reality-link"
-                  aria-describedby="tooltip-card-2"
-                  onClick={() => {
-                    if (typeof window !== 'undefined' && (window as any).gtag) {
-                      (window as any).gtag('event', 'market_reality_card_clicked', {
-                        card: 'spend_conversion',
-                        destination: '/capabilities#recruitment-marketing'
-                      });
-                    }
-                  }}
-                >
-                  <span className="label-desktop">Improve paid media ROI</span>
-                  <span className="label-mobile">Fix funnel friction</span>
-                  <span className="link-arrow" aria-hidden="true">→</span>
-                </Link>
-                <div 
-                  role="tooltip"
-                  id="tooltip-card-2"
-                  className="link-tooltip"
-                >
-                  Fix the friction between spend and application.
-                </div>
-              </div>
-            </div>
-
-            {/* Card 3 - EVP */}
-            <div 
-              className="p-10 border border-gray-200 rounded-lg transition-all duration-300 hover:border-[#117C92]/50 hover:-translate-y-0.5 hover:shadow-lg"
-              style={{
-                animationDelay: '0.3s',
-              }}
-            >
-              {/* Circle marker with glyph */}
-              <div 
-                className="mb-4 inline-flex items-center justify-center w-11 h-11 rounded-full"
-                style={{
-                  background: 'linear-gradient(135deg, #117C92, #0E5A6A)',
-                  color: 'white',
-                  fontFamily: 'var(--font-sans)',
-                  fontWeight: 600,
-                  fontSize: '1.125rem',
-                }}
-              >
-                ✓
-              </div>
-
-              {/* Eyebrow label */}
-              <div 
-                className="mb-5"
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.6875rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: '#117C92',
-                }}
-              >
-                Claims & Credibility
-              </div>
-
-              <h3 
-                className="mb-4"
-                style={{
-                  fontSize: '1.125rem',
-                  fontWeight: 600,
-                  lineHeight: 1.4,
-                  fontFamily: 'var(--font-serif)',
-                  color: '#0A1220',
-                }}
-              >
-                Generic EVP language isn't just ineffective. It's becoming a liability.
-              </h3>
-              <p 
-                className="text-gray-600 mb-4"
-                style={{
-                  fontSize: '0.9375rem',
-                  lineHeight: 1.7,
-                  fontFamily: 'var(--font-sans)',
-                }}
-              >
-                Candidates — and the AI systems they use — are getting better at identifying the gap between what employers claim and what employees actually experience. "Great culture" and "people-first" without specificity, proof, or consistency don't move apply rates or offer acceptance. They create doubt.
-              </p>
-              <p 
-                className="text-gray-600"
-                style={{
-                  fontSize: '0.9375rem',
-                  lineHeight: 1.7,
-                  fontFamily: 'var(--font-sans)',
-                  fontStyle: 'italic',
-                }}
-              >
-                The employers winning on credibility right now aren't saying more. They're saying things they can stand behind.
-              </p>
-
-              {/* CTA Link with Tooltip */}
-              <div className="relative" style={{ marginTop: '16px' }}>
-                <Link 
-                  to="/capabilities#employer-brand-evp"
-                  className="market-reality-link"
-                  aria-describedby="tooltip-card-3"
-                  onClick={() => {
-                    if (typeof window !== 'undefined' && (window as any).gtag) {
-                      (window as any).gtag('event', 'market_reality_card_clicked', {
-                        card: 'claims_credibility',
-                        destination: '/capabilities#employer-brand-evp'
-                      });
-                    }
-                  }}
-                >
-                  <span className="label-desktop">Make your EVP defensible</span>
-                  <span className="label-mobile">EVP credibility</span>
-                  <span className="link-arrow" aria-hidden="true">→</span>
-                </Link>
-                <div 
-                  role="tooltip"
-                  id="tooltip-card-3"
-                  className="link-tooltip"
-                >
-                  Build claims that hold up under scrutiny.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Who We Are Section */}
-      <section className="py-20 md:py-28 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left Column - Image Block */}
-            <div 
-              className="relative overflow-hidden rounded-lg"
-              style={{
-                backgroundColor: '#0A1220',
-                minHeight: '500px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-             <img
-                src={logoStacked}
-                alt="Thompson & Co Brand Mark"
-                loading="lazy"
-                style={{
-                  width: '120%',
-                  height: '120%',
-                  objectFit: 'cover',
-                  objectPosition: 'center',
-                  filter: 'invert(48%) sepia(79%) saturate(426%) hue-rotate(140deg) brightness(95%) contrast(92%)',
-                }}
+            <picture className="tcc-home-hero__picture" aria-hidden="true">
+              <source
+                media={HOME_HERO.mobile.media}
+                srcSet={HOME_HERO.mobile.srcSet}
+                sizes={HOME_HERO.sizes}
+                width={HOME_HERO.mobile.width}
+                height={HOME_HERO.mobile.height}
+                type="image/webp"
               />
-            </div>
+              <img
+                className="tcc-home-hero__image"
+                src={HOME_HERO.desktop.src}
+                srcSet={HOME_HERO.desktop.srcSet}
+                sizes={HOME_HERO.sizes}
+                width={HOME_HERO.desktop.width}
+                height={HOME_HERO.desktop.height}
+                alt=""
+                loading="eager"
+                decoding="async"
+                {...{ fetchpriority: "high" }}
+              />
+            </picture>
 
-            {/* Right Column - Content */}
-            <div>
-              {/* Eyebrow */}
-              <div 
-                className="mb-3"
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.8125rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  color: '#117C92',
-                }}
-              >
-                Who We Are
-              </div>
-              
-              {/* Heading */}
-              <h2 
-                className="mb-8"
-                style={{
-                  fontSize: 'clamp(2rem, 4vw, 2.75rem)',
-                  fontWeight: 600,
-                  lineHeight: 1.3,
-                  letterSpacing: '-0.02em',
-                  fontFamily: 'var(--font-serif)',
-                  color: '#0A1220',
-                }}
-              >
-                Enterprise expertise. Collective approach.
-              </h2>
-
-              {/* Body Copy - First Paragraph */}
-              <p 
-                className="mb-8 text-gray-700"
-                style={{
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.6,
-                  fontFamily: 'var(--font-sans)',
-                }}
-              >
-                Thompson & Co Collective is a boutique consultancy built on nearly two decades of experience inside complex talent and brand challenges. We bring together industry veterans — senior strategists, creatives, and recruitment marketers — and embed them where the work actually happens.
-              </p>
-
-              {/* Blockquote Paragraph with Visual Distinction */}
-              <p 
-                className="mb-8 text-gray-700 pl-6"
-                style={{
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.6,
-                  fontFamily: 'var(--font-sans)',
-                  borderLeft: '3px solid #117C92',
-                }}
-              >
-                Not a large agency with overhead you pay for. Not a solo consultant without the bench. A collective — assembled around your problem, accountable to your outcomes.
-              </p>
-
-              {/* Proprietary Framework Line */}
-              <p 
-                className="mb-8"
-                style={{
-                  fontSize: '0.9375rem',
-                  lineHeight: 1.6,
-                  fontFamily: 'var(--font-serif)',
-                  fontStyle: 'italic',
-                  color: '#6B7280',
-                }}
-              >
-                Our work is built on a proprietary employer brand operating framework — developed to govern, measure, and sustain the story we build together.
-              </p>
-
-              {/* CTA Link */}
-              <Link
-                to="/about"
-                className="inline-flex items-center group"
-                style={{
-                  fontSize: '1.0625rem',
-                  fontWeight: 500,
-                  fontFamily: 'var(--font-sans)',
-                  color: '#117C92',
-                }}
-              >
-                <span className="border-b-2 border-[#117C92]/30 group-hover:border-[#117C92] transition-colors">
-                  Our approach
-                </span>
-                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* What We Do Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div 
-              className="mb-3"
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.8125rem',
-                fontWeight: 600,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: '#117C92',
-              }}
-            >
-              What We Do
-            </div>
-            
-            <h2 
-              className="mb-5"
-              style={{
-                fontSize: 'clamp(2rem, 4vw, 2.75rem)',
-                fontWeight: 600,
-                lineHeight: 1.2,
-                letterSpacing: '-0.02em',
-                fontFamily: 'var(--font-serif)',
-                color: '#0A1220',
-              }}
-            >
-              The work that moves the needle.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 mb-12">
-            {/* Card 1 - Employer Brand & EVP */}
-            <div className="p-10 border border-gray-200 rounded-lg transition-all duration-300 hover:border-[#117C92]/50 hover:-translate-y-0.5 hover:shadow-lg">
-              {/* Card Heading */}
-              <h3 
-                className="mb-5"
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.6875rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: '#117C92',
-                }}
-              >
-                Employer Brand & EVP
-              </h3>
-
-              {/* Positioning Sentence */}
-              <p 
-                className="mb-6"
-                style={{
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.7,
-                  fontFamily: 'var(--font-sans)',
-                  color: '#0A1220',
-                  fontWeight: 400,
-                }}
-              >
-                We build the story your ideal candidates will find, believe, and act on — across every channel it touches.
-              </p>
-
-              {/* Capability Chips */}
-              <div 
-                className="flex flex-wrap items-center gap-1"
-                style={{
-                  fontSize: '0.6875rem',
-                  fontFamily: 'var(--font-sans)',
-                  color: '#117C92',
-                  fontStyle: 'italic',
-                }}
-              >
-                <span>EVP Development</span>
-                <span>Employer Brand Strategy</span>
-                <span>Creative & Content</span>
-              </div>
-            </div>
-
-            {/* Card 2 - Recruitment Marketing */}
-            <div className="p-10 border border-gray-200 rounded-lg transition-all duration-300 hover:border-[#117C92]/50 hover:-translate-y-0.5 hover:shadow-lg">
-              {/* Card Heading */}
-              <h3 
-                className="mb-5"
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.6875rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: '#117C92',
-                }}
-              >
-                Recruitment Marketing
-              </h3>
-
-              {/* Positioning Sentence */}
-              <p 
-                className="mb-6"
-                style={{
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.7,
-                  fontFamily: 'var(--font-sans)',
-                  color: '#0A1220',
-                  fontWeight: 400,
-                }}
-              >
-                We design and govern the campaigns, content, and media that turn interest into qualified applications.
-              </p>
-
-              {/* Capability Chips */}
-              <div 
-                className="flex flex-wrap items-center gap-1"
-                style={{
-                  fontSize: '0.6875rem',
-                  fontFamily: 'var(--font-sans)',
-                  color: '#117C92',
-                  fontStyle: 'italic',
-                }}
-              >
-                <span>Recruitment Marketing Campaigns</span>
-                <span>Media Governance</span>
-                <span>Vendor Management</span>
-                <span>Job Ad Governance</span>
-              </div>
-            </div>
-
-            {/* Card 3 - Candidate Experience */}
-            <div className="p-10 border border-gray-200 rounded-lg transition-all duration-300 hover:border-[#117C92]/50 hover:-translate-y-0.5 hover:shadow-lg">
-              {/* Card Heading */}
-              <h3 
-                className="mb-5"
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.6875rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: '#117C92',
-                }}
-              >
-                Candidate Experience
-              </h3>
-
-              {/* Positioning Sentence */}
-              <p 
-                className="mb-6"
-                style={{
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.7,
-                  fontFamily: 'var(--font-sans)',
-                  color: '#0A1220',
-                  fontWeight: 400,
-                }}
-              >
-                We close the gap between your brand promise and what candidates actually experience in the process.
-              </p>
-
-              {/* Capability Chips */}
-              <div 
-                className="flex flex-wrap items-center gap-1"
-                style={{
-                  fontSize: '0.6875rem',
-                  fontFamily: 'var(--font-sans)',
-                  color: '#117C92',
-                  fontStyle: 'italic',
-                }}
-              >
-                <span>Candidate Experience Design</span>
-                <span>Careers Page & Job Ad Content</span>
-                <span>Funnel Analytics</span>
-              </div>
-            </div>
-          </div>
-
-          {/* CTA Link */}
-          <div className="text-center">
-            <Link
-              to="/capabilities"
-              className="inline-flex items-center group"
-              style={{
-                fontSize: '1.0625rem',
-                fontWeight: 500,
-                fontFamily: 'var(--font-sans)',
-                color: '#117C92',
-              }}
-            >
-              <span className="border-b-2 border-[#117C92]/30 group-hover:border-[#117C92] transition-colors">
-                View our full capabilities
-              </span>
-              <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* How We Work Section */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div 
-              className="mb-3"
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.8125rem',
-                fontWeight: 600,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: '#117C92',
-              }}
-            >
-              How We Work
-            </div>
-            
-            <h2 
-              className="mb-5"
-              style={{
-                fontSize: 'clamp(2rem, 4vw, 2.75rem)',
-                fontWeight: 600,
-                lineHeight: 1.3,
-                letterSpacing: '-0.02em',
-                fontFamily: 'var(--font-serif)',
-                color: '#0A1220',
-              }}
-            >
-              A disciplined process.
-              <br />
-              <span style={{ fontWeight: 500 }}>No slide decks before work begins.</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 max-w-6xl mx-auto mb-16">
-            {/* Step 1 - Discover */}
-            <div className="relative">
-              <div 
-                className="mb-4 inline-flex items-center justify-center rounded-full"
-                style={{
-                  width: '52px',
-                  height: '52px',
-                  background: 'linear-gradient(135deg, #117C92, #0E5A6A)',
-                  color: 'white',
-                  fontFamily: 'var(--font-serif)',
-                  fontWeight: 600,
-                  fontSize: '1.25rem',
-                }}
-              >
-                1
-              </div>
-              <h3 
-                className="mb-3"
-                style={{
-                  fontSize: '1.125rem',
-                  fontWeight: 600,
-                  fontFamily: 'var(--font-serif)',
-                  color: '#0A1220',
-                }}
-              >
-                Discover
-              </h3>
-              <p 
-                className="text-gray-600"
-                style={{
-                  fontSize: '0.9375rem',
-                  lineHeight: 1.6,
-                  fontFamily: 'var(--font-sans)',
-                }}
-              >
-                We start with a conversation to understand your business, your goals, and where talent attraction is creating friction. Together, we clarify what's urgent, what's foundational, and where to focus next.
-              </p>
-            </div>
-
-            {/* Step 2 - Diagnose (with subtle distinction) */}
-            <div 
-              className="relative rounded-lg"
-              style={{
-                backgroundColor: 'rgba(17,124,146,0.02)',
-                padding: '1rem',
-                marginTop: '-1rem',
-                marginBottom: '-1rem',
-              }}
-            >
-              <div className="pt-4">
-                <div 
-                  className="mb-4 inline-flex items-center justify-center rounded-full"
-                  style={{
-                    width: '52px',
-                    height: '52px',
-                    background: 'linear-gradient(135deg, #117C92, #0E5A6A)',
-                    color: 'white',
-                    fontFamily: 'var(--font-serif)',
-                    fontWeight: 600,
-                    fontSize: '1.25rem',
-                  }}
-                >
-                  2
+            <div className="wrap">
+              <div className="hero-text">
+                <p className="label">Employer Brand &amp; Recruitment Marketing Consulting</p>
+                <h1 id="home-hero-title">Talent. Brand.<br />Experience. <em>Aligned.</em></h1>
+                <p className="intro">Our senior consultants help talent acquisition teams align employer brand, recruitment marketing and candidate experience, with the technology and measurement to understand what’s driving hires.</p>
+                <div className="actions">
+                  <HomeLink panel="contact" className="btn" placement="hero">Connect <span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span></HomeLink>
+                  <HomeLink panel="baseline" className="btn outlined" placement="hero">Start the free Baseline <span aria-hidden="true"><ArrowRight className="arrow" aria-hidden="true" /></span></HomeLink>
                 </div>
-                <h3 
-                  className="mb-3"
-                  style={{
-                    fontSize: '1.125rem',
-                    fontWeight: 600,
-                    fontFamily: 'var(--font-serif)',
-                    color: '#0A1220',
-                  }}
-                >
-                  Diagnose
-                </h3>
-                <p 
-                  className="text-gray-600"
-                  style={{
-                    fontSize: '0.9375rem',
-                    lineHeight: 1.6,
-                    fontFamily: 'var(--font-sans)',
-                  }}
-                >
-                  Our diagnostic grounds every strategy decision. We examine touchpoints, assess channels, and baseline performance to define the right scope — EVP, messaging, proof, and creative direction — anchored in your reality, not industry averages.
-                </p>
               </div>
             </div>
+          </section>
 
-            {/* Step 3 - Activate */}
-            <div className="relative">
-              <div 
-                className="mb-4 inline-flex items-center justify-center rounded-full"
-                style={{
-                  width: '52px',
-                  height: '52px',
-                  background: 'linear-gradient(135deg, #117C92, #0E5A6A)',
-                  color: 'white',
-                  fontFamily: 'var(--font-serif)',
-                  fontWeight: 600,
-                  fontSize: '1.25rem',
-                }}
-              >
-                3
-              </div>
-              <h3 
-                className="mb-3"
-                style={{
-                  fontSize: '1.125rem',
-                  fontWeight: 600,
-                  fontFamily: 'var(--font-serif)',
-                  color: '#0A1220',
-                }}
-              >
-                Activate
-              </h3>
-              <p 
-                className="text-gray-600"
-                style={{
-                  fontSize: '0.9375rem',
-                  lineHeight: 1.6,
-                  fontFamily: 'var(--font-sans)',
-                }}
-              >
-                With strategy aligned, we operate as an extension of your team. Campaigns, content, and candidate experiences are executed across paid, owned, and earned channels — all accountable to the strategy we built together.
-              </p>
+          <section className="pad wrap" id="services">
+            <p className="label">Our Services</p>
+            <h2>Where does hiring lose momentum?</h2>
+            <p className="lead">More applications won’t solve a credibility gap. A new careers site won’t fix a broken handoff.</p>
+            <div className="cards">
+              <HomeLink panel="employer-brand" className="card">
+                <div className="icons">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span>
+                </div>
+                <h3>Employer Brand<span aria-hidden="true">&nbsp;| </span><span className="sr">and </span>Candidate Experience</h3>
+                <p>Candidates hear one story and experience another when they apply.</p></HomeLink>
+              <HomeLink panel="recruitment-marketing" className="card">
+                <div className="icons">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg><span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span>
+                </div>
+                <h3>Recruitment Marketing<span aria-hidden="true">&nbsp;| </span><span className="sr">and </span>Talent Attraction</h3>
+                <p>Applications are coming in. Priority roles are still open.</p></HomeLink>
+              <HomeLink panel="technology-analytics" className="card">
+                <div className="icons">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span>
+                </div>
+                <h3>Recruitment Technology &amp; Analytics</h3>
+                <p>Your media reports and ATS disagree about which sources led to hires.</p></HomeLink>
+              <HomeLink panel="fractional" className="card">
+                <div className="icons">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/></svg><span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span>
+                </div>
+                <h3>Fractional &amp; Interim Leadership</h3>
+                <p>A vacancy or launch calls for someone senior to own the work.</p></HomeLink>
             </div>
-
-            {/* Step 4 - Measure & Optimize */}
-            <div className="relative">
-              <div 
-                className="mb-4 inline-flex items-center justify-center rounded-full"
-                style={{
-                  width: '52px',
-                  height: '52px',
-                  background: 'linear-gradient(135deg, #117C92, #0E5A6A)',
-                  color: 'white',
-                  fontFamily: 'var(--font-serif)',
-                  fontWeight: 600,
-                  fontSize: '1.25rem',
-                }}
-              >
-                4
-              </div>
-              <h3 
-                className="mb-3"
-                style={{
-                  fontSize: '1.125rem',
-                  fontWeight: 600,
-                  fontFamily: 'var(--font-serif)',
-                  color: '#0A1220',
-                }}
-              >
-                Measure & Optimize
-              </h3>
-              <p 
-                className="text-gray-600"
-                style={{
-                  fontSize: '0.9375rem',
-                  lineHeight: 1.6,
-                  fontFamily: 'var(--font-sans)',
-                }}
-              >
-                We track performance against agreed benchmarks and bring insights back in clear, actionable reporting. Together, we review what's moving and determine what moves next.
-              </p>
-            </div>
-          </div>
-
-          {/* Italic Bridge Line */}
-          <div className="text-center mb-8 max-w-4xl mx-auto">
-            <p 
-              style={{
-                fontSize: '0.9375rem',
-                lineHeight: 1.6,
-                fontFamily: 'var(--font-serif)',
-                fontStyle: 'italic',
-                color: '#6B7280',
-              }}
-            >
-              Every phase is supported by a proprietary operating framework — built to govern your story, measure what matters, and sustain performance after launch.
+            <p className="guide">Unsure where the problem starts?{" "}
+              <HomeLink panel="diagnostic" className="link">Explore the Attraction Diagnostic <ArrowRight className="arrow" aria-hidden="true" /></HomeLink>
             </p>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      {/* Proof Section */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <div 
-              className="mb-3"
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.8125rem',
-                fontWeight: 600,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: '#117C92',
-              }}
-            >
-              Grounded in Outcomes
-            </div>
-            
-            <h2 
-              style={{
-                fontSize: 'clamp(2.25rem, 4vw, 3rem)',
-                fontWeight: 600,
-                lineHeight: 1.4,
-                letterSpacing: '-0.02em',
-                fontFamily: 'var(--font-serif)',
-                color: '#0A1220',
-              }}
-            >
-              From growth stage to enterprise — the work holds.
-            </h2>
-          </div>
-        </div>
-
-        {/* Dark Navy Metrics Band - Full Width Interruption */}
-        <div 
-          className="relative py-16 md:py-20 mb-6"
-          style={{
-            backgroundColor: '#0A1628',
-          }}
-          onClick={() => {
-            if (typeof window !== 'undefined' && (window as any).gtag) {
-              (window as any).gtag('event', 'proof_section_view', {
-                'event_category': 'engagement',
-                'event_label': 'Metrics visible'
-              });
-            }
-          }}
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row justify-center items-center md:items-stretch gap-16 md:gap-0 max-w-6xl mx-auto">
-              {/* Metric 1 */}
-              <div className="flex-1 text-center metric-unit md:border-r md:border-white/10 md:pr-12 md:mr-12">
-                <div 
-                  style={{
-                    fontSize: '5rem',
-                    fontFamily: 'var(--font-serif)',
-                    fontWeight: 400,
-                    color: '#FFFFFF',
-                    lineHeight: 1,
-                    fontFeatureSettings: '"tnum" 1',
-                  }}
-                  aria-label="58 percent increase in application volume"
-                >
-                  58%
-                </div>
-                <div 
-                  className="metric-rule"
-                  style={{
-                    borderBottom: '2px solid #117C92',
-                    width: '24px',
-                    margin: '20px auto 16px',
-                    display: 'block',
-                  }}
-                ></div>
-                <div 
-                  style={{
-                    fontFamily: 'var(--font-sans)',
-                    fontSize: '0.8125rem',
-                    fontWeight: 600,
-                    letterSpacing: '0.1em',
-                    textTransform: 'uppercase',
-                    color: '#117C92',
-                    lineHeight: 1.4,
-                  }}
-                >
-                  Increase in<br />Application Volume
-                </div>
-              </div>
-
-              {/* Metric 2 */}
-              <div className="flex-1 text-center metric-unit md:border-r md:border-white/10 md:pr-12 md:mr-12">
-                <div 
-                  style={{
-                    fontSize: '5rem',
-                    fontFamily: 'var(--font-serif)',
-                    fontWeight: 400,
-                    color: '#FFFFFF',
-                    lineHeight: 1,
-                    fontFeatureSettings: '"tnum" 1',
-                  }}
-                  aria-label="25 percent reduction in cost-per-hire"
-                >
-                  25%
-                </div>
-                <div 
-                  className="metric-rule"
-                  style={{
-                    borderBottom: '2px solid #117C92',
-                    width: '24px',
-                    margin: '20px auto 16px',
-                    display: 'block',
-                  }}
-                ></div>
-                <div 
-                  style={{
-                    fontFamily: 'var(--font-sans)',
-                    fontSize: '0.8125rem',
-                    fontWeight: 600,
-                    letterSpacing: '0.1em',
-                    textTransform: 'uppercase',
-                    color: '#117C92',
-                    lineHeight: 1.4,
-                  }}
-                >
-                  Reduction in<br />Cost-Per-Hire
-                </div>
-              </div>
-
-              {/* Metric 3 */}
-              <div className="flex-1 text-center metric-unit">
-                <div 
-                  style={{
-                    fontSize: '5rem',
-                    fontFamily: 'var(--font-serif)',
-                    fontWeight: 400,
-                    color: '#FFFFFF',
-                    lineHeight: 1,
-                    fontFeatureSettings: '"tnum" 1',
-                  }}
-                  aria-label="20 percent decrease in time-to-fill"
-                >
-                  20%
-                </div>
-                <div 
-                  className="metric-rule"
-                  style={{
-                    borderBottom: '2px solid #117C92',
-                    width: '24px',
-                    margin: '20px auto 16px',
-                    display: 'block',
-                  }}
-                ></div>
-                <div 
-                  style={{
-                    fontFamily: 'var(--font-sans)',
-                    fontSize: '0.8125rem',
-                    fontWeight: 600,
-                    letterSpacing: '0.1em',
-                    textTransform: 'uppercase',
-                    color: '#117C92',
-                    lineHeight: 1.4,
-                  }}
-                >
-                  Decrease in<br />Time-to-Fill
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Attribution Line - Back on Light Gray */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p 
-            className="text-center mb-20"
-            data-content="founder-attribution"
-            style={{
-              fontSize: '0.75rem',
-              fontFamily: 'var(--font-serif)',
-              fontStyle: 'italic',
-              color: '#888888',
-            }}
-          >
-            Outcomes from engagements led by our founder.
-          </p>
-
-          {/* Bridge Thought - Authored Transition */}
-          <p 
-            className="text-center mb-16"
-            style={{
-              fontSize: '1.375rem',
-              fontFamily: 'var(--font-serif)',
-              fontStyle: 'italic',
-              color: '#0A1220',
-              lineHeight: 1.5,
-            }}
-          >
-            What clients say when the strategy holds.
-          </p>
-
-          {/* Pull Quote Testimonials - No Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 max-w-6xl mx-auto">
-            {/* Testimonial 1 - Editorial Pull Quote */}
-            <div className="relative pl-6" style={{ borderLeft: '4px solid #117C92' }}>
-              <p 
-                className="mb-8"
-                style={{
-                  fontSize: '1.1875rem',
-                  lineHeight: 1.7,
-                  fontFamily: 'var(--font-serif)',
-                  fontStyle: 'italic',
-                  color: '#0A1220',
-                }}
-              >
-                Thompson & Co brought strategic clarity to our talent attraction efforts. The EVP work was evidence-based, not aspirational — and it's held up as we've scaled.
-              </p>
+          <section className="pad midnight" id="work">
+            <div className="wrap pair work">
               <div>
-                <div 
-                  style={{
-                    fontSize: '0.9375rem',
-                    fontFamily: 'var(--font-sans)',
-                    fontWeight: 600,
-                    color: '#0A1220',
-                    marginBottom: '4px',
-                  }}
-                >
-                  — Chief People Officer
+                <p className="label">Selected work &nbsp; / &nbsp; Technology hiring</p>
+                <h2>They knew the retailer.<br />Did they see a future in tech there?</h2>
+                <p className="lead">A Fortune 50 retailer was opening a technology hub. Research and employee focus groups shaped the story for engineers.</p>
+                <p className="credit">Prior agency work led by Candice Thompson.</p>
+                <a className="link" href="https://candice.thompsoncollective.co/tech-hub/" target="_blank" rel="noopener noreferrer">Explore the technology hub case study <ArrowRight className="arrow" aria-hidden="true" /></a>
+              </div>
+              <figure className="chart">
+                <h3>Proposed media allocation</h3>
+                <p>Six launch markets</p>
+                <div className="stats">
+                  <div><b>80%</b>Employer<br />awareness
+                  </div>
+                  <div><b>20%</b>Direct<br />response
+                  </div>
                 </div>
-                <div 
-                  style={{
-                    fontSize: '0.875rem',
-                    fontFamily: 'var(--font-sans)',
-                    color: '#888888',
-                  }}
-                >
-                  Growth-stage SaaS company
+                <div className="track" aria-hidden="true">
+                </div>
+                <figcaption>This was the recommended launch mix. Actual spend and hiring outcomes are unreported.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section className="pad wrap pair team" id="collective">
+            <figure id="founder">
+              <HomeLink panel="founder">
+                <img loading="lazy" width="720" height="896" src="/assets/home-v2/founder.webp" alt="Candice Thompson seated in a leather chair" />
+                <figcaption><b>Candice Thompson</b> Founder &amp; Principal Consultant</figcaption></HomeLink>
+            </figure>
+            <div>
+              <p className="label">The Collective</p>
+              <h2>Who leads the work?</h2>
+              <p className="lead">Candice Thompson founded the Collective to give talent teams direct access to senior practitioners. We bring in independent specialists in employer brand, recruitment marketing and analytics as the work requires.</p>
+              <dl>
+                <div><dt>Project</dt><dd>A defined initiative with a clear handoff.</dd>
+                </div>
+                <div><dt>Interim</dt><dd>Day-to-day leadership through a transition.</dd>
+                </div>
+                <div><dt>Fractional</dt><dd>Ongoing senior ownership on a recurring schedule.</dd>
+                </div>
+              </dl>
+              <HomeLink panel="fractional" className="link">Compare leadership options <ArrowRight className="arrow" aria-hidden="true" /></HomeLink>
+            </div>
+          </section>
+
+          <section className="midnight experience">
+            <div className="wrap">
+              <h2 className="label">Founder experience &nbsp; / &nbsp; Prior agency work</h2>
+              <div className="stats">
+                <div><b>$16.3M</b>Annual recruitment<br />media managed
+                </div>
+                <div><b>7</b>Direct reports across three enterprise accounts
+                </div>
+                <div><b>Fortune 50 &amp; 500</b>Retail and supply chain employers
                 </div>
               </div>
             </div>
+          </section>
 
-            {/* Testimonial 2 - Editorial Pull Quote */}
-            <div className="relative pl-6" style={{ borderLeft: '4px solid #117C92' }}>
-              <p 
-                className="mb-8"
-                style={{
-                  fontSize: '1.1875rem',
-                  lineHeight: 1.7,
-                  fontFamily: 'var(--font-serif)',
-                  fontStyle: 'italic',
-                  color: '#0A1220',
-                }}
-              >
-                Finally, someone who understands that recruitment marketing needs to be accountable. The media governance work alone paid for the engagement.
-              </p>
+          <section className="pad wrap pair agency" id="partners">
+            <div>
+              <p className="label">For agencies &amp; consulting partners</p>
+              <h2>Bring senior expertise into the work you already own.</h2>
+            </div>
+            <div>
+              <p className="lead">You retain the client relationship. We can work behind the scenes, alongside your account team or as a named specialist.</p>
+              <HomeLink panel="partner" className="btn teal">Explore agency partnerships <span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span></HomeLink>
+            </div>
+          </section>
+
+          <section className="pad wrap" id="approach">
+            <p className="label">Our Approach</p>
+            <h2>What can you stand behind?</h2>
+            <div className="pair method">
               <div>
-                <div 
-                  style={{
-                    fontSize: '0.9375rem',
-                    fontFamily: 'var(--font-sans)',
-                    fontWeight: 600,
-                    color: '#0A1220',
-                    marginBottom: '4px',
-                  }}
-                >
-                  — VP of Talent Acquisition
-                </div>
-                <div 
-                  style={{
-                    fontSize: '0.875rem',
-                    fontFamily: 'var(--font-sans)',
-                    color: '#888888',
-                  }}
-                >
-                  Multi-unit enterprise
+                <p className="quote">“Room to grow”</p>
+                <p className="lead">Who has advanced, where and under what conditions?</p>
+                <Link to="/our-approach#proof-standard" className="link">See our evidence standard <ArrowRight className="arrow" aria-hidden="true" /></Link>
+              </div>
+              <ol>
+                <li>
+                <h3>Discover</h3>Ask what advancement means for this role.</li>
+                <li>
+                <h3>Diagnose</h3>Check promotion records and eligibility.</li>
+                <li>
+                <h3>Activate</h3>Give recruiters a specific, supported example.</li>
+                <li>
+                <h3>Measure &amp; Optimize</h3>Review internal moves and candidate feedback.</li>
+              </ol>
+            </div>
+          </section>
+
+          <section className="pad" id="insights">
+            <div className="wrap">
+              <p className="label">Insights</p>
+              <h2>The Collective POV</h2>
+              <div className="pair articles">
+                <Link to="/insights/recruitment-marketing-performance-beyond-cost-per-application" className="feature">
+                  <img alt="" loading="lazy" width="800" height="284" src="/assets/home-v2/insight.svg"/>
+                  <h3>Beyond Cost Per Application: Rethinking Recruitment Marketing Performance <ArrowUpRight className="arrow" aria-hidden="true" /></h3></Link>
+                <div>
+                  <Link to="/insights/why-employer-brands-fail">
+                    <p className="label">Employer Brand</p>
+                    <h3>Why Most Employer Brands Fail Before They Launch <ArrowUpRight className="arrow" aria-hidden="true" /></h3></Link>
+                  <Link to="/insights/ai-search-optimization">
+                    <p className="label">Technology &amp; Analytics</p>
+                    <h3>Optimizing for AI Search: Answer Engine Optimization <ArrowUpRight className="arrow" aria-hidden="true" /></h3></Link>
+                  <Link to="/insights" className="link">Explore all Insights <ArrowRight className="arrow" aria-hidden="true" /></Link>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      {/* FAQ Section */}
-      <section id="faq" className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <div 
-              className="mb-6"
-              style={{
-                fontFamily: 'Arial, sans-serif',
-                fontSize: '11px',
-                fontWeight: 700,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                color: '#0D7377',
-              }}
-            >
-              COMMON QUESTIONS
+          <section className="pad wrap pair faq" id="questions">
+            <div id="faq">
+              <p className="label">Common questions</p>
+              <h2>Before<br /> we talk</h2>
             </div>
-            
-            <h2 
-              className="mb-4"
-              style={{
-                fontSize: 'clamp(2rem, 4vw, 2.75rem)',
-                fontWeight: 600,
-                lineHeight: 1.2,
-                letterSpacing: '-0.02em',
-                fontFamily: 'var(--font-serif)',
-                color: '#0A1628',
-              }}
-            >
-              The questions worth asking.
-            </h2>
-
-            <p
-              style={{
-                fontFamily: 'Georgia, serif',
-                fontStyle: 'italic',
-                fontSize: '16px',
-                color: '#888888',
-              }}
-            >
-              Straightforward answers, grounded in real practice.
-            </p>
-          </div>
-
-          {/* Two-Column Accordion Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Left Column - Questions 1-4 */}
             <div>
-              <Accordion type="single" collapsible>
-                {faqs.slice(0, 4).map((faq, index) => (
-                  <AccordionItem 
-                    key={index} 
-                    value={`item-${index}`}
-                    className="border-b border-gray-200"
-                    style={{ borderColor: '#EEEEEE' }}
-                  >
-                    <AccordionTrigger 
-                      className="text-left py-6 hover:no-underline faq-question-trigger"
-                      style={{
-                        fontSize: '17px',
-                        fontWeight: 700,
-                        color: '#0A1628',
-                        fontFamily: 'Georgia, serif',
-                      }}
-                      onClick={() => {
-                        if (typeof window !== 'undefined' && (window as any).gtag) {
-                          (window as any).gtag('event', 'faq_question_opened', {
-                            question: faq.question,
-                            position: index + 1
-                          });
-                        }
-                      }}
-                    >
-                      <h3 style={{ fontWeight: 700, fontSize: '17px', margin: 0 }}>
-                        {faq.question}
-                      </h3>
-                    </AccordionTrigger>
-                    <AccordionContent
-                      forceMount
-                      className="pb-6 pr-8 faq-answer"
-                      style={{
-                        fontSize: '15px',
-                        lineHeight: 1.7,
-                        fontFamily: 'Arial, sans-serif',
-                        color: '#0A1628',
-                        paddingTop: '20px',
-                        paddingBottom: '24px',
-                        paddingLeft: '0',
-                        paddingRight: '32px',
-                      }}
-                    >
-                      {faq.answer}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+              {faqs.map(({ question, answer }) => (
+                <details key={question}>
+                  <summary>{question}</summary>
+                  <p>{answer.split(/(Talent Attraction Baseline|Attraction Diagnostic)/).map((part, i) => {
+                    if (part === "Talent Attraction Baseline") return <HomeLink key={i} panel="baseline">{part}</HomeLink>;
+                    if (part === "Attraction Diagnostic") return <HomeLink key={i} panel="diagnostic">{part}</HomeLink>;
+                    return part;
+                  })}</p>
+                </details>
+              ))}
             </div>
+          </section>
 
-            {/* Right Column - Questions 5-8 */}
-            <div>
-              <Accordion type="single" collapsible>
-                {faqs.slice(4, 8).map((faq, index) => (
-                  <AccordionItem 
-                    key={index + 4} 
-                    value={`item-${index + 4}`}
-                    className="border-b border-gray-200"
-                    style={{ borderColor: '#EEEEEE' }}
-                  >
-                    <AccordionTrigger 
-                      className="text-left py-6 hover:no-underline faq-question-trigger"
-                      style={{
-                        fontSize: '17px',
-                        fontWeight: 700,
-                        color: '#0A1628',
-                        fontFamily: 'Georgia, serif',
-                      }}
-                      onClick={() => {
-                        if (typeof window !== 'undefined' && (window as any).gtag) {
-                          (window as any).gtag('event', 'faq_question_opened', {
-                            question: faq.question,
-                            position: index + 5
-                          });
-                        }
-                      }}
-                    >
-                      <h3 style={{ fontWeight: 700, fontSize: '17px', margin: 0 }}>
-                        {faq.question}
-                      </h3>
-                    </AccordionTrigger>
-                    <AccordionContent
-                      forceMount
-                      className="pb-6 pr-8 faq-answer"
-                      style={{
-                        fontSize: '15px',
-                        lineHeight: 1.7,
-                        fontFamily: 'Arial, sans-serif',
-                        color: '#0A1628',
-                        paddingTop: '20px',
-                        paddingBottom: '24px',
-                        paddingLeft: '0',
-                        paddingRight: '32px',
-                      }}
-                    >
-                      {faq.answer}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+          <section className="midnight closing pad">
+            <img alt="" className="amp" loading="lazy" src="/assets/home-v2/ampersand.svg"/>
+            <div className="wrap">
+              <p className="label">Start a conversation</p>
+              <h2>What hiring decision<br /> is on your desk?</h2>
+              <p className="lead">Bring the question your team is working through. We’ll talk about what you know, what’s missing and which step makes sense.</p>
+              <div className="actions">
+                <HomeLink panel="contact" className="btn" placement="page_end">Connect <span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span></HomeLink>
+                <HomeLink panel="baseline" className="btn outlined" placement="page_end">Start the free Baseline <span aria-hidden="true"><ArrowRight className="arrow" aria-hidden="true" /></span></HomeLink>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Band - Final Hero */}
-      <section 
-        className="relative py-20 md:py-28 overflow-hidden"
-        style={{
-          background: 'linear-gradient(180deg, #0A1628 0%, #0E5A6A 100%)',
-          color: 'white',
-          borderTop: '1px solid rgba(255,255,255,0.10)',
-        }}
-      >
-        {/* Spotlight Glow Overlay */}
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(600px 300px at 50% 35%, rgba(17,124,146,0.18), transparent 70%)',
-          }}
-        />
-        
-        {/* Diagonal Wash Overlay */}
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'linear-gradient(135deg, transparent 0%, rgba(17,124,146,0.08) 50%, transparent 100%)',
-          }}
-        />
-
-        {/* Ampersand Watermark */}
-        <div 
-          className="absolute pointer-events-none select-none"
-          style={{
-            position: 'absolute',
-            right: '-30%',
-            top: '50%',
-            transform: 'translateY(-50%) rotate(-20deg)',
-            width: 'min(1680px, 78vw)',
-            height: 'auto',
-            opacity: 0.05,
-            pointerEvents: 'none',
-            zIndex: 0,
-            filter: 'blur(1px)',
-            maskImage: 'linear-gradient(to right, transparent 0%, rgba(255,255,255,0.3) 40%, rgba(255,255,255,0.8) 70%, white 100%)',
-            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(255,255,255,0.3) 40%, rgba(255,255,255,0.8) 70%, white 100%)',
-          }}
-          aria-hidden="true"
-        >
-          <img
-            src={ampersandWhite}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            sizes="78vw"
-            style={{
-              width: '100%',
-              height: 'auto',
-              display: 'block',
-            }}
-            draggable={false}
-          />
-        </div>
-
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          {/* Eyebrow */}
-          <div 
-            className="mb-5"
-            style={{
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              textTransform: 'uppercase',
-              letterSpacing: '0.12em',
-              fontFamily: 'var(--font-sans)',
-              color: 'rgba(255,255,255,0.60)',
-            }}
-          >
-            Ready to Move Forward?
-          </div>
-
-          {/* Headline */}
-          <h2 
-            className="mb-6"
-            style={{
-              fontSize: 'clamp(2rem, 4.5vw, 3.25rem)',
-              fontWeight: 600,
-              lineHeight: 1.15,
-              letterSpacing: '-0.02em',
-              fontFamily: 'var(--font-serif)',
-              color: 'white',
-            }}
-          >
-            Get a clear baseline — then prioritize what matters most.
-          </h2>
-          
-          {/* Subhead */}
-          <p 
-            className="mb-10 max-w-2xl mx-auto"
-            style={{
-              fontSize: '1.125rem',
-              lineHeight: 1.6,
-              fontFamily: 'var(--font-sans)',
-              color: 'rgba(255,255,255,0.85)',
-            }}
-          >
-            Start with a clarity call. No pitch — just a structured discussion to surface the highest-impact next steps.
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex justify-center mb-4">
-            <CtaPair variant="light" layout="row" />
-          </div>
-
-          {/* Optional Micro Trust Line */}
-          <p 
-            style={{
-              fontSize: '0.875rem',
-              fontFamily: 'var(--font-sans)',
-              color: 'rgba(255,255,255,0.50)',
-              fontStyle: 'italic',
-            }}
-          >
-            No pitch. Just clarity.
-          </p>
-        </div>
-      </section>
-
-      {/* Market Reality CTA Styles */}
-      <style>{`
-        /* Market Reality Link Styles */
-        .market-reality-link {
-          display: inline-flex;
-          align-items: center;
-          gap: 2px;
-          color: #0D7377;
-          font-family: Arial, sans-serif;
-          font-size: 13px;
-          text-decoration: none;
-          opacity: 1;
-          transition: opacity 140ms cubic-bezier(0.25, 0.1, 0.25, 1),
-                      text-decoration 140ms cubic-bezier(0.25, 0.1, 0.25, 1);
-        }
-
-        .market-reality-link:hover {
-          opacity: 0.85;
-          text-decoration: underline;
-        }
-
-        .link-arrow {
-          display: inline-block;
-          transition: transform 140ms cubic-bezier(0.25, 0.1, 0.25, 1);
-        }
-
-        .market-reality-link:hover .link-arrow {
-          transform: translateX(1px);
-        }
-
-        /* Tooltip */
-        .link-tooltip {
-          position: absolute;
-          bottom: calc(100% + 8px);
-          left: 50%;
-          transform: translateX(-50%);
-          background-color: #0A1628;
-          color: #FFFFFF;
-          font-family: Arial, sans-serif;
-          font-size: 12px;
-          padding: 6px 8px;
-          border-radius: 4px;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-          white-space: nowrap;
-          opacity: 0;
-          pointer-events: none;
-          transition: opacity 140ms cubic-bezier(0.25, 0.1, 0.25, 1);
-          transition-delay: 200ms;
-          z-index: 10;
-        }
-
-        .market-reality-link:hover + .link-tooltip,
-        .market-reality-link:focus + .link-tooltip {
-          opacity: 1;
-        }
-
-        /* Desktop - show desktop labels */
-        @media (min-width: 768px) {
-          .label-desktop {
-            display: inline;
-          }
-
-          .label-mobile {
-            display: none;
-          }
-        }
-
-        /* Mobile - show mobile labels, hide tooltip */
-        @media (max-width: 767px) {
-          .link-tooltip {
-            display: none;
-          }
-
-          .label-desktop {
-            display: none;
-          }
-
-          .label-mobile {
-            display: inline;
-          }
-        }
-
-        /* FAQ Question Hover Effect */
-        .faq-question-trigger:hover h3 {
-          color: #0D7377;
-          transition: color 140ms cubic-bezier(0.25, 0.1, 0.25, 1);
-        }
-
-        .faq-question-trigger h3 {
-          color: #0A1628;
-          transition: color 140ms cubic-bezier(0.25, 0.1, 0.25, 1);
-        }
-
-        /* FAQ Answer Expand Animation */
-        .faq-answer {
-          animation: faqExpandIn 200ms cubic-bezier(0.25, 0.1, 0.25, 1);
-        }
-
-        @keyframes faqExpandIn {
-          from {
-            opacity: 0;
-            transform: translateY(-4px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
-    </main>
+          </section>
+        </main>
+        <HomeFooter />
+      </HomeDialogs>
+    </div>
   );
 }

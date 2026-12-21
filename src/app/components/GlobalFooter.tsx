@@ -20,7 +20,7 @@ const SOCIAL = [
 ];
 
 /** Reopens the HubSpot consent banner (HubSpot cookie banner API: _hsp.push(['showBanner'])). */
-function openCookiePreferences() {
+export function openCookiePreferences() {
   const w = window as unknown as { _hsp?: unknown[] };
   w._hsp = w._hsp || [];
   w._hsp.push(["showBanner"]);
