@@ -347,6 +347,6 @@ body:has(.tcc-home dialog[open]) { overflow: hidden; }
 @media(max-width:365px) {
   .tcc-home .hero .tcc-home-hero__picture { height: 85vw; }
 }
-.tcc-home .feature>img { width: 100%; display: block; margin-bottom: 1.2em; background: radial-gradient(ellipse at 98% 73%,#037d8b 0,transparent 23%),var(--midnight); }
+.tcc-home .feature>img { width: 100%; height: auto; display: block; margin-bottom: 1.2em; background: radial-gradient(ellipse at 98% 73%,#037d8b 0,transparent 23%),var(--midnight); }
 .tcc-home .legal button:hover { color: #81deef; text-decoration: underline; }
 .tcc-home [id] { scroll-margin-top: var(--head); }

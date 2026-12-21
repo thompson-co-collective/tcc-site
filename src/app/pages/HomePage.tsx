@@ -278,7 +278,7 @@ export default function HomePage() {
               <h2>The Collective POV</h2>
               <div className="pair articles">
                 <Link to="/insights/recruitment-marketing-performance-beyond-cost-per-application" className="feature">
-                  <img alt="" loading="lazy" src="/assets/home-v2/insight.svg"/>
+                  <img alt="" loading="lazy" width="800" height="284" src="/assets/home-v2/insight.svg"/>
                   <h3>Beyond Cost Per Application: Rethinking Recruitment Marketing Performance <ArrowUpRight className="arrow" aria-hidden="true" /></h3></Link>
                 <div>
                   <Link to="/insights/why-employer-brands-fail">
