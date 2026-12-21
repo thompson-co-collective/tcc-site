@@ -1,8 +1,4 @@
-/* Styles and type are local to the homepage. See public/assets/home-v2/font-licenses.txt. */
-@font-face { font-family: HomeDisplay; font-weight: 400; font-style: normal; src: url('/assets/home-v2/display.woff') format('woff'); font-display: swap; }
-@font-face { font-family: HomeDisplay; font-weight: 400; font-style: italic; src: url('/assets/home-v2/display-italic.woff') format('woff'); font-display: swap; }
-@font-face { font-family: HomeSans; font-weight: 400; font-style: normal; src: url('/assets/home-v2/sans.woff') format('woff'); font-display: swap; }
-@font-face { font-family: HomeSans; font-weight: 700; font-style: normal; src: url('/assets/home-v2/sans-bold.woff') format('woff'); font-display: swap; }
+/* Homepage layout. Fonts, colors, type scale, containers and spacing come from the site tokens (see the layer at the end). */
 
 .tcc-home { --midnight: radial-gradient(
             ellipse 85% 65% at 68% 58%,
@@ -25,10 +21,10 @@
             #08131d 68%,
             #0d2a36 88%,
             #123f4c 100%
-          ); --ink: #071220; --teal: #00697b; --line: #c3cfd5; --serif: HomeDisplay,Georgia,serif; --head: clamp(70px,5vw,88px); --pad: clamp(58px,5.6vw,102px); }
+          ); --ink: #071220; --teal: #00697b; --line: #c3cfd5; --serif: var(--font-serif); --head: clamp(70px,5vw,88px); --pad: clamp(58px,5.6vw,102px); }
 .tcc-home * { box-sizing: border-box; }
 .tcc-home, .tcc-home h1, .tcc-home h2, .tcc-home h3, .tcc-home p, .tcc-home figure, .tcc-home dd, .tcc-home ol, .tcc-home dl { margin: 0; }
-.tcc-home { font: 400 clamp(16px,1.27vw,21px)/1.52 HomeSans,Arial,sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.tcc-home { font: 400 1.0625rem/1.7 var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
 body:has(.tcc-home dialog[open]) { overflow: hidden; }
 .tcc-home a { color: inherit; text-decoration: none; }
 .tcc-home button, .tcc-home summary { cursor: pointer; }
@@ -42,7 +38,7 @@ body:has(.tcc-home dialog[open]) { overflow: hidden; }
 .tcc-home .midnight { background: var(--midnight); color: white; }
 .tcc-home h1, .tcc-home h2, .tcc-home h3, .tcc-home dt, .tcc-home figure b, .tcc-home .stats b { font: 400 clamp(36px,4.3vw,74px)/1.08 var(--serif); letter-spacing: -.048em; -webkit-text-stroke: .012em; }
 .tcc-home h3, .tcc-home dt, .tcc-home figure b { font-size: clamp(25px,2.18vw,38px); line-height: 1.14; }
-.tcc-home .label { font: 700 clamp(12px,1vw,16px)/1.5 HomeSans,Arial,sans-serif; letter-spacing: .105em; text-transform: uppercase; color: var(--teal); margin-bottom: 1.2em; -webkit-text-stroke: 0; }
+.tcc-home .label { font: 700 clamp(12px,1vw,16px)/1.5 var(--font-sans); letter-spacing: .105em; text-transform: uppercase; color: var(--teal); margin-bottom: 1.2em; -webkit-text-stroke: 0; }
 .tcc-home .label:before { content: ""; display: inline-block; width: 3em; height: 2px; background: #0c92a7; vertical-align: middle; margin: 0 .9em .2em 0; }
 .tcc-home .midnight .label { color: #fff; }
 .tcc-home .midnight .label:before, .tcc-home .articles .label:before { display: none; }
@@ -155,7 +151,7 @@ body:has(.tcc-home dialog[open]) { overflow: hidden; }
 .tcc-home footer { padding: clamp(40px,4vw,72px) 0 2.3em; border-top: 1px solid #ffffff21; }
 .tcc-home .footlinks { display: grid; grid-template-columns: 1.7fr 1fr 1.1fr 1fr; gap: 3%; margin: 3em 0; font-size: clamp(14px,1.06vw,18px); }
 .tcc-home .footlinks a { display: block; padding: .28em 0; }
-.tcc-home .footlinks h2 { font: 700 1.14em/1.35 HomeSans,sans-serif; letter-spacing: 0; margin-bottom: .7em; -webkit-text-stroke: 0; }
+.tcc-home .footlinks h2 { font: 700 1.14em/1.35 var(--font-sans); letter-spacing: 0; margin-bottom: .7em; -webkit-text-stroke: 0; }
 .tcc-home .footlinks h2 a { padding: 0; }
 .tcc-home footer a:hover { color: #81deef; text-decoration: underline; }
 .tcc-home .legal { border-top: 1px solid #ffffff66; padding-top: 1.65em; gap: 1.6em; font-size: clamp(13px,.97vw,16px); flex-wrap: wrap; }
@@ -350,3 +346,105 @@ body:has(.tcc-home dialog[open]) { overflow: hidden; }
 .tcc-home .feature>img { width: 100%; height: auto; display: block; margin-bottom: 1.2em; background: radial-gradient(ellipse at 98% 73%,#037d8b 0,transparent 23%),var(--midnight); }
 .tcc-home .legal button:hover { color: #81deef; text-decoration: underline; }
 .tcc-home [id] { scroll-margin-top: var(--head); }
+
+/* ==========================================================================
+   Site token alignment (Dec 21, 2026)
+   The homepage keeps its layout, imagery and icons; type, color, containers and
+   section spacing match the service pages (ServicePageKit) and theme.css tokens.
+   ========================================================================== */
+.tcc-home {
+  --ink: #0A1220;          /* INK */
+  --body: #4B5563;         /* BODY */
+  --teal: #117C92;         /* Accent Teal */
+  --teal-hover: #0E5A6A;
+  --teal-light: #89D2DD;   /* accent on dark */
+  --line: #E5E7EB;         /* RULE */
+  --pad: 5rem;             /* py-20 */
+  --serif: var(--font-serif);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+@media (min-width: 768px) { .tcc-home { --pad: 6rem; } } /* md:py-24 */
+
+/* Containers: max-w-6xl with px-4 / sm:px-6 / lg:px-8 */
+.tcc-home .wrap,
+.tcc-home .experience .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1rem; }
+@media (min-width: 640px) { .tcc-home .wrap, .tcc-home .experience .wrap { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .tcc-home .wrap, .tcc-home .experience .wrap { padding-inline: 2rem; } }
+.tcc-home .hero .wrap { padding-inline: 1rem; }
+@media (min-width: 640px) { .tcc-home .hero .wrap { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .tcc-home .hero .wrap { padding-inline: 2rem; } }
+
+/* The site header is fixed (h-16, lg:h-[72px]) */
+.tcc-home .hero { padding-top: 4rem; }
+@media (min-width: 1024px) { .tcc-home .hero { padding-top: 4.5rem; } }
+
+/* Headings: Noto Serif Display 600, as H1/H2/H3 on the service pages */
+.tcc-home h1, .tcc-home h2, .tcc-home h3, .tcc-home dt, .tcc-home figure b, .tcc-home .stats b, .tcc-home .quote {
+  font-family: var(--font-serif); font-weight: 600; -webkit-text-stroke: 0;
+}
+.tcc-home h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.12; letter-spacing: -0.02em; word-spacing: normal; }
+.tcc-home h1 em { color: var(--teal); margin-left: 0; }
+.tcc-home h2,
+.tcc-home .work h2, .tcc-home .agency h2, .tcc-home .closing h2, .tcc-home .faq h2, .tcc-home .team h2, .tcc-home dialog h2 {
+  font-size: clamp(1.75rem, 3vw, 2.375rem); line-height: 1.25; letter-spacing: -0.01em;
+}
+.tcc-home h3, .tcc-home dt, .tcc-home figure b, .tcc-home .card h3, .tcc-home .feature h3, .tcc-home dialog h3 {
+  font-size: 1.375rem; line-height: 1.3; letter-spacing: -0.01em;
+}
+.tcc-home .card h3 { min-height: 0; }
+.tcc-home .stats b { letter-spacing: -0.02em; }
+.tcc-home .quote { letter-spacing: -0.02em; color: var(--teal); }
+
+/* Eyebrows: Inter 0.8125rem / 600 / 0.12em, teal; light teal on dark */
+.tcc-home .label, .tcc-home .hero .label, .tcc-home .experience .label {
+  font: 600 0.8125rem/1.5 var(--font-sans); letter-spacing: 0.12em; color: var(--teal);
+}
+.tcc-home .label:before { background: var(--teal); }
+.tcc-home .midnight .label, .tcc-home .closing .label { color: var(--teal-light); }
+.tcc-home .hero .label:before { background: var(--teal-light); }
+
+/* Body copy */
+.tcc-home main > section:not(.midnight) p { color: var(--body); }
+.tcc-home main > section:not(.midnight) p.label { color: var(--teal); }
+.tcc-home .lead, .tcc-home .work .lead, .tcc-home .agency .lead, .tcc-home .closing .lead, .tcc-home .method .lead, .tcc-home details p, .tcc-home dialog p {
+  font-size: 1.0625rem; line-height: 1.7;
+}
+.tcc-home .intro { font-size: 1.1875rem; line-height: 1.6; color: rgba(255, 255, 255, 0.8); }
+.tcc-home .midnight p { color: rgba(255, 255, 255, 0.82); }
+.tcc-home .midnight p.label { color: var(--teal-light); }
+.tcc-home .credit, .tcc-home .chart figcaption { color: #B8C4CC; }
+.tcc-home .card p { font-size: 0.9375rem; line-height: 1.6; }
+
+/* Links */
+.tcc-home .link, .tcc-home details a { color: var(--teal); font-weight: 600; }
+.tcc-home .link:hover, .tcc-home details a:hover { color: var(--teal-hover); }
+.tcc-home .midnight .link { color: var(--teal-light); }
+.tcc-home .team figure a:hover b, .tcc-home .articles a:hover h3 { color: var(--teal); }
+
+/* Buttons: rounded-md, Inter 600 1rem, px-7 py-4 */
+.tcc-home .btn, .tcc-home .hero .btn {
+  border-radius: 0.375rem; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; line-height: 1.5;
+  padding: 1rem 1.75rem; min-height: 0; border-width: 1px;
+}
+.tcc-home .btn { background: #FFFFFF; color: var(--ink); border-color: #FFFFFF; }
+.tcc-home .btn.outlined { background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.45); }
+.tcc-home .btn:hover, .tcc-home .btn.outlined:hover { background: #EAF4F6; color: var(--ink); }
+.tcc-home .btn.teal { background: var(--teal); color: #FFFFFF; border: 0; }
+.tcc-home .btn.teal:hover { background: var(--teal-hover); box-shadow: none; }
+
+/* Accent colors */
+.tcc-home .card { border-top-color: var(--teal); }
+.tcc-home .icons { color: var(--teal); }
+.tcc-home .track { background: linear-gradient(90deg, var(--teal), var(--teal) 80%, var(--teal-light) 80%); }
+.tcc-home li:before { border-color: var(--teal); color: var(--teal); font-family: var(--font-sans); font-weight: 600; }
+.tcc-home li:not(:last-child):after { background: var(--teal); }
+.tcc-home summary:after { color: var(--teal); }
+.tcc-home details[open] summary, .tcc-home summary:hover { color: var(--teal); }
+.tcc-home dialog { border-top-color: var(--teal); border-radius: 0.375rem; }
+
+/* Focus: 2px, teal on light, light teal on dark (as theme.css) */
+.tcc-home :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.tcc-home .midnight :focus-visible { outline-color: var(--teal-light); }

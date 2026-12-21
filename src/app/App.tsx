@@ -102,7 +102,7 @@ function PageLoader() {
 }
 
 export function AppContent() {
-  // The homepage supplies its own navigation and conversion controls.
+  // The homepage uses the site header and footer; it keeps its own conversion controls instead of the popup and floating button.
   const isHome = useLocation().pathname === "/";
   return (
     <HelmetProvider>
@@ -113,7 +113,7 @@ export function AppContent() {
         <RouteMetaManager />
         <PageViewTracker />
 
-        {!isHome && <GlobalHeader />}
+        <GlobalHeader />
 
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -174,9 +174,9 @@ export function AppContent() {
           </Routes>
         </Suspense>
 
+        <GlobalFooter />
         {!isHome && (
           <>
-            <GlobalFooter />
             <ExitIntentPopup />
             <FloatingCTA />
           </>

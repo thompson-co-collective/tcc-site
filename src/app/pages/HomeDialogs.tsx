@@ -16,7 +16,7 @@ const panels = {
   "employer-brand": {
     href: "/employer-brand",
     label: "Services",
-    title: <>Employer Brand<span aria-hidden="true">&nbsp;| </span><span className="sr"> and </span>Candidate Experience</>,
+    title: <>Employer Brand &amp; Candidate Experience</>,
     intro: "Which parts of your employee value proposition can candidates see for themselves? We compare the claims in your job ads, recruiter conversations and careers content with what employees and applicants experience.",
     body: <p>A claims review with evidence by role and location, a map of candidate friction and agreed changes to messaging or process.</p>,
     actions: [
@@ -28,7 +28,7 @@ const panels = {
   "recruitment-marketing": {
     href: "/recruitment-marketing",
     label: "Services",
-    title: <>Recruitment Marketing<span aria-hidden="true">&nbsp;| </span><span className="sr"> and </span>Talent Attraction</>,
+    title: <>Recruitment Marketing &amp; Talent Attraction</>,
     intro: "Before moving budget, we separate audience fit from application friction. A low cost per application can conceal a higher cost per qualified applicant or start.",
     body: <p>A channel plan by role and market, a creative brief, and a review schedule for deciding what to expand, change or stop.</p>,
     actions: [

@@ -69,3 +69,7 @@ axe-core (WCAG 2.0–2.2 A/AA rules) found no violations in the header, open men
 - Breadcrumbs read "Services" and use the menu labels; the hub eyebrow reads "Services".
 - Tracking: header CTA keeps `data-cta-label="lets_connect"`; the gtag event adds `cta_text: book_a_clarity_call`.
   Every nav link carries `data-nav-location` (header, mobile_menu, footer).
+
+## Type and logo sizes (updated Dec 21, 2026)
+
+Reduced at Candice's request. Header: nav links 13px, Book a Clarity Call 13px in a 36px-tall button, dropdown items 13.5px, "All Services" 13px, logo 16 / 18 / 20px tall (mobile / sm / lg). Mobile menu: groups 1rem, links 0.9375rem, logo 16px. Footer: headings 10px, links 13px, tagline 14px, location and utility links 12px, logo 16px. Colors and contrast unchanged.
