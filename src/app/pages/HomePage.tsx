@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HOME_HERO } from "../seo/homeHero";
 import { SITE_URL, ROUTE_SEO } from "../seo/routeSeo";
-import { HomeHeader, HomeFooter } from "./HomeNavigation";
 import { HomeDialogs, HomeLink } from "./HomeDialogs";
 
 const faqs = [
@@ -48,7 +47,6 @@ export default function HomePage() {
   return (
     <div className="tcc-home" id="top">
       <HomeDialogs>
-        <HomeHeader />
         <main id="main-content" tabIndex={-1}>
           {/* Prerendered structured data, derived from the same FAQ answers displayed below. */}
           <script type="application/ld+json" id="home-structured-data" dangerouslySetInnerHTML={{
@@ -152,13 +150,13 @@ export default function HomePage() {
                 <div className="icons">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span>
                 </div>
-                <h3>Employer Brand<span aria-hidden="true">&nbsp;| </span><span className="sr">and </span>Candidate Experience</h3>
+                <h3>Employer Brand &amp; Candidate Experience</h3>
                 <p>Candidates hear one story and experience another when they apply.</p></HomeLink>
               <HomeLink panel="recruitment-marketing" className="card">
                 <div className="icons">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg><span aria-hidden="true"><ArrowUpRight className="arrow" aria-hidden="true" /></span>
                 </div>
-                <h3>Recruitment Marketing<span aria-hidden="true">&nbsp;| </span><span className="sr">and </span>Talent Attraction</h3>
+                <h3>Recruitment Marketing &amp; Talent Attraction</h3>
                 <p>Applications are coming in. Priority roles are still open.</p></HomeLink>
               <HomeLink panel="technology-analytics" className="card">
                 <div className="icons">
@@ -325,7 +323,6 @@ export default function HomePage() {
             </div>
           </section>
         </main>
-        <HomeFooter />
       </HomeDialogs>
     </div>
   );
