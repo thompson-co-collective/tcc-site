@@ -203,7 +203,7 @@ export default function HomePage() {
           <section className="pad wrap pair team" id="collective">
             <figure id="founder">
               <SiteLink panel="founder">
-                <img loading="lazy" width="720" height="896" src="/assets/home-v2/founder.webp" alt="Candice Thompson seated in a leather chair" />
+                <img loading="lazy" width="720" height="896" src="/assets/home-v2/founder-midnight-tweed.webp" alt="Candice Thompson, Founder and Principal Consultant, seated in a modern office wearing a tweed jacket" />
                 <figcaption><b>Candice Thompson</b> Founder &amp; Principal Consultant</figcaption></SiteLink>
             </figure>
             <div>
