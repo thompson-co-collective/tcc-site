@@ -1,3 +1,4 @@
+import { previewReceipt } from "../lib/previewReceipt";
 import { optionalTracking } from "../lib/leadCapture";
 import { ConnectLink } from "../components/SiteDialogs";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
@@ -858,6 +859,7 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
+  const [diagnosticCode, setDiagnosticCode] = useState("");
   const personal = PERSONAL_DOMAINS.test(email);
 
   const submit = async (e: FormEvent) => {
@@ -865,6 +867,8 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
     if (website || status === "sending") return;
     setStatus("sending");
     setError("");
+    setDiagnosticCode(previewReceipt());
+    let savedRequest = false;
     try {
       const attribution = readAttribution();
       const res = await fetch("/api/baseline-readout", {
@@ -882,7 +886,10 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
           attribution,
         }),
       });
-      const data = await res.json().catch(() => ({}));
+      const receipt = await res.json().catch(() => null);
+      setDiagnosticCode(previewReceipt(res.status, receipt));
+      const data = receipt || {};
+      savedRequest = data.saved === true;
       if ((data.saved || (res.ok && data.ok)) && markOnce("identified", assessmentId)) trackEvent("audit_email_captured", {
         mapping_status: data.mappingStatus,
         delivery: data.emailSent ? "sent" : "pending",
@@ -898,7 +905,9 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
       setStatus("sent");
     } catch (err) {
       setStatus("error");
-      setError("We couldn't send your Readout just now. Please try again, or contact us and we'll walk you through it.");
+      setError(savedRequest
+        ? "We saved your request but couldn’t send the email. Contact hello@thompsoncollective.co for help with your Readout."
+        : "We couldn't send your Readout just now. Please try again, or contact us and we'll walk you through it.");
       trackEvent("audit_email_capture_failed", { page: PAGE, reason: "request_failed" });
     }
   };
@@ -931,6 +940,7 @@ function ReadoutRequest({ result, assessmentId }: { result: BaselineResult; asse
         </div>
 
         <div className="rounded-lg p-6 md:p-8" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.14)" }}>
+          {diagnosticCode && status !== "sending" && <p className="mb-3 text-xs text-white">Preview QA · {diagnosticCode}</p>}
           {status === "sent" ? (
             <div role="status">
               <div className="flex items-center gap-3 mb-3">

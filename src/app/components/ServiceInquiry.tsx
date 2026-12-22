@@ -1,3 +1,4 @@
+import { previewReceipt } from "../lib/previewReceipt";
 import { optionalTracking } from "../lib/leadCapture";
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
@@ -74,6 +75,7 @@ export function ServiceInquiry({ servicePage, intro }: ServiceInquiryProps) {
   const diagnostic = servicePage === "/attraction-diagnostic";
   const impliedInterest = PAGE_SERVICE_INTEREST[servicePage];
   const [status, setStatus] = useState<Status>("form");
+  const [diagnosticCode, setDiagnosticCode] = useState("");
   const pending = useRef(false);
   const [started, setStarted] = useState(false);
   const [values, setValues] = useState({
@@ -100,6 +102,7 @@ export function ServiceInquiry({ servicePage, intro }: ServiceInquiryProps) {
     if (pending.current || values.website) return;
     pending.current = true;
     let mappingStatus: string;
+    setDiagnosticCode(previewReceipt());
     setStatus("submitting");
     try {
       const { gclid, campaign_id, ad_id, utms } = readAttribution();
@@ -108,8 +111,9 @@ export function ServiceInquiry({ servicePage, intro }: ServiceInquiryProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ optionalTracking: optionalTracking(), ...values, servicePage, gclid, campaignId: campaign_id, adId: ad_id, utms }),
       });
-      const receipt = await response.json();
-      if (!response.ok || receipt.ok !== true) throw new Error("submit failed");
+      const receipt = await response.json().catch(() => null);
+      setDiagnosticCode(previewReceipt(response.status, receipt));
+      if (!response.ok || receipt?.ok !== true) throw new Error("submit failed");
       mappingStatus = receipt.mappingStatus;
     } catch {
       pending.current = false;
@@ -184,6 +188,7 @@ export function ServiceInquiry({ servicePage, intro }: ServiceInquiryProps) {
           className="lg:col-span-3 min-w-0 bg-white p-6 sm:p-8"
           style={{ borderTop: "3px solid #117C92", borderRadius: "9px", boxShadow: "0 1px 3px rgba(10,18,32,0.06)" }}
         >
+          {diagnosticCode && status !== "submitting" && <p className="mb-3 text-xs text-slate-600">Preview QA · {diagnosticCode}</p>}
           {(status === "form" || status === "submitting" || status === "error") && (
             <form id="contact-form" onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
               {/* Honeypot */}

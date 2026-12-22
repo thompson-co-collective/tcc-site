@@ -305,7 +305,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     const hs = await submitHubSpot(attempts.map(a => a.fields), context, consented ? consentOptions(env) : null);
     if (!hs.ok) {
       console.error("HubSpot Baseline submission failed", { status: hs.status });
-      return json({ error: "Your Readout request could not be saved." }, 502);
+      return json({
+        error: "Your Readout request could not be saved.",
+        ...(new URL(request.url).hostname.endsWith(".tcc-site-dv9.pages.dev") ? { providerStatus: hs.status } : {}),
+      }, 502);
     }
     const mappingStatus = attempts[hs.level].status;
     if (hs.level) console.error("Baseline mapping incomplete", {mappingStatus});

@@ -262,7 +262,10 @@ export async function onRequestPost({ request }) {
         status: hubspotResponse.status,
         ...diagnostics,
       });
-      return jsonResponse({ error: "The form could not be submitted." }, 502);
+      return jsonResponse({
+        error: "The form could not be submitted.",
+        ...(new URL(request.url).hostname.endsWith(".tcc-site-dv9.pages.dev") ? { providerStatus: hubspotResponse.status } : {}),
+      }, 502);
     }
 
     console.log("HubSpot contact form accepted", { status: hubspotResponse.status });
