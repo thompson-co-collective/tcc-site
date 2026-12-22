@@ -1,4 +1,4 @@
-import { companyBands, validationSummary } from "../../src/app/lib/crm.js";
+import { companyBands, validationSummary, terminalValidation } from "../../src/app/lib/crm.js";
 const HUBSPOT_PORTAL_ID = "244175001";
 const HUBSPOT_FORM_ID = "8250ec16-527c-4b18-b8ab-acb1d53140ec";
 const HUBSPOT_SUBMIT_URL = `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`;
@@ -215,8 +215,8 @@ export async function onRequestPost({ request }) {
     let mappingStatus = "full";
     let hubspotResponse = await submit([...fields, ...extendedFields]);
 
-    if (hubspotResponse.status === 400 && extendedFields.length > 0) {
-      issues.push(await validationSummary(hubspotResponse));
+    if (hubspotResponse.status === 400) issues.push(await validationSummary(hubspotResponse));
+    if (issues.length && !terminalValidation(issues[0]) && extendedFields.length > 0) {
       // Never lose the inquiry because a qualification property is missing in HubSpot.
       console.error("HubSpot rejected extended fields; retrying with core fields", {
         status: hubspotResponse.status,
@@ -240,7 +240,7 @@ export async function onRequestPost({ request }) {
 
     if (!hubspotResponse.ok) {
       // Log only validation metadata; never log submitted names, emails, or message text.
-      issues.push(await validationSummary(hubspotResponse));
+      if (!hubspotResponse.bodyUsed) issues.push(await validationSummary(hubspotResponse));
       console.error("HubSpot form submission failed", { status: hubspotResponse.status, issues });
       return jsonResponse({
         error: "The form could not be submitted.",

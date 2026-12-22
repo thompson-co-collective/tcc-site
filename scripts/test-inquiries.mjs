@@ -14,7 +14,8 @@ async function run(handler,body,statuses=[200]){
   globalThis.fetch=async(url,init)=>{
     calls.push({url,body:JSON.parse(init.body)});
     assert.ok(states.length,"Unexpected provider attempt");
-    return Response.json({}, {status:states.shift()});
+    const state=states.shift();
+    return typeof state==="number" ? Response.json({}, {status:state}) : Response.json(state,{status:400});
   };
   const request=new Request("https://example.test/api/", {method:"POST",headers:{"Content-Type":"application/json", Cookie:"hubspotutk=test"}, body:JSON.stringify(body)});
   const res=await handler({request,env:{RESEND_API_KEY:"stub"}});
@@ -102,4 +103,15 @@ assert.equal((await run(readout,{...profile,assessment_id:"a".repeat(81)},[])).s
 assert.equal((await run(readout,{...profile,assessment_id:"invalid id"},[])).status,400);
 assert.equal((await run(readout,tagged,[429])).status,502);
 assert.equal(calls.length,1);
+// Reproduce the two Dec 22 HubSpot form failures without a second submission.
+for (const [handler,body,errors] of [
+  [contact,base,[{errorType:"FORM_HAS_RECAPTCHA_ENABLED"}]],
+  [readout,tagged,["audit_score","audit_maturity_band"].map(name=>({errorType:"REQUIRED_FIELD",message:name+" is required"}))],
+]) {
+  const failed=await run(handler,body,[{errors}]);
+  assert.equal(failed.status,502);
+  assert.equal(calls.length,1);
+  assert.ok(!failed.ok && !failed.saved && !failed.emailSent);
+  assert.ok(!failed.issues);
+}
 console.log(count+" offline inquiry and Readout contracts passed.");

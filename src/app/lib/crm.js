@@ -20,3 +20,8 @@ export async function validationSummary(response) {
     return "NO_VALIDATION_DETAILS";
   }
 }
+
+// Removing fields cannot repair a required field, invalid identity or CAPTCHA setting.
+export function terminalValidation(issue) {
+  return /\b(FORM_HAS_RECAPTCHA_ENABLED|REQUIRED_FIELD|INVALID_EMAIL|BLOCKED_EMAIL|FORM_NOT_FOUND|FORM_CLOSED)\b/.test(issue);
+}

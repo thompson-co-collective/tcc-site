@@ -1,4 +1,4 @@
-import { companyBands, validationSummary } from "../../src/app/lib/crm.js";
+import { companyBands, validationSummary, terminalValidation } from "../../src/app/lib/crm.js";
 /**
  * POST /api/baseline-readout
  *
@@ -224,6 +224,7 @@ async function submitHubSpot(fieldSets: { name: string; value: string }[][], con
     if (res.status !== 400) break; // only property/field rejections are worth retrying with fewer fields
     issues.push(await validationSummary(res));
     console.warn("HubSpot rejected Baseline fields", { issues });
+    if (terminalValidation(issues[issues.length - 1])) break;
   }
   return { ok: false as const, status: last?.status ?? 0, issues };
 }
