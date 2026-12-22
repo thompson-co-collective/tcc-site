@@ -218,7 +218,7 @@ async function submitHubSpot(fieldSets: { name: string; value: string }[][], con
         ...(legal ? { legalConsentOptions: legal } : {}),
       }),
     });
-    if (res.ok) return { ok: true, level: fieldSets.indexOf(fields) };
+    if (res.ok) return { ok: true as const, level: fieldSets.indexOf(fields) };
     last = res;
     if (res.status !== 400) break; // only property/field rejections are worth retrying with fewer fields
     try {
@@ -230,7 +230,7 @@ async function submitHubSpot(fieldSets: { name: string; value: string }[][], con
       /* ignore */
     }
   }
-  return { ok: false, status: last?.status ?? 0 };
+  return { ok: false as const, status: last?.status ?? 0 };
 }
 
 /* ---------------------------------------------------------------- handler */
@@ -246,7 +246,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     const email = clean(body.email, 254).toLowerCase();
     const role = clean(body.role, 60);
     const size = clean(body.company_size, 60);
-    const assessmentId = clean(body.assessment_id, 80);
+    // Reject overlong IDs instead of collapsing distinct assessments to the same prefix.
+    const assessmentId = clean(body.assessment_id, 81);
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Please check your email address." }, 400);
     if (!ROLE_OPTIONS.some((o) => o.value === role) || !COMPANY_SIZE_OPTIONS.some((o) => o.value === size)) {
       return json({ error: "Please choose your role and company size." }, 400);
@@ -286,19 +287,27 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     ];
     // Permission to contact: only an explicit, unticked-by-default checkbox records consent.
     const consented = body.contact_consent === true;
-    const current = [
-      ...existing,
+    const assessment = [
       {name: "tcc_baseline_score_pct", value: String(pct(result.score_pct))},
       {name: "tcc_baseline_version", value: String(result.methodology_version)},
       {name: "tcc_baseline_assessment_id", value: assessmentId},
       {name: "tcc_baseline_band", value: result.band_shown || "not_classified"},
     ];
-    const hs = await submitHubSpot([current, existing], context, consented ? consentOptions(env) : null);
+    // Keep the result together. A rejected optional campaign field must not discard it.
+    const required = existing.filter(({name}) => ["email", "tcc_role", "tcc_company_size"].includes(name));
+    const hasAttribution = existing.some(f => !required.includes(f) && f.value !== "");
+    const attempts = [
+      { status: "full", fields: [...existing, ...assessment] },
+      ...(hasAttribution ? [{ status: "assessment_without_attribution", fields: [...required, ...assessment] }] : []),
+      { status: "qualification_only", fields: existing },
+      ...(hasAttribution ? [{ status: "qualification_only", fields: required }] : []),
+    ];
+    const hs = await submitHubSpot(attempts.map(a => a.fields), context, consented ? consentOptions(env) : null);
     if (!hs.ok) {
       console.error("HubSpot Baseline submission failed", { status: hs.status });
       return json({ error: "Your Readout request could not be saved." }, 502);
     }
-    const mappingStatus = hs.level === 0 ? "full" : "qualification_only";
+    const mappingStatus = attempts[hs.level].status;
     if (hs.level) console.error("Baseline mapping incomplete", {mappingStatus});
 
     if (!env.RESEND_API_KEY) {

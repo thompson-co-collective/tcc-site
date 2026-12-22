@@ -186,7 +186,7 @@ export async function onRequestPost({ request }) {
       if (value) pageUri.searchParams.set(key, value);
     }
     const hubspotContext = {
-      pageName: "Thompson & Co Collective",
+      pageName: subject === "Agency brief" ? "Agency brief | Thompson & Co Collective" : "Thompson & Co Collective",
       pageUri: pageUri.toString(),
     };
     const hubspotCookie = getCookie(request, "hubspotutk");
@@ -225,7 +225,7 @@ export async function onRequestPost({ request }) {
       fallbackFields.push({
         objectTypeId: "0-1",
         name: "message",
-        value: `[Qualification data: HubSpot properties missing]\n${brief}\n${preserved}`.slice(0, 5000),
+        value: `${brief}\n[Qualification data: HubSpot mapping incomplete]\n${preserved}`.slice(0, 5000),
       });
       mappingStatus = "message_fallback";
       hubspotResponse = await submit(fallbackFields);

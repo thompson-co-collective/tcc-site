@@ -5,9 +5,9 @@ import { onRequestPost as contact } from '../functions/api/contact.js';
 import { companyBands } from '../src/app/lib/crm.js';
 
 const {outputFiles} = await build({stdin:{contents:
-  'export * from "./functions/api/baseline-readout.ts"; export {RULES} from "./src/app/lib/baseline/rules"; export {fromShorthand} from "./src/app/lib/baseline/engine";',
+  'export * from "./functions/api/baseline-readout.ts"; export {RULES} from "./src/app/lib/baseline/rules"; export {evaluate,fromShorthand} from "./src/app/lib/baseline/engine";',
   resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',write:false});
-const {onRequestPost:readout,RULES,fromShorthand} = await import("data:text/javascript;base64,"+Buffer.from(outputFiles[0].contents).toString("base64"));
+const {onRequestPost:readout,RULES,evaluate,fromShorthand} = await import("data:text/javascript;base64,"+Buffer.from(outputFiles[0].contents).toString("base64"));
 let calls, states, count=0;
 async function run(handler,body,statuses=[200]){
   calls=[]; states=[...statuses]; count++;
@@ -28,6 +28,13 @@ for(const servicePage of ["/partner","/contact","/attraction-diagnostic","/capab
   assert.equal(result.mappingStatus,"full");
   assert.equal(new URL(calls[0].body.context.pageUri).pathname,servicePage);
   assert.ok(fields().message.includes(servicePage));
+  if (servicePage === "/partner") {
+    assert.equal(calls.length,1);
+    assert.match(calls[0].url,/8250ec16-527c-4b18-b8ab-acb1d53140ec$/);
+    assert.match(calls[0].body.context.pageName,/Agency brief/);
+    assert.equal(fields().tcc_role,"agency-consultant");
+    assert.ok(fields().message.startsWith("[Agency brief · /partner]"));
+  }
   assert.equal(fields().tcc_campaign_id,"12");
   assert.equal(fields().tcc_ad_id,"23");
   assert.equal(fields().tcc_latest_utm_source,"source");
@@ -41,7 +48,12 @@ for(const [key,value] of companyBands){
 assert.equal((await run(contact,{...base,servicePage:"/careers"},[])).status,400);
 assert.equal((await run(contact,{...base,website:"bot"},[])).ok,false);
 assert.equal((await run(contact,base,[400,200])).mappingStatus,"message_fallback");
-assert.match(fields(1).message,/Agency brief/);
+assert.ok(fields(1).message.startsWith("[Agency brief · /partner]"));
+assert.equal(calls[1].body.context.pageUri,calls[0].body.context.pageUri);
+const brief=await run(contact,{...base,message:"Anonymous QA brief",optionalTracking:false});
+assert.equal(brief.ok,true);
+assert.equal(fields().message,"[Agency brief · /partner]\nAnonymous QA brief");
+assert.equal(calls.length,1);
 assert.equal((await run(contact,base,[503])).status,502);
 const answers=fromShorthand("Y".repeat(15),RULES);
 const profile={answers,methodology_version:"4.1",assessment_id:"test-profile",email:base.email,role:base.role,company_size:base.companySize,contact_consent:false};
@@ -60,4 +72,34 @@ assert.ok(!("audit_score" in fields(1)));
 assert.equal((await run(readout,profile,[503])).status,502);
 assert.equal((await run(readout,profile,[200,502])).saved,true);
 assert.equal((await run(readout,{...profile,methodology_version:"3"},[])).status,409);
+// A19: percentages, engine bands, per-assessment identity and attribution degradation.
+for (const [i,code] of ["Y"+"N".repeat(14),"P".repeat(15),"?".repeat(15)].entries()) {
+  const answers=fromShorthand(code,RULES);
+  const result=evaluate(answers,RULES);
+  const id="qa_"+i;
+  const response=await run(readout,{...profile,answers,assessment_id:id},[200,200]);
+  assert.equal(response.mappingStatus,"full");
+  assert.match(calls[0].url,/f6b76910-d408-4fba-b6a6-cf17b1f845e6$/);
+  assert.equal(fields().tcc_baseline_score_pct,String(Math.round(result.score_pct)));
+  assert.equal(fields().tcc_baseline_version,"4.1");
+  assert.equal(fields().tcc_baseline_assessment_id,id);
+  assert.equal(fields().tcc_baseline_band,result.band_shown || "not_classified");
+  assert.equal(calls[1].body.to[0],profile.email);
+  assert.ok(!calls[0].body.legalConsentOptions);
+}
+const tagged={...profile,optionalTracking:true,attribution:{campaign_id:"test"},contact_consent:true};
+assert.equal((await run(readout,tagged,[400,200,200])).mappingStatus,"assessment_without_attribution");
+assert.deepEqual(calls[1].body.legalConsentOptions,calls[0].body.legalConsentOptions);
+assert.equal(fields(0).tcc_campaign_id,"test");
+assert.ok(!("tcc_campaign_id" in fields(1)));
+for(const key of ["score_pct","version","assessment_id","band"]) {
+  assert.equal(fields(1)["tcc_baseline_"+key],fields(0)["tcc_baseline_"+key]);
+}
+assert.equal((await run(readout,tagged,[400,400,200,200])).mappingStatus,"qualification_only");
+assert.equal(fields(2).tcc_campaign_id,"test");
+assert.ok(!("tcc_baseline_score_pct" in fields(2)));
+assert.equal((await run(readout,{...profile,assessment_id:"a".repeat(81)},[])).status,400);
+assert.equal((await run(readout,{...profile,assessment_id:"invalid id"},[])).status,400);
+assert.equal((await run(readout,tagged,[429])).status,502);
+assert.equal(calls.length,1);
 console.log(count+" offline inquiry and Readout contracts passed.");

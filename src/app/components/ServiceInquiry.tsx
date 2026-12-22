@@ -1,5 +1,5 @@
 import { optionalTracking } from "../lib/leadCapture";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { trackEvent } from "../lib/analytics";
 import {
@@ -74,6 +74,7 @@ export function ServiceInquiry({ servicePage, intro }: ServiceInquiryProps) {
   const diagnostic = servicePage === "/attraction-diagnostic";
   const impliedInterest = PAGE_SERVICE_INTEREST[servicePage];
   const [status, setStatus] = useState<Status>("form");
+  const pending = useRef(false);
   const [started, setStarted] = useState(false);
   const [values, setValues] = useState({
     name: "",
@@ -96,11 +97,12 @@ export function ServiceInquiry({ servicePage, intro }: ServiceInquiryProps) {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (status === "submitting" || values.website) return;
+    if (pending.current || values.website) return;
+    pending.current = true;
+    let mappingStatus: string;
     setStatus("submitting");
-    const { gclid, campaign_id, ad_id, utms } = readAttribution();
-
     try {
+      const { gclid, campaign_id, ad_id, utms } = readAttribution();
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -108,25 +110,28 @@ export function ServiceInquiry({ servicePage, intro }: ServiceInquiryProps) {
       });
       const receipt = await response.json();
       if (!response.ok || receipt.ok !== true) throw new Error("submit failed");
-
-      // No personal data goes to analytics: bands and page only.
-      trackEvent("contact_form_submitted", {
-        event_category: "Form",
-        event_label: partner ? "Partner brief" : diagnostic ? "Attraction Diagnostic" : "Service inquiry",
-        inquiry_type: partner || (servicePage === "/contact" && values.role === "agency-consultant") ? "partner" : diagnostic ? "diagnostic" : "employer",
-        service_page: servicePage, service_interest: values.needHelp,
-        mapping_status: receipt.mappingStatus,
-
-        form_location: servicePage,
-        company_size_band: values.companySize,
-        role: values.role,
-        timeline: values.timeline,
-      });
-      setStatus(!partner && values.role === "agency-consultant" ? "partner" : "sent");
+      mappingStatus = receipt.mappingStatus;
     } catch {
-      trackEvent("contact_form_failed", { form_location: servicePage });
+      pending.current = false;
       setStatus("error");
+      trackEvent("contact_form_failed", { form_location: servicePage });
+      return;
     }
+
+    // Analytics failures must never prompt a second submission after acceptance.
+    setStatus(!partner && values.role === "agency-consultant" ? "partner" : "sent");
+    // No personal data goes to analytics: bands and page only.
+    trackEvent("contact_form_submitted", {
+      event_category: "Form",
+      event_label: partner ? "Partner brief" : diagnostic ? "Attraction Diagnostic" : "Service inquiry",
+      inquiry_type: partner || (servicePage === "/contact" && values.role === "agency-consultant") ? "partner" : diagnostic ? "diagnostic" : "employer",
+      service_page: servicePage, service_interest: values.needHelp,
+      mapping_status: mappingStatus,
+      form_location: servicePage,
+      company_size_band: values.companySize,
+      role: values.role,
+      timeline: values.timeline,
+    });
   };
 
   return (
@@ -169,7 +174,7 @@ export function ServiceInquiry({ servicePage, intro }: ServiceInquiryProps) {
             </li>
             <li className="flex gap-3">
               <span aria-hidden="true" style={{ color: "#117C92" }}>—</span>
-              <span>Expect a reply within one business day.</span>
+              <span>{partner || values.role === "agency-consultant" ? "We’ll follow up with you directly by email." : "Expect a reply within one business day."}</span>
             </li>
             <li><a href="mailto:hello@thompsoncollective.co" className="underline text-[#0E5A6A] break-all" onClick={() => trackEvent("email_click", {form_location: servicePage})}>hello@thompsoncollective.co</a></li>
           </ul>
@@ -268,14 +273,14 @@ export function ServiceInquiry({ servicePage, intro }: ServiceInquiryProps) {
 
           {status === "sent" && (
             <p role="status" className="text-lg font-medium text-[#0A1220]">
-              Thank you for reaching out. We’ll reply within one business day.
+              {partner ? "We received your brief. We’ll follow up with you directly by email." : "Thank you for reaching out. We’ll reply within one business day."}
             </p>
           )}
 
           {status === "partner" && (
             <div aria-live="polite" style={{ fontFamily: "var(--font-sans)", color: "#0A1220" }}>
               <h3 className="mb-3" style={{ fontFamily: "var(--font-serif)", fontSize: "1.5rem", fontWeight: 600 }}>
-                Thanks — we'll reply within one business day.
+                We received your inquiry. We’ll follow up with you directly by email.
               </h3>
               <p className="mb-4" style={{ color: "#4B5563", lineHeight: 1.65 }}>
                 Agencies and consultants work with us through our partner program, which is set up for referrals and
