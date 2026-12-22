@@ -1,4 +1,4 @@
-import { companyBands } from "../../src/app/lib/crm.js";
+import { companyBands, validationSummary } from "../../src/app/lib/crm.js";
 const HUBSPOT_PORTAL_ID = "244175001";
 const HUBSPOT_FORM_ID = "8250ec16-527c-4b18-b8ab-acb1d53140ec";
 const HUBSPOT_SUBMIT_URL = `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`;
@@ -211,10 +211,12 @@ export async function onRequestPost({ request }) {
         }),
       });
 
+    const issues = [];
     let mappingStatus = "full";
     let hubspotResponse = await submit([...fields, ...extendedFields]);
 
     if (hubspotResponse.status === 400 && extendedFields.length > 0) {
+      issues.push(await validationSummary(hubspotResponse));
       // Never lose the inquiry because a qualification property is missing in HubSpot.
       console.error("HubSpot rejected extended fields; retrying with core fields", {
         status: hubspotResponse.status,
@@ -238,33 +240,11 @@ export async function onRequestPost({ request }) {
 
     if (!hubspotResponse.ok) {
       // Log only validation metadata; never log submitted names, emails, or message text.
-      let diagnostics = {};
-      try {
-        const errorBody = await hubspotResponse.json();
-        diagnostics = {
-          category: errorBody.category || null,
-          errorType: errorBody.errorType || null,
-          errors: Array.isArray(errorBody.errors)
-            ? errorBody.errors.map((item) => ({
-                errorType: item.errorType || null,
-                fieldName: item.fieldName || item.name || null,
-                // REQUIRED_FIELD messages identify schema fields; strip any email-like strings.
-                detail: item.errorType === "REQUIRED_FIELD"
-                  ? String(item.message || "").replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/gi, "[redacted]").slice(0, 300)
-                  : null,
-              }))
-            : [],
-        };
-      } catch {
-        diagnostics = { parseError: true };
-      }
-      console.error("HubSpot form submission failed", {
-        status: hubspotResponse.status,
-        ...diagnostics,
-      });
+      issues.push(await validationSummary(hubspotResponse));
+      console.error("HubSpot form submission failed", { status: hubspotResponse.status, issues });
       return jsonResponse({
         error: "The form could not be submitted.",
-        ...(new URL(request.url).hostname.endsWith(".tcc-site-dv9.pages.dev") ? { providerStatus: hubspotResponse.status } : {}),
+        ...(new URL(request.url).hostname.endsWith(".tcc-site-dv9.pages.dev") ? { providerStatus: hubspotResponse.status, issues } : {}),
       }, 502);
     }
 

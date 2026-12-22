@@ -1,4 +1,4 @@
-import { companyBands } from "../../src/app/lib/crm.js";
+import { companyBands, validationSummary } from "../../src/app/lib/crm.js";
 /**
  * POST /api/baseline-readout
  *
@@ -205,6 +205,7 @@ ${answersHtml}
 /* --------------------------------------------------------------- HubSpot */
 
 async function submitHubSpot(fieldSets: { name: string; value: string }[][], context: Record<string, string>, legal: unknown) {
+  const issues: string[] = [];
   let last: Response | null = null;
   for (const fields of fieldSets) {
     const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`, {
@@ -221,16 +222,10 @@ async function submitHubSpot(fieldSets: { name: string; value: string }[][], con
     if (res.ok) return { ok: true as const, level: fieldSets.indexOf(fields) };
     last = res;
     if (res.status !== 400) break; // only property/field rejections are worth retrying with fewer fields
-    try {
-      const data = (await res.json()) as { errors?: { errorType?: string; message?: string }[] };
-      console.warn("HubSpot rejected Baseline fields, retrying with fewer", {
-        errors: (data.errors || []).map((e) => ({ errorType: e.errorType || null })),
-      });
-    } catch {
-      /* ignore */
-    }
+    issues.push(await validationSummary(res));
+    console.warn("HubSpot rejected Baseline fields", { issues });
   }
-  return { ok: false as const, status: last?.status ?? 0 };
+  return { ok: false as const, status: last?.status ?? 0, issues };
 }
 
 /* ---------------------------------------------------------------- handler */
@@ -307,7 +302,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       console.error("HubSpot Baseline submission failed", { status: hs.status });
       return json({
         error: "Your Readout request could not be saved.",
-        ...(new URL(request.url).hostname.endsWith(".tcc-site-dv9.pages.dev") ? { providerStatus: hs.status } : {}),
+        ...(new URL(request.url).hostname.endsWith(".tcc-site-dv9.pages.dev") ? { providerStatus: hs.status, issues: hs.issues } : {}),
       }, 502);
     }
     const mappingStatus = attempts[hs.level].status;
