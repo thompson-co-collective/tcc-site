@@ -1,7 +1,7 @@
 import { companyBands, validationSummary, terminalValidation } from "../../src/app/lib/crm.js";
 const HUBSPOT_PORTAL_ID = "244175001";
 const HUBSPOT_FORM_ID = "8250ec16-527c-4b18-b8ab-acb1d53140ec";
-const HUBSPOT_SUBMIT_URL = `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`;
+const AGENCY_FORM_ID = "be661b09-6647-4ec9-ab3f-28b773115f19";
 
 const SERVICE_NEEDS = new Set([
   // Service areas and engagement models (service pages and the shared service inquiry form).
@@ -148,7 +148,8 @@ export async function onRequestPost({ request }) {
     }
 
     const source = servicePage || "/contact";
-    const subject = source === "/partner" || (source === "/contact" && role === "agency-consultant") ? "Agency brief" : source === "/attraction-diagnostic" ? "Paid Attraction Diagnostic" : "Employer inquiry";
+    const agency = source === "/partner" || (source === "/contact" && role === "agency-consultant");
+    const subject = agency ? "Agency brief" : source === "/attraction-diagnostic" ? "Paid Attraction Diagnostic" : "Employer inquiry";
     const brief = "[" + subject + " · " + source + "]\n" + message;
     if (brief) {
       fields.push({ objectTypeId: "0-1", name: "message", value: brief });
@@ -200,8 +201,10 @@ export async function onRequestPost({ request }) {
       hubspotContext.ipAddress = visitorIp;
     }
 
+    // Use the dedicated agency form for both the initial request and a field retry.
+    const formId = agency ? AGENCY_FORM_ID : HUBSPOT_FORM_ID;
     const submit = (submittedFields) =>
-      fetch(HUBSPOT_SUBMIT_URL, {
+      fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${formId}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

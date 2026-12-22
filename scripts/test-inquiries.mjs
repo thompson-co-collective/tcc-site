@@ -31,7 +31,7 @@ for(const servicePage of ["/partner","/contact","/attraction-diagnostic","/capab
   assert.ok(fields().message.includes(servicePage));
   if (servicePage === "/partner") {
     assert.equal(calls.length,1);
-    assert.match(calls[0].url,/8250ec16-527c-4b18-b8ab-acb1d53140ec$/);
+    assert.match(calls[0].url,/be661b09-6647-4ec9-ab3f-28b773115f19$/);
     assert.match(calls[0].body.context.pageName,/Agency brief/);
     assert.equal(fields().tcc_role,"agency-consultant");
     assert.ok(fields().message.startsWith("[Agency brief · /partner]"));
@@ -49,6 +49,8 @@ for(const [key,value] of companyBands){
 assert.equal((await run(contact,{...base,servicePage:"/careers"},[])).status,400);
 assert.equal((await run(contact,{...base,website:"bot"},[])).ok,false);
 assert.equal((await run(contact,base,[400,200])).mappingStatus,"message_fallback");
+assert.equal(calls[0].url,calls[1].url);
+assert.match(calls[1].url,/be661b09-6647-4ec9-ab3f-28b773115f19$/);
 assert.ok(fields(1).message.startsWith("[Agency brief · /partner]"));
 assert.equal(calls[1].body.context.pageUri,calls[0].body.context.pageUri);
 const brief=await run(contact,{...base,message:"Anonymous QA brief",optionalTracking:false});
@@ -80,7 +82,7 @@ for (const [i,code] of ["Y"+"N".repeat(14),"P".repeat(15),"?".repeat(15)].entrie
   const id="qa_"+i;
   const response=await run(readout,{...profile,answers,assessment_id:id},[200,200]);
   assert.equal(response.mappingStatus,"full");
-  assert.match(calls[0].url,/f6b76910-d408-4fba-b6a6-cf17b1f845e6$/);
+  assert.match(calls[0].url,/6c6f3d6e-116b-43cf-8c23-b9fe479c9067$/);
   assert.equal(fields().tcc_baseline_score_pct,String(Math.round(result.score_pct)));
   assert.equal(fields().tcc_baseline_version,"4.1");
   assert.equal(fields().tcc_baseline_assessment_id,id);
@@ -113,5 +115,11 @@ for (const [handler,body,errors] of [
   assert.equal(calls.length,1);
   assert.ok(!failed.ok && !failed.saved && !failed.emailSent);
   assert.ok(!failed.issues);
+}
+// The context, intent and form destination must agree on Contact too.
+for (const [role,form] of [["agency-consultant","be661b09-6647-4ec9-ab3f-28b773115f19"],["hr-people-talent","8250ec16-527c-4b18-b8ab-acb1d53140ec"]]) {
+  await run(contact,{...base,servicePage:"/contact",role});
+  assert.ok(calls[0].url.endsWith("/"+form));
+  assert.equal(new URL(calls[0].body.context.pageUri).pathname,"/contact");
 }
 console.log(count+" offline inquiry and Readout contracts passed.");
