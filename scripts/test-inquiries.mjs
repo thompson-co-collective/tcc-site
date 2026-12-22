@@ -34,6 +34,8 @@ for(const servicePage of ["/partner","/contact","/attraction-diagnostic","/capab
     assert.match(calls[0].url,/be661b09-6647-4ec9-ab3f-28b773115f19$/);
     assert.match(calls[0].body.context.pageName,/Agency brief/);
     assert.equal(fields().tcc_role,"agency-consultant");
+    assert.equal(fields().company,base.company);
+    assert.ok(!calls[0].body.fields.some(f=>f.objectTypeId==="0-2"));
     assert.ok(fields().message.startsWith("[Agency brief · /partner]"));
   }
   assert.equal(fields().tcc_campaign_id,"12");
@@ -50,6 +52,7 @@ assert.equal((await run(contact,{...base,servicePage:"/careers"},[])).status,400
 assert.equal((await run(contact,{...base,website:"bot"},[])).ok,false);
 assert.equal((await run(contact,base,[400,200])).mappingStatus,"message_fallback");
 assert.equal(calls[0].url,calls[1].url);
+assert.ok(calls.every(({body})=>body.fields.every(f=>f.objectTypeId==="0-1")));
 assert.match(calls[1].url,/be661b09-6647-4ec9-ab3f-28b773115f19$/);
 assert.ok(fields(1).message.startsWith("[Agency brief · /partner]"));
 assert.equal(calls[1].body.context.pageUri,calls[0].body.context.pageUri);
@@ -120,6 +123,7 @@ for (const [handler,body,errors] of [
 for (const [role,form] of [["agency-consultant","be661b09-6647-4ec9-ab3f-28b773115f19"],["hr-people-talent","8250ec16-527c-4b18-b8ab-acb1d53140ec"]]) {
   await run(contact,{...base,servicePage:"/contact",role});
   assert.ok(calls[0].url.endsWith("/"+form));
+  assert.equal(calls[0].body.fields.some(f=>f.objectTypeId==="0-2"),role!=="agency-consultant");
   assert.equal(new URL(calls[0].body.context.pageUri).pathname,"/contact");
 }
 console.log(count+" offline inquiry and Readout contracts passed.");

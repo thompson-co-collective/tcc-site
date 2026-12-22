@@ -135,20 +135,23 @@ export async function onRequestPost({ request }) {
     }
 
     const { firstName, lastName } = parseName(name);
+    const source = servicePage || "/contact";
+    const agency = source === "/partner" || (source === "/contact" && role === "agency-consultant");
     const fields = [
       { objectTypeId: "0-1", name: "firstname", value: firstName },
       { objectTypeId: "0-1", name: "email", value: email },
       { objectTypeId: "0-1", name: "company", value: company },
-      { objectTypeId: "0-2", name: "name", value: company },
       { objectTypeId: "0-1", name: "service_need", value: LEGACY_SERVICE_NEED[needHelp] || needHelp },
     ];
+
+    // A brief can describe a client or use a trade name. Never rename the
+    // agency's shared HubSpot company through an individual contact.
+    if (!agency) fields.push({ objectTypeId: "0-2", name: "name", value: company });
 
     if (lastName) {
       fields.push({ objectTypeId: "0-1", name: "lastname", value: lastName });
     }
 
-    const source = servicePage || "/contact";
-    const agency = source === "/partner" || (source === "/contact" && role === "agency-consultant");
     const subject = agency ? "Agency brief" : source === "/attraction-diagnostic" ? "Paid Attraction Diagnostic" : "Employer inquiry";
     const brief = "[" + subject + " · " + source + "]\n" + message;
     if (brief) {
